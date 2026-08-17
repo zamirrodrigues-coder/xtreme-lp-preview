@@ -51,8 +51,8 @@
     --brasa: #C81E14;      /* acento unico, tirado do vermelho do logo */
     --noite: #0A0A0A;      /* fundo de seguranca atras da foto */
     --tinta: #0A0A0A;      /* mesma tinta da noite, agora como texto sobre o creme */
-    --coluna: 560px;       /* largura da coluna de texto, limitada pela faixa escura medida */
-    --margem: 80px;
+    --coluna: min(560px, 100%);
+    --margem: clamp(20px, 4.2vw, 80px);
   }
 
   * { box-sizing: border-box; }
@@ -283,42 +283,231 @@
     color: rgba(10, 10, 10, 0.88);
   }
 
-  /* --- fundo do hero em video -------------------------------------------
-     O <video> ocupa a MESMA caixa do <img>: herda `.foto` inteira, entao
-     `position`, `inset`, `object-fit` e tamanho sao os mesmos. Nada do layout
-     se move. So o `object-position` muda, porque o enquadramento e outro: a
-     foto precisava do 30% para tirar a brasa de tras do texto; o video nao
-     tem brasa e recorta so na vertical.
+  /* --- fundo da abertura: carrossel de cinco registros --------------------
+     Mesmo mecanismo do hero da home (`HeroV3.tsx`): entra pela direita, sai
+     pela esquerda, opacidade junto, 0,65s para entrar e 0,5s para sair, na
+     curva cubic-bezier(.32,.72,0,1). So a cadencia muda, 5s contra os 12s da
+     home, porque aqui sao cinco imagens e nenhum texto troca junto.
 
-     A foto continua no HTML e e o padrao. O video so entra quando o script
-     confirma tela larga e ausencia de `prefers-reduced-motion`, e e o script
-     que injeta os `<source>`. Consequencia: no celular e em modo calmo o
-     arquivo NAO e baixado, nao fica escondido com `display: none`.
+     Cada slide herda `.foto` inteira, entao ocupa exatamente a caixa que a
+     fotografia unica ocupava. Nenhum elemento do layout se move.
 
-     Se o navegador recusar o autoplay, o `catch` devolve a foto. */
-  .foto-video { display: none; object-position: center; }
+     NADA DE `loading="lazy"` NOS SLIDES. Eles ficam fora da tela por
+     `translateX(100%)` e o carregamento preguicoso nunca os considera proximos
+     da viewport: a imagem entrava sem ter sido buscada e o fundo aparecia
+     vazio. Quem ordena a fila e `fetchpriority`, alta na primeira e baixa nas
+     demais. As cinco somam 324 KB em WebP, contra 6,9 MB nos PNG originais. */
+  /* `overflow: hidden` e obrigatorio: os slides em espera ficam em
+     translateX(100%), fora da caixa, e sem o corte eles empurravam a barra de
+     rolagem horizontal da pagina inteira. */
+  .carrossel { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
 
-  /* Veu SO no modo video, e por medicao, nao por gosto. A abertura foi aprovada
-     "sem veu" porque na fotografia o texto cai numa faixa naturalmente preta: o
-     pior pixel dava 12,7:1. O video nao tem essa faixa, e nesta proporcao o
-     `object-position` so desloca na vertical, entao nao da para resolver por
-     enquadramento. Medido sobre a coluna de texto ao longo dos 7 segundos, o
-     pior quadro devolvia 1,28:1 contra o branco.
-     A 0,60 de preto o mesmo pior pixel passa a 5,6:1. O degrade solta a direita,
-     onde nao ha texto, para o video continuar visivel. Em modo foto este seletor
-     nem existe, entao a decisao original continua valendo. */
-  .abertura[data-fundo="video"]::after {
+  .slide {
+    opacity: 0;
+    transform: translateX(100%);
+    transition: transform 0.5s cubic-bezier(0.32, 0.72, 0, 1),
+                opacity 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .slide[data-estado="ativo"] {
+    opacity: 1;
+    transform: translateX(0);
+    transition-duration: 0.65s;
+  }
+  .slide[data-estado="saindo"] { opacity: 0; transform: translateX(-100%); }
+
+  /* Veu permanente, por medicao. A abertura tinha sido aprovada "sem veu"
+     porque a fotografia original tem uma faixa naturalmente preta onde o texto
+     cai, com pior pixel em 12,7:1. Estes cinco registros sao plateia iluminada,
+     salao e vista aerea: nenhum tem essa faixa. O degrade calibrado antes
+     continua valendo, e solta a direita, onde nao ha texto. */
+  .abertura::after {
     content: "";
     position: absolute;
     inset: 0;
-    z-index: -1;                 /* acima do video, abaixo do conteudo */
+    z-index: -1;
     pointer-events: none;
     background: linear-gradient(90deg,
       rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.60) 34%, rgba(0, 0, 0, 0.40) 52%,
       rgba(0, 0, 0, 0.12) 72%, rgba(0, 0, 0, 0) 88%);
   }
-  .abertura[data-fundo="video"] .foto-parada { display: none; }
-  .abertura[data-fundo="video"] .foto-video { display: block; }
+
+  /* Controles: mesmo desenho do hero da home. Contador, barra que enche no
+     tempo do slide, glifos sem moldura e pontos. O acento e o vermelho da
+     marca, nao o dourado do site, porque esta LP nao usa dourado.
+
+     A DIREITA, de proposito. Na home o bloco fica a esquerda porque o texto la
+     e centrado. Aqui a coluna de texto ocupa a esquerda em qualquer altura de
+     tela, entao a esquerda encostaria nela. */
+  .carrossel-controles {
+    position: absolute;
+    right: var(--margem);
+    bottom: 40px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .carrossel-conta {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.6);
+  }
+  .carrossel-conta b { font-weight: 400; color: rgba(255, 255, 255, 0.6); }
+  .carrossel-conta span { color: rgba(255, 255, 255, 0.3); }
+
+  /* A barra e o temporizador visivel: enche em 5s, o mesmo intervalo da troca.
+     Reiniciar a animacao no CSS exige trocar a chave do elemento, entao o
+     script remove e recoloca o preenchimento a cada slide. */
+  .carrossel-barra {
+    width: 112px;
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.15);
+    overflow: hidden;
+  }
+  .carrossel-barra i {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--brasa);
+    animation: carrosselBarra 5s linear forwards;
+  }
+  @keyframes carrosselBarra { from { width: 0 } to { width: 100% } }
+  .carrossel-controles[data-parado="sim"] .carrossel-barra i { animation-play-state: paused; }
+
+  .carrossel-botoes { display: flex; align-items: center; gap: 2px; }
+  .carrossel-bt {
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.55);
+    cursor: pointer;
+    transition: color 0.3s, background-color 0.3s;
+  }
+  .carrossel-bt:hover { color: var(--brasa); background: rgba(255, 255, 255, 0.1); }
+  .carrossel-bt:focus-visible { outline: 2px solid var(--creme); outline-offset: 2px; }
+
+  .carrossel-pontos { display: flex; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .ponto {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: width 0.3s, background-color 0.3s;
+  }
+  .ponto:hover { background: rgba(255, 255, 255, 0.55); }
+  .ponto[aria-current="true"] { width: 24px; background: var(--brasa); }
+  .ponto:focus-visible { outline: 2px solid var(--creme); outline-offset: 3px; }
+
+
+
+  /* --- hero: escala e altura no molde da home ----------------------------
+     A home usa `.display-hero` em clamp(2rem, 5vw, 3.5rem) e altura
+     `max(680px, 100svh)`. Aqui o teto e 52px, o valor aprovado desta abertura,
+     e o piso e o mesmo 2rem. O `svh` importa: no celular o `vh` conta a barra
+     do navegador que aparece e some, e o hero pulava de altura.
+
+     O apoio e a identificacao sobem junto. A propria home registra no codigo
+     que o problema nao era o titulo pequeno, era o resto ficar parado: a razao
+     entre titulo e apoio abria demais e o texto parecia perdido sobre a foto. */
+  .abertura h1 { font-size: clamp(2rem, 5vw, 52px); }
+  .abertura .apoio { font-size: clamp(15px, 1.15vw, 18px); }
+  .abertura .identificacao { font-size: clamp(13px, 1vw, 15px); }
+
+  .abertura { min-height: 680px; }
+  @supports (height: 100svh) {
+    .abertura { min-height: max(680px, 100svh); }
+  }
+
+  @media (max-width: 639.98px) {
+    /* No celular o texto vai para a base, como na home, e o recuo de baixo
+       acompanha a altura da tela para nao colar no fim. */
+    .abertura { justify-content: flex-end; }
+    .marca { margin-bottom: auto; }
+    .conteudo { margin-top: 0; margin-bottom: 0; padding-bottom: 84px; }
+    @supports (height: 100svh) {
+      .conteudo { padding-bottom: clamp(84px, 17svh, 200px); }
+    }
+
+    /* O veu e forte a esquerda porque no desktop o texto mora la. No celular
+       ele ocupa a largura inteira e fica embaixo, entao o escuro precisa vir
+       de baixo. Sem isto o titulo branco cai sobre a plateia iluminada. */
+    .abertura::after {
+      background: linear-gradient(to top,
+        rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.78) 34%,
+        rgba(0, 0, 0, 0.45) 62%, rgba(0, 0, 0, 0.28) 100%);
+    }
+
+    /* Os controles sobem para o alto, ao lado da marca, onde sobra espaco. */
+    .carrossel-controles {
+      order: -1;
+      align-self: flex-start;
+      margin-right: 0;
+      margin-left: var(--margem);
+      margin-bottom: auto;
+    }
+  }
+
+  /* --- abertura em fluxo, sem posicao absoluta --------------------------
+     Marca, conteudo e controles viram irmaos numa coluna flex. O conteudo
+     recebe `margin: auto 0`, entao ele se centraliza no espaco que sobrar
+     entre os outros dois em vez de ser centralizado na secao inteira. Em tela
+     alta o resultado e identico ao aprovado; em tela baixa os blocos se
+     aproximam, mas nunca se sobrepoem. */
+  /* O respiro de baixo e o que define onde os controles param. Com 40px fixos
+     eles encostavam na borda e sumiam atras da barra de tarefas do Windows,
+     que sobrepoe a janela. Agora a folga acompanha a altura da tela: 77px numa
+     janela de 855px, 88px numa de 1080. */
+  .abertura { justify-content: flex-start; padding: clamp(32px, 5.2vh, 56px) 0 clamp(56px, 9vh, 88px); }
+
+  .marca {
+    position: relative;
+    top: auto;
+    left: auto;
+    z-index: 1;
+    margin-left: var(--margem);
+    flex: none;
+  }
+
+  .conteudo { margin-top: auto; margin-bottom: auto; }
+
+  .carrossel-controles {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    z-index: 2;
+    align-self: flex-end;
+    margin-right: var(--margem);
+    flex: none;
+  }
+
+  @media (max-width: 900px) {
+    .abertura { padding: 32px 0 24px; }
+    .marca { margin-left: 24px; }
+    .carrossel-controles { margin-right: 24px; }
+  }
+
+  @media (max-width: 900px) {
+    /* No celular o texto ocupa a largura toda, entao o bloco desce para uma
+       faixa propria abaixo do conteudo e os pontos saem, como na home. */
+    .carrossel-controles { right: 24px; bottom: 20px; gap: 12px; }
+    .carrossel-barra { width: 64px; }
+    .carrossel-pontos { display: none; }
+  }
 
   /* ---------------------------------------------------------------------
      LIDERANCAS
@@ -335,10 +524,10 @@
      A dobra inteira cabe numa tela: `min-height: 100svh` com o conteudo
      dimensionado em clamp para nao ultrapassar a altura util.
 
-     AVISO DE CONTEUDO. Os cinco perfis, nomes, empresas e retratos sao
-     FICTICIOS e servem para validar layout. As fotografias foram geradas por
-     IA. Nada aqui e prova social e nada aqui pode ir ao ar sem material real
-     autorizado. O aviso esta em texto visivel no pe da secao.
+     CONTEUDO REAL. Os cinco perfis, nomes, empresas, cargos e numeros sao
+     reais e foram informados pelo Zamir. As fotografias sao das proprias
+     pessoas, entregues por ele; nenhuma foi gerada ou alterada. O aviso de
+     conteudo ficticio que existia aqui saiu junto com os perfis de teste.
      --------------------------------------------------------------------- */
 
   .liderancas,
@@ -349,7 +538,7 @@
     flex-direction: column;
     justify-content: center;
     background: #0A0A0A;
-    padding: clamp(40px, 6vh, 64px) 0 clamp(28px, 4vh, 44px);
+    padding: clamp(28px, 4.4vh, 52px) 0 clamp(22px, 3.2vh, 38px);
     overflow: hidden;
     isolation: isolate;
   }
@@ -394,7 +583,7 @@
   .decisao h2,
   .liderancas h2,
   .percurso h2 {
-    margin: clamp(18px, 2.4vh, 28px) 0 0;
+    margin: clamp(12px, 1.7vh, 20px) 0 0;
     max-width: 15ch;
     font-size: clamp(34px, 3.7vw, 54px);
     font-weight: 700;
@@ -407,7 +596,7 @@
   .caminho-texto,
   .liderancas-apoio,
   .percurso-apoio {
-    margin: clamp(16px, 2vh, 26px) 0 0;
+    margin: clamp(10px, 1.5vh, 18px) 0 0;
     max-width: 46ch;
     font-size: clamp(14px, 1.1vw, 16px);
     font-weight: 400;
@@ -421,7 +610,7 @@
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     column-gap: clamp(20px, 2.6vw, 38px);
-    margin: clamp(30px, 4.4vh, 58px) 0 0;
+    margin: clamp(20px, 3vh, 40px) 0 0;
     padding: 0;
     list-style: none;
   }
@@ -438,43 +627,49 @@
     background: rgba(245, 241, 234, 0.14);
   }
 
+  /* Proporcao medida no gabarito: cada retrato ocupa 296 x 337, ou seja 0,878
+     de largura por altura. Com `aspect-ratio` a altura passa a nascer da
+     largura da coluna, entao os cinco quadros ficam iguais em qualquer tela
+     sem nenhum numero fixo. O `object-position` vem por perfil, no HTML,
+     porque os arquivos tem proporcoes diferentes entre si. */
   .perfil-foto {
     display: block;
     width: 100%;
-    height: clamp(200px, 30vh, 350px);   /* 32vh estourava a dobra em telas de 784px
-                                            depois que a linha de grandeza virou 3 linhas */
+    aspect-ratio: 296 / 337;
     object-fit: cover;
-    object-position: 50% 22%;
   }
 
   .perfil-nome,
   .etapa-titulo {
     display: block;
-    margin: clamp(14px, 1.8vh, 22px) 0 0;
+    margin: clamp(9px, 1.2vh, 15px) 0 0;
     font-size: clamp(17px, 1.4vw, 21px);
     font-weight: 700;
     line-height: 1.15;
     color: var(--creme);
   }
 
+  /* O cargo e o destaque em vermelho do gabarito. Usa a variante clara do
+     acento, a mesma ja aprovada nos rotulos sobre fundo escuro: o #C81E14
+     mede 3,65:1 neste preto e reprova para 13px; esta mede 5,10:1. */
   .perfil-funcao {
     display: block;
-    margin: clamp(6px, 0.9vh, 11px) 0 0;
-    font-size: clamp(11px, 0.85vw, 13px);
-    font-weight: 500;
-    letter-spacing: 0.09em;
+    margin: clamp(3px, 0.5vh, 7px) 0 0;
+    font-size: clamp(12px, 0.95vw, 15px);
+    font-weight: 600;
+    letter-spacing: 0.02em;
     line-height: 1.35;
-    color: rgba(245, 241, 234, 0.74);
+    color: #E1503A;
   }
 
   .perfil-descricao,
   .etapa-itens,
   .percurso-nota {
     display: block;
-    margin: clamp(10px, 1.4vh, 18px) 0 0;
+    margin: clamp(7px, 1vh, 13px) 0 0;
     font-size: clamp(13px, 1vw, 15px);
     font-weight: 400;
-    line-height: 1.5;
+    line-height: 1.45;
     color: rgba(245, 241, 234, 0.66);
   }
 
@@ -495,7 +690,6 @@
     .etapas { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
     .perfis li + li::before,
     .etapas > li + li::before { display: none; }
-    .perfil-foto { height: clamp(240px, 40vw, 340px); }
   }
   @media (max-width: 640px) {
     .perfis,
@@ -1090,14 +1284,19 @@
 <body>
 
 <section class="abertura">
-  <img
-    class="foto foto-parada"
-    src="assets/xtreme-hero.jpg"
-    alt="Marcio Martins conduzindo o Xtreme Leader, com o publico ao fundo e o corredor de fogo iluminando a arena.">
-
-  <video class="foto foto-video" muted loop playsinline
-         poster="assets/hero-poster.jpg" aria-hidden="true" tabindex="-1"
-         data-mp4="assets/hero-xtreme.mp4"></video>
+  <div class="carrossel" aria-roledescription="carrossel"
+       aria-label="Registros do Xtreme Leader">
+    <img class="foto slide" src="assets/abertura/01.webp" alt="" aria-hidden="true"
+         fetchpriority="high" data-estado="ativo">
+    <img class="foto slide" src="assets/abertura/02.webp" alt="" aria-hidden="true"
+         fetchpriority="low" data-estado="espera">
+    <img class="foto slide" src="assets/abertura/03.webp" alt="" aria-hidden="true"
+         fetchpriority="low" data-estado="espera">
+    <img class="foto slide" src="assets/abertura/04.webp" alt="" aria-hidden="true"
+         fetchpriority="low" data-estado="espera">
+    <img class="foto slide" src="assets/abertura/05.webp" alt="" aria-hidden="true"
+         fetchpriority="low" data-estado="espera">
+  </div>
 
   <div class="marca">
     <img src="assets/xtreme-mark.png" alt="Xtreme Leader">
@@ -1114,43 +1313,101 @@
 
     <p class="fato">Experi&ecirc;ncia Presencial | 3 Dias de Imers&atilde;o | IBN Life</p>
   </div>
+  <div class="carrossel-controles">
+    <p class="carrossel-conta" aria-live="polite"><b>01</b> <span>/ 05</span></p>
+
+    <div class="carrossel-barra" aria-hidden="true"><i></i></div>
+
+    <div class="carrossel-botoes">
+      <button type="button" class="carrossel-bt" data-passo="-1" aria-label="Imagem anterior"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <button type="button" class="carrossel-bt" data-girar aria-label="Pausar a troca de imagens"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2.6" y="2" width="2.3" height="8" rx="0.7"/><rect x="7.1" y="2" width="2.3" height="8" rx="0.7"/></svg></button>
+      <button type="button" class="carrossel-bt" data-passo="1" aria-label="Proxima imagem"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+    </div>
+
+    <ul class="carrossel-pontos">
+      <li><button type="button" class="ponto" data-ir="0" aria-label="Ir para a imagem 1"></button></li>
+      <li><button type="button" class="ponto" data-ir="1" aria-label="Ir para a imagem 2"></button></li>
+      <li><button type="button" class="ponto" data-ir="2" aria-label="Ir para a imagem 3"></button></li>
+      <li><button type="button" class="ponto" data-ir="3" aria-label="Ir para a imagem 4"></button></li>
+      <li><button type="button" class="ponto" data-ir="4" aria-label="Ir para a imagem 5"></button></li>
+    </ul>
+  </div>
+
 </section>
 
 
 <script>
-  /* Fundo do hero: decide entre a foto e o video ANTES de baixar qualquer
-     coisa. Sem isso o video seria baixado mesmo oculto por CSS. */
+  /* Carrossel da abertura: mesma cadencia e mesmas curvas do hero da home. */
   (function () {
     var secao = document.querySelector('.abertura');
     if (!secao) return;
-    var video = secao.querySelector('.foto-video');
-    if (!video || !video.canPlayType) return;
+    var slides = [].slice.call(secao.querySelectorAll('.slide'));
+    if (slides.length < 2) return;
 
-    var telaLarga = window.matchMedia('(min-width: 901px)').matches;
-    var modoCalmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!telaLarga || modoCalmo) return;          /* fica a foto, e so */
+    var conta = secao.querySelector('.carrossel-conta b');
+    var pontos = [].slice.call(secao.querySelectorAll('.ponto'));
+    var btGirar = secao.querySelector('[data-girar]');
+    var atual = 0, relogio = null;
+    var caixa = secao.querySelector('.carrossel-controles');
+    var barra = secao.querySelector('.carrossel-barra');
 
-    /* So MP4. O VP9 equivalente pesava 333 KB contra 682 KB, mas trava em
-       readyState 0 neste servidor sem devolver erro, e sem erro o navegador
-       nao cai para a fonte seguinte: ficaria um hero preto. */
-    var fonte = document.createElement('source');
-    fonte.src = video.getAttribute('data-mp4');
-    fonte.type = 'video/mp4';
-    video.appendChild(fonte);
-    /* Quem troca a foto pelo video e o evento `playing`, nao a promessa do
-       `play()`. Motivo medido: o `load()` logo acima faz a promessa rejeitar
-       com AbortError mesmo quando a reproducao comeca em seguida, e ancorar
-       nela devolvia a foto com o video rodando por tras. */
-    video.addEventListener('playing', function () {
-      secao.setAttribute('data-fundo', 'video');
-    }, { once: true });
-    video.addEventListener('error', function () {
-      secao.removeAttribute('data-fundo');
+    /* Animacao de CSS nao reinicia sozinha: o preenchimento e trocado por um
+       novo elemento a cada slide, que e o equivalente do `key` no React. */
+    function reiniciarBarra() {
+      if (!barra) return;
+      barra.innerHTML = '';
+      barra.appendChild(document.createElement('i'));
+    }
+    var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function mostrar(novo) {
+      if (novo === atual) return;
+      slides[atual].setAttribute('data-estado', 'saindo');
+      slides[novo].setAttribute('data-estado', 'ativo');
+      slides.forEach(function (s, i) {
+        if (i !== atual && i !== novo) s.setAttribute('data-estado', 'espera');
+      });
+      atual = novo;
+      if (conta) conta.textContent = ('0' + (atual + 1)).slice(-2);
+      reiniciarBarra();
+      pontos.forEach(function (p, i) {
+        if (i === atual) p.setAttribute('aria-current', 'true');
+        else p.removeAttribute('aria-current');
+      });
+    }
+    function andar(passo) { mostrar((atual + passo + slides.length) % slides.length); }
+    function girar() {
+      if (calmo || relogio) return;
+      relogio = setInterval(function () { andar(1); }, 5000);
+      if (caixa) caixa.removeAttribute('data-parado');
+    }
+    function parar() {
+      clearInterval(relogio);
+      relogio = null;
+      if (caixa) caixa.setAttribute('data-parado', 'sim');
+    }
+
+    [].slice.call(secao.querySelectorAll('[data-passo]')).forEach(function (b) {
+      b.addEventListener('click', function () { parar(); andar(+b.getAttribute('data-passo')); girar(); });
+    });
+    pontos.forEach(function (p, i) {
+      p.addEventListener('click', function () { parar(); mostrar(i); girar(); });
+    });
+    if (btGirar) btGirar.addEventListener('click', function () {
+      if (relogio) {
+        parar();
+        btGirar.innerHTML = '<svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 2l7 4-7 4z"/></svg>';
+        btGirar.setAttribute('aria-label', 'Retomar a troca de imagens');
+      } else {
+        girar();
+        btGirar.innerHTML = '<svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2.6" y="2" width="2.3" height="8" rx="0.7"/><rect x="7.1" y="2" width="2.3" height="8" rx="0.7"/></svg>';
+        btGirar.setAttribute('aria-label', 'Pausar a troca de imagens');
+      }
     });
 
-    video.load();
-    var p = video.play();
-    if (p && p.catch) p.catch(function () { /* autoplay negado: fica a foto */ });
+    if (pontos[0]) pontos[0].setAttribute('aria-current', 'true');
+    if (calmo && caixa) caixa.setAttribute('data-parado', 'sim');
+    girar();
   })();
 </script>
 
@@ -1219,42 +1476,46 @@
 
     <h2>Lideran&ccedil;as Reais, em Contextos Reais</h2>
 
-    <p class="liderancas-apoio">Conhe&ccedil;a algumas das pessoas que viveram o Xtreme Leader e os contextos em que exercem lideran&ccedil;a.</p>
+    <p class="liderancas-apoio">Conhe&ccedil;a algumas das pessoas que viveram o Xtreme Leader e os contextos em que exercem sua lideran&ccedil;a.</p>
 
     <ul class="perfis">
       <li>
-        <img class="perfil-foto" src="assets/liderancas/marina-duarte.webp" alt="" loading="lazy">
-        <span class="perfil-nome">Marina Duarte</span>
-        <span class="perfil-funcao">CEO da Nexo Log&iacute;stica</span>
-        <span class="perfil-descricao">Opera&ccedil;&atilde;o que re&uacute;ne mais de 400 colaboradores e movimenta R$ 90 milh&otilde;es por ano.</span>
+        <img class="perfil-foto" src="assets/liderancas/janoel-lopes.webp" alt="Janoel Lopes, CFO da Mercosul Motores"
+             loading="lazy" style="object-position: 50% 38%">
+        <span class="perfil-nome">Janoel Lopes</span>
+        <span class="perfil-funcao">CFO da Mercosul Motores</span>
+        <span class="perfil-descricao">Lidera a &aacute;rea financeira de uma ind&uacute;stria com parque fabril de 32 mil m&sup2;, mais de 400 colaboradores e uma rede autorizada com mais de 300 parceiros no Brasil.</span>
       </li>
       <li>
-        <img class="perfil-foto" src="assets/liderancas/rafael-nunes.webp" alt="" loading="lazy">
-        <span class="perfil-nome">Rafael Nunes</span>
-        <span class="perfil-funcao">Diretor da Horizonte Alimentos</span>
-        <span class="perfil-descricao">Ind&uacute;stria com 650 funcion&aacute;rios e faturamento anual de R$ 180 milh&otilde;es.</span>
+        <img class="perfil-foto" src="assets/liderancas/marcio-dalmoro.webp" alt="Marcio Dalmoro, CEO e socio-proprietario da Alea Vivo"
+             loading="lazy" style="object-position: 50% 8%">
+        <span class="perfil-nome">M&aacute;rcio Dalmoro</span>
+        <span class="perfil-funcao">CEO e s&oacute;cio-propriet&aacute;rio da Alea Vivo</span>
+        <span class="perfil-descricao">Comanda uma rede com mais de 140 lojas f&iacute;sicas e 700 colaboradores, presente em quatro estados.</span>
       </li>
       <li>
-        <img class="perfil-foto" src="assets/liderancas/camila-ferraz.webp" alt="" loading="lazy">
-        <span class="perfil-nome">Camila Ferraz</span>
-        <span class="perfil-funcao">Fundadora da Lumina Educa&ccedil;&atilde;o</span>
-        <span class="perfil-descricao">Rede de 24 unidades que j&aacute; formou mais de 30 mil alunos desde 2011.</span>
+        <img class="perfil-foto" src="assets/liderancas/sergio-bertoluci.webp" alt="Sergio Bertoluci, treinador fisico comportamental"
+             loading="lazy" style="object-position: 50% 20%">
+        <span class="perfil-nome">S&eacute;rgio Bertoluci</span>
+        <span class="perfil-funcao">Treinador f&iacute;sico comportamental</span>
+        <span class="perfil-descricao">Com 26 anos de carreira, desenvolveu uma metodologia de treinamento que re&uacute;ne mais de 2,5 milh&otilde;es de seguidores nas redes sociais.</span>
       </li>
       <li>
-        <img class="perfil-foto" src="assets/liderancas/andre-vieira.webp" alt="" loading="lazy">
-        <span class="perfil-nome">Andr&eacute; Vieira</span>
-        <span class="perfil-funcao">S&oacute;cio da V&eacute;rtice Tecnologia</span>
-        <span class="perfil-descricao">Empresa de 210 pessoas, avaliada em R$ 95 milh&otilde;es na &uacute;ltima rodada.</span>
+        <img class="perfil-foto" src="assets/liderancas/lauro-kunzler.webp" alt="Lauro Kunzler, diretor da Kunzler Alimentos"
+             loading="lazy" style="object-position: 50% 40%">
+        <span class="perfil-nome">Lauro Kunzler</span>
+        <span class="perfil-funcao">Diretor da Kunzler Alimentos</span>
+        <span class="perfil-descricao">Representa a terceira gera&ccedil;&atilde;o da fam&iacute;lia em uma ind&uacute;stria que produz mais de 300 toneladas de queijo por m&ecirc;s e distribui seus produtos em 12.500 pontos de venda.</span>
       </li>
       <li>
-        <img class="perfil-foto" src="assets/liderancas/luciana-prado.webp" alt="" loading="lazy">
-        <span class="perfil-nome">Luciana Prado</span>
-        <span class="perfil-funcao">CEO da Orbe Sa&uacute;de</span>
-        <span class="perfil-descricao">Opera&ccedil;&atilde;o de 1.200 colaboradores distribu&iacute;dos em 38 unidades de atendimento.</span>
+        <img class="perfil-foto" src="assets/liderancas/edno-pilati.webp" alt="Edno Pilati, CEO da Pilati Moveis"
+             loading="lazy" style="object-position: 50% 20%">
+        <span class="perfil-nome">Edno Pilati</span>
+        <span class="perfil-funcao">CEO da Pilati M&oacute;veis</span>
+        <span class="perfil-descricao">Lidera uma ind&uacute;stria com quatro d&eacute;cadas de mercado, f&aacute;brica de 7.200 m&sup2;, cerca de 100 colaboradores e faturamento anual de R$ 100 milh&otilde;es.</span>
       </li>
     </ul>
 
-    <p class="liderancas-aviso">PERFIS, EMPRESAS E N&Uacute;MEROS FICT&Iacute;CIOS, USADOS APENAS PARA VALIDAR O LAYOUT</p>
   </div>
 </section>
 
