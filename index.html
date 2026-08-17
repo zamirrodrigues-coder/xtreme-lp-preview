@@ -283,6 +283,43 @@
     color: rgba(10, 10, 10, 0.88);
   }
 
+  /* --- fundo do hero em video -------------------------------------------
+     O <video> ocupa a MESMA caixa do <img>: herda `.foto` inteira, entao
+     `position`, `inset`, `object-fit` e tamanho sao os mesmos. Nada do layout
+     se move. So o `object-position` muda, porque o enquadramento e outro: a
+     foto precisava do 30% para tirar a brasa de tras do texto; o video nao
+     tem brasa e recorta so na vertical.
+
+     A foto continua no HTML e e o padrao. O video so entra quando o script
+     confirma tela larga e ausencia de `prefers-reduced-motion`, e e o script
+     que injeta os `<source>`. Consequencia: no celular e em modo calmo o
+     arquivo NAO e baixado, nao fica escondido com `display: none`.
+
+     Se o navegador recusar o autoplay, o `catch` devolve a foto. */
+  .foto-video { display: none; object-position: center; }
+
+  /* Veu SO no modo video, e por medicao, nao por gosto. A abertura foi aprovada
+     "sem veu" porque na fotografia o texto cai numa faixa naturalmente preta: o
+     pior pixel dava 12,7:1. O video nao tem essa faixa, e nesta proporcao o
+     `object-position` so desloca na vertical, entao nao da para resolver por
+     enquadramento. Medido sobre a coluna de texto ao longo dos 7 segundos, o
+     pior quadro devolvia 1,28:1 contra o branco.
+     A 0,60 de preto o mesmo pior pixel passa a 5,6:1. O degrade solta a direita,
+     onde nao ha texto, para o video continuar visivel. Em modo foto este seletor
+     nem existe, entao a decisao original continua valendo. */
+  .abertura[data-fundo="video"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;                 /* acima do video, abaixo do conteudo */
+    pointer-events: none;
+    background: linear-gradient(90deg,
+      rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.60) 34%, rgba(0, 0, 0, 0.40) 52%,
+      rgba(0, 0, 0, 0.12) 72%, rgba(0, 0, 0, 0) 88%);
+  }
+  .abertura[data-fundo="video"] .foto-parada { display: none; }
+  .abertura[data-fundo="video"] .foto-video { display: block; }
+
   /* ---------------------------------------------------------------------
      LIDERANCAS
      Reproducao do gabarito `mockup-referencia-terceira-dobra.png`.
@@ -1054,9 +1091,13 @@
 
 <section class="abertura">
   <img
-    class="foto"
+    class="foto foto-parada"
     src="assets/xtreme-hero.jpg"
     alt="Marcio Martins conduzindo o Xtreme Leader, com o publico ao fundo e o corredor de fogo iluminando a arena.">
+
+  <video class="foto foto-video" muted loop playsinline
+         poster="assets/hero-poster.jpg" aria-hidden="true" tabindex="-1"
+         data-mp4="assets/hero-xtreme.mp4"></video>
 
   <div class="marca">
     <img src="assets/xtreme-mark.png" alt="Xtreme Leader">
@@ -1075,6 +1116,43 @@
   </div>
 </section>
 
+
+<script>
+  /* Fundo do hero: decide entre a foto e o video ANTES de baixar qualquer
+     coisa. Sem isso o video seria baixado mesmo oculto por CSS. */
+  (function () {
+    var secao = document.querySelector('.abertura');
+    if (!secao) return;
+    var video = secao.querySelector('.foto-video');
+    if (!video || !video.canPlayType) return;
+
+    var telaLarga = window.matchMedia('(min-width: 901px)').matches;
+    var modoCalmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!telaLarga || modoCalmo) return;          /* fica a foto, e so */
+
+    /* So MP4. O VP9 equivalente pesava 333 KB contra 682 KB, mas trava em
+       readyState 0 neste servidor sem devolver erro, e sem erro o navegador
+       nao cai para a fonte seguinte: ficaria um hero preto. */
+    var fonte = document.createElement('source');
+    fonte.src = video.getAttribute('data-mp4');
+    fonte.type = 'video/mp4';
+    video.appendChild(fonte);
+    /* Quem troca a foto pelo video e o evento `playing`, nao a promessa do
+       `play()`. Motivo medido: o `load()` logo acima faz a promessa rejeitar
+       com AbortError mesmo quando a reproducao comeca em seguida, e ancorar
+       nela devolvia a foto com o video rodando por tras. */
+    video.addEventListener('playing', function () {
+      secao.setAttribute('data-fundo', 'video');
+    }, { once: true });
+    video.addEventListener('error', function () {
+      secao.removeAttribute('data-fundo');
+    });
+
+    video.load();
+    var p = video.play();
+    if (p && p.catch) p.catch(function () { /* autoplay negado: fica a foto */ });
+  })();
+</script>
 
 <section class="espelho">
   <div class="espelho-objeto">
