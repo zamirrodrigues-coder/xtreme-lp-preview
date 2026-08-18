@@ -52,7 +52,7 @@
     --noite: #0A0A0A;      /* fundo de seguranca atras da foto */
     --tinta: #0A0A0A;      /* mesma tinta da noite, agora como texto sobre o creme */
     --coluna: min(560px, 100%);
-    --margem: clamp(20px, 4.2vw, 80px);
+    --margem: clamp(26px, 4.2vw, 80px);
   }
 
   * { box-sizing: border-box; }
@@ -283,6 +283,68 @@
     color: rgba(10, 10, 10, 0.88);
   }
 
+  /* --- Espelho no celular ------------------------------------------------
+     Sai o posicionamento em pixel e entra fluxo. O SVG de fundo continua, mas
+     como campo atras do texto, nao como composicao a direita: naquela largura
+     nao existe "direita" para o espelho morar. */
+  @media (max-width: 899.98px) {
+    .espelho {
+      height: auto;
+      padding: clamp(48px, 9vh, 88px) 0 clamp(44px, 8vh, 80px);
+    }
+    .espelho-grade {
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      padding: 0 var(--margem);
+    }
+
+    /* Sem caixa propria: os filhos sobem para a grade e viram irmaos dos
+       passos, o que permite reordenar o botao. */
+    .espelho-texto-campo { display: contents; }
+
+    .passos {
+      position: static;
+      width: auto;
+      margin-left: 0;
+      margin-right: 0;
+      top: auto;
+      left: auto;
+      order: 1;
+    }
+
+    .espelho h2 {
+      margin-top: clamp(20px, 3.4vh, 32px);
+      font-size: clamp(1.75rem, 8vw, 44px);
+    }
+    .espelho-apoio { font-size: clamp(16px, 4.4vw, 19px); max-width: none; }
+    .espelho-rotulo { font-size: 13px; }
+
+    .passos { margin-top: clamp(34px, 6vh, 52px); }
+    .passos li {
+      grid-template-columns: 58px 1px 1fr;
+      column-gap: 16px;
+      min-height: 0;
+    }
+    .passos li + li { margin-top: clamp(20px, 3.4vh, 30px); }
+    .passo-num { font-size: clamp(34px, 9vw, 46px); }
+    .passo-fio { height: 44px; }
+    .passo-texto { max-width: none; font-size: clamp(15px, 4vw, 17px); }
+
+    /* O botao fecha a dobra, depois dos tres passos. `order: 2` o joga para o
+       fim porque a caixa de texto virou `display: contents` acima. */
+    .espelho .acao {
+      order: 2;
+      display: block;
+      margin: clamp(30px, 5vh, 44px) 0 0;
+      text-align: center;
+    }
+
+    /* O objeto vira textura de fundo, bem apagada, para nao brigar com o texto
+       preto sobre creme. */
+    .espelho-objeto { opacity: 0.35; }
+  }
+
   /* --- fundo da abertura: carrossel de cinco registros --------------------
      Mesmo mecanismo do hero da home (`HeroV3.tsx`): entra pela direita, sai
      pela esquerda, opacidade junto, 0,65s para entrar e 0,5s para sair, na
@@ -314,6 +376,16 @@
     transition-duration: 0.65s;
   }
   .slide[data-estado="saindo"] { opacity: 0; transform: translateX(-100%); }
+
+
+  /* --- enquadramento das fotos em tela estreita --------------------------
+     A 02 fica nos 30% herdados, que e o enquadramento ja aprovado. */
+  @media (max-width: 900px) {
+    .slide:nth-child(1) { object-position: 45% center; }  /* a casa do seminario ao centro */
+    .slide:nth-child(3) { object-position: 65% center; }  /* as quatro correndo, sem o borrao da frente */
+    .slide:nth-child(4) { object-position: 45% center; }  /* o rapaz de bracos erguidos */
+    .slide:nth-child(5) { object-position: 55% center; }  /* a esteira de fogo ao centro */
+  }
 
   /* Veu permanente, por medicao. A abertura tinha sido aprovada "sem veu"
      porque a fotografia original tem uma faixa naturalmente preta onde o texto
@@ -692,10 +764,81 @@
     .etapas > li + li::before { display: none; }
   }
   @media (max-width: 640px) {
-    .perfis,
-    .etapas { grid-template-columns: minmax(0, 1fr); }
+    /* Empilhados, os cinco perfis davam quase 2900px, perto de quatro telas.
+       Viram um trilho horizontal com encaixe, que e o que o proprio pedido
+       desta dobra sugeria para o celular: uma tela, e o dedo percorre.
+       A rolagem e nativa, sem biblioteca e sem script. */
     .liderancas,
     .percurso { min-height: 0; }
+    .etapas { grid-template-columns: minmax(0, 1fr); }
+    .perfis {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 272px;   /* a mesma largura do card do site */
+      grid-template-columns: none;
+      column-gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: var(--margem);
+      /* sangra ate a borda da tela, mas o primeiro e o ultimo respeitam a
+         margem, senao o cartao nasce colado no canto */
+      margin-left: calc(var(--margem) * -1);
+      margin-right: calc(var(--margem) * -1);
+      padding: 0 var(--margem);
+      scrollbar-width: none;
+    }
+    .perfis::-webkit-scrollbar { display: none; }
+    .perfis li { scroll-snap-align: start; }
+
+    /* --- setas e pontos, no padrao do carrossel de treinamentos ---------- */
+    .perfis-caixa { position: relative; }
+
+    .perfil-seta {
+      position: absolute;
+      top: 128px;                 /* sobre a fotografia, nao sobre o texto */
+      z-index: 3;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid rgba(245, 241, 234, 0.3);
+      border-radius: 999px;
+      background: rgba(10, 10, 10, 0.72);
+      backdrop-filter: blur(4px);
+      color: var(--creme);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      transition: opacity 0.25s, border-color 0.25s;
+    }
+    .perfil-seta-ant { left: 8px; }
+    .perfil-seta-prox { right: 8px; }
+    .perfil-seta[disabled] { opacity: 0; pointer-events: none; }
+    .perfil-seta:focus-visible { outline: 2px solid var(--creme); outline-offset: 3px; }
+
+    .perfis-pontos {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 18px 0 0;
+    }
+    .perfil-ponto {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(245, 241, 234, 0.28);
+      cursor: pointer;
+      transition: width 0.3s, background-color 0.3s;
+    }
+    .perfil-ponto[aria-current="true"] { width: 22px; background: var(--brasa); }
+    .perfil-ponto:focus-visible { outline: 2px solid var(--creme); outline-offset: 3px; }
+    /* seletor com filho direto de proposito: a etapa do Percurso se ancora na
+       forma sem `>` para estender o divisor, e duas iguais tornariam a troca
+       ambigua. */
+    .perfis > li + li::before { display: none; }
   }
 
   /* ---------------------------------------------------------------------
@@ -899,6 +1042,26 @@
     .depoimento-x { display: none; }
   }
 
+  /* --- Depoimento no celular: o video entra no meio do relato -----------
+     O pedido do Zamir: o video fica entre a frase em destaque e a assinatura.
+     A coluna de texto vive num <div> sem classe, entao ela vira
+     "display: contents" e os filhos sobem para a grade, virando irmaos do
+     video. Ai o "order" resolve a posicao. O "row-gap" de 44px tinha de ir a
+     zero junto: com os filhos soltos ele passaria a separar TODOS os textos,
+     e nao so o texto do video. O respiro do video vira margem propria. */
+  @media (max-width: 1024px) {
+    .depoimento-grade { row-gap: 0; align-items: stretch; }
+    .depoimento-grade > div { display: contents; }
+    .depoimento-sobretitulo { order: 1; }
+    .depoimento h2 { order: 2; }
+    .depoimento-apoio { order: 3; }
+    .depoimento-frase { order: 4; }
+    .depoimento-video { order: 5; margin: 30px 0 4px; }
+    .depoimento-assinatura { order: 6; }
+    .depoimento .acao { order: 7; }
+    .depoimento-nota { order: 8; }
+  }
+
   /* ---------------------------------------------------------------------
      DA PERCEPCAO A ACAO  (o que sera trabalhado)
 
@@ -1049,6 +1212,63 @@
 
   @media (max-width: 1024px) {
     .percurso-trilha { display: none; }   /* so significa algo com as 4 numa linha */
+  }
+
+  /* --- Percurso no celular, no formato do gabarito -----------------------
+     Mudancas de estrutura, medidas no gabarito que o Zamir mandou:
+       1. o numeral 01..04 sai. Ele existia para ancorar a trilha horizontal,
+          e a trilha ja nao aparece no celular: sem ela o numero vira enfeite.
+       2. os topicos deixam de correr em linha com ponto medio e viram lista
+          vertical com marcador, um por linha.
+       3. o corpo dos topicos sobe de 13 para 15px. A 13 ficava abaixo do
+          corpo de leitura que a home usa, que e 15.
+     A tipografia continua Jost. O gabarito rende os titulos em serifa, mas a
+     pagina inteira e sem serifa e trocar isso numa dobra so quebraria a
+     harmonia que estamos justamente perseguindo. */
+  @media (max-width: 1024px) {
+    .etapas { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+  }
+
+  @media (max-width: 900px) {
+    .etapa-num { display: none; }
+
+    /* COLUNA UNICA. A regra base de quatro colunas e declarada DEPOIS das
+       media queries herdadas dos perfis, entao ela sempre vencia e a dobra
+       nunca quebrava no celular. A reducao precisa morar aqui, depois da
+       base, para valer. */
+    .etapas {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: clamp(30px, 5vh, 44px);
+    }
+    .etapas > li + li { margin-top: 0; }
+
+    .etapa-verbo { margin-top: 0; }
+    .etapa-titulo { margin-top: clamp(6px, 1vh, 10px); }
+
+    .etapa-itens {
+      display: block;
+      overflow: visible;
+      margin-top: clamp(10px, 1.6vh, 16px);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .etapa-itens > li {
+      display: block;
+      position: relative;
+      padding-left: 26px;
+      margin-top: 7px;
+    }
+    /* o marcador passa a valer para TODOS os topicos, e nao so a partir do
+       segundo, porque agora ele abre a linha em vez de separar dois itens */
+    .etapa-itens > li::before,
+    .etapa-itens > li + li::before {
+      content: "\25B7";
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform: none;
+      color: rgba(245, 241, 234, 0.45);
+    }
   }
 
   /* ---------------------------------------------------------------------
@@ -1279,6 +1499,24 @@
     .rodape-topo { flex-direction: column; align-items: flex-start; gap: 26px; }
     .rodape-links { flex-direction: column; gap: 10px; }
   }
+
+  /* --- recuo lateral unico no celular ------------------------------------
+     Um so token de margem para a pagina inteira abaixo de 900px. Ver o
+     gerador para a medicao que motivou isto. */
+  @media (max-width: 899.98px) {
+    .liderancas-grade,
+    .percurso-grade,
+    .decisao-grade,
+    .rodape-grade,
+    .depoimento-grade,
+    .espelho-grade {
+      padding-left: var(--margem);
+      padding-right: var(--margem);
+    }
+    /* o corpo do Percurso tem um recuo proprio de 1,7% que existe so para
+       reproduzir o gabarito de desktop; no celular ele vira ruido */
+    .percurso-corpo { padding-left: 0; padding-right: 0; }
+  }
 </style>
 </head>
 <body>
@@ -1478,12 +1716,13 @@
 
     <p class="liderancas-apoio">Conhe&ccedil;a algumas das pessoas que viveram o Xtreme Leader e os contextos em que exercem sua lideran&ccedil;a.</p>
 
-    <ul class="perfis">
+    <div class="perfis-caixa">
+      <ul class="perfis">
       <li>
         <img class="perfil-foto" src="assets/liderancas/janoel-lopes.webp" alt="Janoel Lopes, CFO da Mercosul Motores"
              loading="lazy" style="object-position: 50% 38%">
         <span class="perfil-nome">Janoel Lopes</span>
-        <span class="perfil-funcao">CFO da Mercosul Motores</span>
+        <span class="perfil-funcao">CFO e S&oacute;cio da Mercosul Motores</span>
         <span class="perfil-descricao">Lidera a &aacute;rea financeira de uma ind&uacute;stria com parque fabril de 32 mil m&sup2;, mais de 400 colaboradores e uma rede autorizada com mais de 300 parceiros no Brasil.</span>
       </li>
       <li>
@@ -1514,10 +1753,73 @@
         <span class="perfil-funcao">CEO da Pilati M&oacute;veis</span>
         <span class="perfil-descricao">Lidera uma ind&uacute;stria com quatro d&eacute;cadas de mercado, f&aacute;brica de 7.200 m&sup2;, cerca de 100 colaboradores e faturamento anual de R$ 100 milh&otilde;es.</span>
       </li>
-    </ul>
+      </ul>
+      <button type="button" class="perfil-seta perfil-seta-ant" data-perfil="-1" aria-label="Perfil anterior">&#8249;</button>
+      <button type="button" class="perfil-seta perfil-seta-prox" data-perfil="1" aria-label="Proximo perfil">&#8250;</button>
+    </div>
+
+    <div class="perfis-pontos" role="tablist" aria-label="Escolher perfil"><button type="button" class="perfil-ponto" data-perfil-ir="0" aria-label="Ir para o perfil 1"></button><button type="button" class="perfil-ponto" data-perfil-ir="1" aria-label="Ir para o perfil 2"></button><button type="button" class="perfil-ponto" data-perfil-ir="2" aria-label="Ir para o perfil 3"></button><button type="button" class="perfil-ponto" data-perfil-ir="3" aria-label="Ir para o perfil 4"></button><button type="button" class="perfil-ponto" data-perfil-ir="4" aria-label="Ir para o perfil 5"></button></div>
 
   </div>
 </section>
+
+<script>
+  /* Setas e pontos dos perfis. A rolagem e nativa: o script so LE a posicao e
+     escreve de volta quando alguem clica. Sem motor proprio, sem animacao
+     concorrente com o dedo. */
+  (function () {
+    var caixa = document.querySelector('.perfis-caixa');
+    var trilho = document.querySelector('.perfis');
+    if (!caixa || !trilho) return;
+    var cartoes = [].slice.call(trilho.children);
+    var pontos = [].slice.call(document.querySelectorAll('.perfil-ponto'));
+    var ant = caixa.querySelector('.perfil-seta-ant');
+    var prox = caixa.querySelector('.perfil-seta-prox');
+    if (cartoes.length < 2) return;
+
+    function passo() {
+      if (cartoes.length < 2) return trilho.clientWidth;
+      return cartoes[1].getBoundingClientRect().left - cartoes[0].getBoundingClientRect().left;
+    }
+    function indice() {
+      var p = passo();
+      return p > 0 ? Math.round(trilho.scrollLeft / p) : 0;
+    }
+    function pintar() {
+      var i = indice();
+      pontos.forEach(function (b, n) {
+        if (n === i) b.setAttribute('aria-current', 'true');
+        else b.removeAttribute('aria-current');
+      });
+      if (ant) ant.disabled = trilho.scrollLeft <= 4;
+      if (prox) prox.disabled = trilho.scrollLeft >= trilho.scrollWidth - trilho.clientWidth - 4;
+    }
+    function irPara(i) {
+      var alvo = Math.max(0, Math.min(i, cartoes.length - 1));
+      var destino = alvo * passo();
+      trilho.scrollTo({ left: destino, behavior: 'smooth' });
+      /* Rede de seguranca: em alguns contextos o scroll suave nao anda e o
+         trilho fica parado sem erro nenhum. Se em 250ms nao saiu do lugar,
+         escreve direto, que sempre funciona. */
+      setTimeout(function () {
+        if (Math.abs(trilho.scrollLeft - destino) > 4) trilho.scrollLeft = destino;
+        pintar();
+      }, 250);
+      /* segunda leitura, depois do movimento suave terminar */
+      setTimeout(pintar, 650);
+    }
+
+    [].slice.call(caixa.querySelectorAll('[data-perfil]')).forEach(function (b) {
+      b.addEventListener('click', function () { irPara(indice() + (+b.getAttribute('data-perfil'))); });
+    });
+    pontos.forEach(function (b, n) {
+      b.addEventListener('click', function () { irPara(n); });
+    });
+    trilho.addEventListener('scroll', pintar, { passive: true });
+    window.addEventListener('resize', pintar);
+    pintar();
+  })();
+</script>
 
 
 <section class="depoimento" aria-labelledby="depoimento-titulo">
