@@ -23,7 +23,7 @@
   /* LP 2, novo design: azul-noite, vermelho do Xtreme só nas ações e fotos reais grandes. */
   :root {
     --noite: #040918; --marinho: #0C1630; --tinta: #0B1224; --apoio: #465067; --claro: #C9D0E2; --nevoa: #F2F4F8;
-    --vermelho: #D3131C; --margem: clamp(22px, 5vw, 88px); --vao: clamp(76px, 12vh, 136px);
+    --vermelho: #D3131C; --margem: clamp(22px, 5vw, 88px); --vao: clamp(28px, 7vh, 96px);
     --curva: cubic-bezier(0.65, 0, 0.2, 1);
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -36,14 +36,15 @@
   b { font-weight: 620; }
   [hidden] { display: none !important; }
   h1, h2, h3, h4, blockquote { font-weight: 640; text-wrap: balance; }
-  h1 { font-size: clamp(40px, 4.9vw, 84px); line-height: 1.03; letter-spacing: -0.042em; }
-  h2 { font-size: clamp(32px, 3.7vw, 60px); line-height: 1.07; letter-spacing: -0.036em; }
+  h1 { font-size: clamp(40px, min(4.9vw, 10.2vh), 84px); line-height: 1.03; letter-spacing: -0.042em; }
+  h2 { font-size: clamp(32px, min(3.7vw, 7.4vh), 64px); line-height: 1.07; letter-spacing: -0.036em; }
   h3 { line-height: 1.18; letter-spacing: -0.024em; }
   .apoio { max-width: 34em; font-size: clamp(18px, 1.35vw, 21px); line-height: 1.5; color: var(--apoio); text-wrap: pretty; }
-  h2 + .apoio { margin-top: 22px; }
+  h2 + .apoio { margin-top: clamp(12px, 2.6vh, 24px); }
   .nota { font-size: 16px; line-height: 1.5; color: var(--apoio); }
   :focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
-  .bloco { padding: var(--vao) 0; transition: background-color 0.4s; }
+  /* Cada dobra ocupa a tela: letra, foto e espaço se medem também pela altura da janela. */
+  .bloco { display: flex; align-items: center; min-height: 100vh; min-height: 100svh; padding: var(--vao) 0; }
   .miolo { width: 100%; max-width: 1480px; margin: 0 auto; padding: 0 var(--margem); }
   .duas { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(40px, 7vw, 120px); align-items: start; }
   .noite { background: var(--noite); color: #FFF; }
@@ -67,154 +68,168 @@
   .falar { font-weight: 550; text-underline-offset: 5px; text-decoration-thickness: 1px; }
   .texto-abre { margin-top: auto; width: min(58%, 860px); padding: 40px 0 clamp(36px, 7vh, 72px) var(--margem); }
   .abertura .apoio { max-width: 31em; margin-top: 24px; font-size: clamp(18px, 1.4vw, 22px); color: var(--claro); }
-  .linha { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 40px; margin-top: 36px; }
+  .linha { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 40px; margin-top: clamp(20px, 4.4vh, 40px); }
   .linha dl { display: flex; gap: 36px; }
   .linha dt { font-size: 16px; color: var(--claro); }
   .linha dd { font-weight: 620; white-space: nowrap; }
   .teste-info { margin-top: 18px; font-size: 16px; color: var(--claro); }
 
-  /* ---------- Teste e leitura ---------- */
-  .teste-texto .nota { max-width: 30em; margin-top: 28px; }
+  /* ---------- Dobra: ocupa a tela, com letra e espaço medidos também pela altura ---------- */
+  .dobra { display: flex; align-items: center; min-height: 100vh; min-height: 100svh; padding: clamp(28px, 7vh, 88px) 0; transition: background-color 0.4s; }
+
+  /* ---------- Teste: apresentação, pergunta e resultado ---------- */
+  .teste h2 { font-size: clamp(34px, min(4.4vw, 8.4vh), 76px); line-height: 1.04; letter-spacing: -0.042em; }
+  .teste h2:focus, .teste h3:focus { outline: none; }
+  #teste { padding: clamp(20px, 5vh, 72px) 0; }
+  #inicio > h2 { margin-bottom: clamp(14px, 3.8vh, 46px); font-size: clamp(34px, min(4.4vw, 7.6vh), 76px); }
+  .teste .duas { column-gap: clamp(36px, 5vw, 96px); }
+  .teste-texto h3 { font-size: clamp(26px, min(2.6vw, 5.2vh), 44px); line-height: 1.1; letter-spacing: -0.034em; }
+  .teste-texto .apoio { margin-top: clamp(12px, 2.4vh, 22px); }
+  .teste-texto .nota { max-width: 30em; margin-top: clamp(14px, 3vh, 28px); }
   .fita { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
   .fita i { height: 6px; border-radius: 3px; background: #DCE0E9; }
   .fita .agora { background: var(--tinta); }
   .fita .feita { background: var(--vermelho); }
-  .conta { margin-top: 18px; font-size: 17px; color: var(--apoio); }
-  .painel h3 { min-height: 2.36em; margin-top: 8px; font-size: clamp(23px, 2vw, 32px); }
-  .painel h3:focus, .leitura h2:focus { outline: none; }
-  .opcoes { display: grid; gap: 8px; margin-top: 22px; }
-  .opcoes button { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 58px; padding: 13px 20px; border: 0; border-radius: 8px; background: var(--nevoa); line-height: 1.4; text-align: left; cursor: pointer; transition: background-color 0.12s, color 0.12s; }
+  .conta { margin-top: clamp(8px, 1.8vh, 18px); font-size: 17px; color: var(--apoio); }
+  .painel h3 { min-height: 2.36em; margin-top: clamp(2px, 0.8vh, 8px); font-size: clamp(22px, min(2vw, 3.7vh), 32px); }
+  .opcoes { display: grid; gap: clamp(5px, 1vh, 8px); margin-top: clamp(8px, 1.9vh, 22px); }
+  .opcoes button { display: flex; align-items: center; gap: 16px; width: 100%; min-height: clamp(43px, 6.4vh, 58px); padding: 8px 20px; border: 0; border-radius: 8px; background: var(--nevoa); line-height: 1.35; text-align: left; cursor: pointer; transition: background-color 0.12s, color 0.12s; }
   .opcoes button::before { content: ""; flex: none; width: 20px; height: 20px; border: 2px solid #7B859B; border-radius: 50%; background: #FFF; }
   .opcoes button:hover { background: #E3E7EF; }
   .opcoes button:hover::before { border-color: var(--tinta); }
   .opcoes button:active, .opcoes button[aria-pressed="true"] { background: var(--tinta); color: #FFF; }
   .opcoes button:active::before, .opcoes button[aria-pressed="true"]::before { border: 6px solid #FFF; background: var(--vermelho); }
   .voltar { min-height: 44px; padding: 8px 0; border: 0; background: none; font-weight: 550; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
-  .painel .voltar { margin-top: 12px; }
+  .painel .voltar { display: block; margin-top: 4px; } .painel .voltar:disabled { visibility: hidden; }
 
-  .leitura.surge > * { animation: chegar 0.6s var(--curva) both; }
-  @keyframes chegar { from { opacity: 0; transform: translateY(18px); } }
-  .leitura-corpo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(40px, 7vw, 120px); row-gap: 48px; align-items: start; }
-  .inicial { margin-bottom: 14px; color: var(--claro); }
-  .leitura h2 { font-size: clamp(34px, 4.6vw, 76px); line-height: 1.04; letter-spacing: -0.042em; }
-  .essencia { max-width: 30em; margin-top: 24px; font-size: clamp(19px, 1.55vw, 24px); line-height: 1.45; text-wrap: pretty; }
-  .leitura dl > div + div { margin-top: 28px; }
-  .leitura dt { color: var(--claro); }
-  .leitura dd { margin-top: 4px; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.45; text-wrap: pretty; }
-  .um .detalhe { grid-column: 2; grid-row: 1 / 3; padding-top: 44px; }
-  .um .leitura-corpo { grid-template-rows: auto 1fr; row-gap: 36px; }
-  .um .convite-leitura { margin-top: 0; }
-  .convite-leitura { margin-top: 36px; }
-  .convite-leitura > p:first-child { max-width: 34em; margin-bottom: 24px; color: var(--claro); }
-  .leitura .nota { max-width: 44em; margin-top: 20px; }
-  .dupla .cheio { grid-column: 1 / -1; }
-  .dupla .leitura-corpo { grid-template-columns: 1fr 1fr; }
-  .dupla h2 { max-width: 17em; font-size: clamp(34px, 4.2vw, 68px); }
-  .dupla h3 { font-size: clamp(26px, 2.3vw, 36px); }
-  .dupla .essencia { margin: 10px 0 28px; font-size: clamp(18px, 1.35vw, 21px); }
-  .dupla .convite-leitura, .varios .convite-leitura { margin-top: 0; }
-  .varios .leitura-corpo > div + div { padding-top: 44px; }
-  .sete { margin-top: clamp(48px, 8vh, 84px); }
-  .sete h3 { font-size: 20px; letter-spacing: -0.015em; }
-  .sete ul { display: flex; gap: 4px; margin-top: 16px; }
-  .sete li { flex: var(--n) 1 0; min-width: 0; font-size: 16px; line-height: 1.35; color: var(--claro); }
-  .sete li::before { content: ""; display: block; height: 10px; margin-bottom: 12px; border-radius: 3px; background: #5C6885; }
+  .leitura.surge > * { animation: chegar 0.5s var(--curva) both; }
+  @keyframes chegar { from { opacity: 0; transform: translateY(14px); } }
+  .rotulo { margin-bottom: 8px; font-size: 20px; font-weight: 620; letter-spacing: -0.015em; }
+  .essencia { max-width: 30em; margin-top: clamp(12px, 2.4vh, 22px); font-size: clamp(18px, min(1.5vw, 2.9vh), 23px); line-height: 1.42; text-wrap: pretty; }
+  .leitura dt { font-size: 17px; color: var(--claro); }
+  .leitura dd { margin-top: 2px; font-size: clamp(17px, min(1.3vw, 2.5vh), 21px); line-height: 1.42; text-wrap: pretty; }
+  .leitura dl > div + div { margin-top: clamp(12px, 2.6vh, 26px); }
+  .convite-leitura .acoes { margin-top: clamp(18px, 3.4vh, 32px); }
+  .leitura .nota { max-width: 46em; text-wrap: pretty; }
+  .leitura-corpo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(40px, 6vw, 104px); align-items: center; }
+  .dupla .leitura-corpo { align-items: start; row-gap: clamp(18px, 3.6vh, 40px); }
+  .dupla .topo-dupla { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 40px; }
+  .dupla h2 { font-size: clamp(30px, min(3.2vw, 6vh), 54px); } .dupla .rotulo { margin-bottom: 2px; }
+  .dupla .fecho { margin-top: clamp(14px, 3vh, 40px); }
+  .dupla .convite-leitura .acoes { margin-top: 0; }
+  .dupla h3 { font-size: clamp(24px, min(2vw, 3.8vh), 32px); }
+  .dupla .essencia { margin: 4px 0 clamp(10px, 2vh, 20px); font-size: clamp(17px, min(1.3vw, 2.5vh), 21px); }
+  .dupla dl > div + div { margin-top: clamp(8px, 1.6vh, 18px); }
+  .fecho { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); column-gap: clamp(32px, 4vw, 72px); align-items: end; margin-top: clamp(20px, 5vh, 56px); }
+  .sete h3 { font-size: 17px; letter-spacing: -0.01em; }
+  .sete ul { display: flex; gap: 4px; margin-top: 10px; }
+  .sete li { flex: var(--n) 1 0; min-width: min(122px, calc((100% - 20px) / 6)); font-size: 16px; line-height: 1.3; color: var(--claro); }
+  .sete li::before { content: ""; display: block; height: 8px; margin-bottom: 8px; border-radius: 3px; background: #5C6885; }
   .sete .maior::before { background: var(--vermelho); }
   .sete b { display: block; color: #FFF; }
+  .varios .sete ul { display: grid; gap: clamp(8px, 1.8vh, 18px); margin-top: 16px; }
+  .varios .sete li { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; font-size: 18px; }
+  .varios .sete li::before { display: none; }
+  .varios .sete b { font-size: clamp(20px, min(1.9vw, 3.8vh), 30px); letter-spacing: -0.028em; }
+  .varios .fecho { grid-template-columns: minmax(0, 1fr); }
 
   /* ---------- A sala, com o vídeo e os números ---------- */
-  .sala { position: relative; display: flex; align-items: flex-end; min-height: min(92vh, 860px); background: var(--noite); color: #FFF; isolation: isolate; overflow: hidden; }
+  .sala { position: relative; display: flex; align-items: flex-end; min-height: 100vh; min-height: 100svh; background: var(--noite); color: #FFF; isolation: isolate; overflow: hidden; }
   .sala > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; }
   .sala::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(4,9,24,0.12) 20%, rgba(4,9,24,0.5) 55%, rgba(4,9,24,0.94) 88%, var(--noite)); }
-  .sala .miolo { padding-top: 200px; padding-bottom: clamp(44px, 7vh, 76px); }
+  .sala .miolo { padding-top: 120px; padding-bottom: clamp(44px, 7vh, 76px); }
   .ver { display: inline-flex; align-items: center; gap: 20px; border: 0; background: none; font-size: clamp(21px, 1.8vw, 28px); font-weight: 620; letter-spacing: -0.02em; line-height: 1.25; text-align: left; cursor: pointer; }
   .ver i, .tocar { display: grid; place-items: center; width: 84px; height: 84px; flex: none; padding-left: 5px; border: 0; border-radius: 50%; background: #FFF; color: var(--vermelho); transition: transform 0.15s; }
   .ver svg, .tocar svg { width: 25px; }
   .ver:hover i, .tocar:hover { transform: scale(1.06); }
   .ver small { display: block; margin-top: 2px; font-size: 17px; font-weight: 400; letter-spacing: 0; }
-  .sala dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 24px 48px; margin-top: clamp(56px, 10vh, 110px); }
+  .sala dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 24px 48px; margin-top: clamp(36px, 9vh, 110px); }
   .sala dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
   .sala dd { font-size: clamp(44px, 5.4vw, 92px); font-weight: 640; line-height: 1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
-  .sala dt { max-width: 17em; margin-top: 12px; line-height: 1.4; }
+  .sala dt { text-wrap: balance; max-width: 17em; margin-top: 12px; line-height: 1.4; }
 
   /* ---------- Os Três Dias ---------- */
   .cabeca { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(40px, 7vw, 120px); align-items: end; }
   .cabeca .apoio { margin-top: 0; }
-  .foto { width: 100%; height: clamp(300px, 43vw, 660px); margin-top: clamp(36px, 6vh, 64px); border-radius: 14px; object-fit: cover; object-position: 50% 12%; }
-  .dias ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(30px, 4.5vw, 76px); margin-top: clamp(32px, 5vh, 52px); }
+  .dias-grade { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(36px, 5vw, 88px); margin-top: clamp(20px, 5vh, 56px); }
+  .foto { width: 100%; height: 100%; min-height: 0; max-height: none; border-radius: 14px; object-fit: cover; object-position: 38% 20%; contain: size; }
+  .dias ol { display: grid; align-content: space-between; row-gap: clamp(14px, 3.6vh, 44px); min-height: min(50vh, 560px); }
   .data { color: var(--apoio); }
-  .dias h3 { margin-top: 4px; font-size: clamp(28px, 2.5vw, 40px); letter-spacing: -0.034em; }
-  .dias li > p:last-child { max-width: 27em; margin-top: 10px; text-wrap: pretty; }
+  .dias h3 { margin-top: 2px; font-size: clamp(25px, min(2.4vw, 4.6vh), 40px); letter-spacing: -0.034em; }
+  .dias li > p:last-child { font-size: clamp(17px, min(1.2vw, 2.4vh), 20px); line-height: 1.45; max-width: 30em; margin-top: clamp(3px, 0.9vh, 10px); text-wrap: pretty; }
 
   /* ---------- O Que Será Trabalhado ---------- */
-  .forcas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 6vh, 64px) clamp(30px, 4vw, 64px); }
-  .forcas h3 { font-size: clamp(30px, 2.9vw, 46px); letter-spacing: -0.038em; }
-  .forcas p { margin-top: 12px; color: var(--claro); text-wrap: pretty; }
+  .trabalhado .duas { align-items: center; }
+  .forcas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(26px, 7vh, 80px) clamp(30px, 4vw, 64px); }
+  .forcas h3 { font-size: clamp(28px, min(2.9vw, 5.8vh), 50px); letter-spacing: -0.038em; }
+  .forcas p { margin-top: clamp(6px, 1.4vh, 14px); font-size: clamp(17px, min(1.25vw, 2.5vh), 21px); color: var(--claro); text-wrap: pretty; }
   .forcas b { display: block; margin-bottom: 4px; color: #FFF; }
-  .conteudos { margin-top: var(--vao); padding: clamp(30px, 3.4vw, 52px); border-radius: 14px; background: var(--marinho); }
-  .conteudos > h3 { font-size: clamp(23px, 1.8vw, 28px); }
-  .conteudos dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px clamp(24px, 3vw, 48px); margin-top: 26px; }
-  .conteudos dt { font-weight: 620; }
-  .conteudos dd { margin-top: 6px; font-size: 17px; line-height: 1.5; color: var(--claro); }
+  .conteudos { background: var(--marinho); }
+  .conteudos .duas { align-items: center; }
+  .conteudos dl { display: grid; gap: clamp(20px, 5vh, 56px); }
+  .conteudos dt { font-size: clamp(22px, min(2.1vw, 4.2vh), 36px); font-weight: 640; line-height: 1.18; letter-spacing: -0.03em; }
+  .conteudos dd { max-width: 34em; margin-top: clamp(3px, 0.9vh, 8px); font-size: clamp(17px, min(1.3vw, 2.6vh), 21px); line-height: 1.45; text-wrap: pretty; color: var(--claro); }
 
   /* ---------- Quem Já Viveu ---------- */
-  .historia { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); column-gap: clamp(40px, 7vw, 120px); align-items: center; }
-  .quadro { position: relative; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #000; }
+  .historia { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(40px, 7vw, 120px); align-items: center; }
+  .quadro { position: relative; height: min(calc(100vh - 2 * var(--vao)), 760px); aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #000; }
   .quadro video { width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
   .tocar { position: absolute; right: 20px; bottom: 20px; width: 76px; height: 76px; cursor: pointer; }
   .quadro[data-tocando] .tocar { display: none; }
-  .relato blockquote { max-width: 24em; margin-top: 40px; font-size: clamp(24px, 2.3vw, 36px); line-height: 1.25; letter-spacing: -0.028em; }
-  .assinatura { margin-top: 16px; }
-  .relato .acao { margin-top: 30px; }
-  .relato .nota { max-width: 42em; margin-top: 26px; }
-  .pessoas { margin-top: var(--vao); }
-  .subtitulo { max-width: 18em; font-size: clamp(27px, 2.5vw, 40px); letter-spacing: -0.034em; }
-  .perfis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(18px, 1.8vw, 30px); margin-top: clamp(28px, 5vh, 46px); }
-  .perfis img { width: 100%; aspect-ratio: 4 / 5; border-radius: 10px; object-fit: cover; }
-  .perfis h4 { margin-top: 18px; font-size: 20px; line-height: 1.25; letter-spacing: -0.02em; }
+  .relato blockquote { max-width: 24em; margin-top: clamp(18px, 4.4vh, 44px); font-size: clamp(22px, min(2.3vw, 4.2vh), 36px); line-height: 1.25; letter-spacing: -0.028em; }
+  .assinatura { margin-top: clamp(8px, 1.8vh, 16px); }
+  .relato .acao { margin-top: clamp(16px, 3.4vh, 32px); }
+  .relato .nota { max-width: 46em; margin-top: clamp(14px, 2.8vh, 28px); }
+  .pessoas { background: var(--nevoa); }
+  .pessoas .miolo { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 40px; }
+  .pessoas .perfis, .pessoas .perfis-controles { grid-column: 1 / -1; }
+  .pessoas h2 { max-width: 17em; font-size: clamp(30px, min(3vw, 5.8vh), 50px); }
+  .pessoas .acao { grid-column: 2; grid-row: 1; }
+  .perfis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(18px, 1.8vw, 30px); margin-top: clamp(16px, 4vh, 46px); }
+  .perfis img { width: 100%; height: clamp(150px, 34vh, 400px); border-radius: 10px; object-fit: cover; }
+  .perfis h4 { margin-top: clamp(8px, 1.8vh, 18px); font-size: 20px; line-height: 1.25; letter-spacing: -0.02em; }
   .perfis .cargo { margin-top: 2px; font-size: 16px; font-weight: 550; line-height: 1.4; }
-  .perfis .sobre { margin-top: 10px; font-size: 16px; line-height: 1.5; color: var(--apoio); }
+  .perfis .sobre { margin-top: clamp(4px, 1vh, 10px); font-size: 16px; line-height: 1.42; color: var(--apoio); }
   .perfis-controles { display: none; }
-  .pessoas > .acao { margin-top: 44px; }
 
   /* ---------- Marcio ---------- */
-  .conduz { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(40px, 7vw, 120px); align-items: center; }
-  .conduz img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 14px; object-fit: cover; object-position: 40% 20%; }
-  .conduz .acao { margin-top: 34px; }
+  .conduz { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); column-gap: clamp(40px, 7vw, 120px); align-items: center; }
+  .conduz img { width: 100%; height: min(calc(100vh - 2 * var(--vao)), 44vw, 760px); border-radius: 14px; object-fit: cover; object-position: 40% 20%; }
+  .conduz .acao { margin-top: clamp(20px, 4vh, 36px); }
 
   /* ---------- Perguntas ---------- */
-  .perguntas details + details { margin-top: 8px; }
+  .perguntas details + details { margin-top: clamp(5px, 0.9vh, 8px); }
   .perguntas details { border-radius: 10px; background: var(--nevoa); }
-  .perguntas summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 66px; padding: 16px 22px 16px 24px; border-radius: 10px; font-size: 19px; font-weight: 600; line-height: 1.35; letter-spacing: -0.012em; list-style: none; cursor: pointer; }
+  .perguntas summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: clamp(44px, 6.6vh, 66px); padding: 6px 22px 6px 24px; border-radius: 10px; font-size: 19px; font-weight: 600; line-height: 1.35; letter-spacing: -0.012em; list-style: none; cursor: pointer; }
   .perguntas summary::-webkit-details-marker { display: none; }
   .perguntas summary::after { content: "+"; flex: none; font-size: 28px; font-weight: 400; line-height: 1; }
   .perguntas details[open] summary::after { content: "−"; }
-  .perguntas details p { max-width: 40em; padding: 0 24px 24px; }
-  .perguntas .nota { max-width: 42em; margin-top: 24px; }
+  .perguntas details p { max-width: 46em; padding: 0 24px clamp(10px, 2.2vh, 22px); font-size: 17px; line-height: 1.45; }
+  .perguntas .nota { max-width: 46em; margin-top: clamp(10px, 2.2vh, 24px); }
 
   /* ---------- Cadastro ---------- */
   .cadastro { position: relative; isolation: isolate; overflow: hidden; }
   .fundo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; }
   .cadastro::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(4,9,24,0.92), rgba(4,9,24,0.74) 55%, rgba(4,9,24,0.36)); }
   .cadastro-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); column-gap: clamp(40px, 7vw, 120px); align-items: center; }
-  .convite dl { display: grid; gap: 10px; margin-top: 36px; }
+  .convite dl { display: grid; gap: clamp(6px, 1.3vh, 12px); margin-top: clamp(18px, 4.4vh, 40px); }
   .convite dl div { display: grid; grid-template-columns: 136px minmax(0, 1fr); }
   .convite dt { color: var(--claro); }
   .convite dd { font-weight: 620; }
-  .ficha { padding: clamp(26px, 3vw, 44px); border-radius: 14px; background: #FFF; color: var(--tinta); }
+  .ficha { padding: clamp(22px, min(3vw, 4.6vh), 44px) clamp(24px, 3vw, 44px); border-radius: 14px; background: #FFF; color: var(--tinta); }
   .ficha :focus-visible { outline-color: var(--tinta); }
-  .campo + .campo { margin-top: 18px; }
+  .campo + .campo { margin-top: clamp(10px, 2.1vh, 18px); }
   label { display: block; font-weight: 600; }
   label span { font-weight: 400; }
-  .campo input { width: 100%; height: 58px; margin-top: 6px; padding: 0 18px; border: 1.5px solid #7B859B; border-radius: 8px; background: #FFF; font-size: 18px; }
+  .campo input { width: 100%; height: clamp(48px, 7vh, 58px); margin-top: 6px; padding: 0 18px; border: 1.5px solid #7B859B; border-radius: 8px; background: #FFF; font-size: 18px; }
   .campo input:focus { border-color: var(--tinta); outline: 2px solid var(--tinta); outline-offset: 0; }
   .campo input[aria-invalid] { border-color: #B3261E; }
   .erro { font-size: 16px; font-weight: 600; color: #A3211A; }
   .erro:not(:empty) { margin-top: 6px; }
-  .vai-junto { margin-top: 20px; padding: 14px 18px; border-radius: 8px; background: var(--nevoa); font-size: 17px; line-height: 1.45; }
+  .vai-junto { margin-top: clamp(10px, 2vh, 20px); padding: clamp(8px, 1.5vh, 14px) 18px; border-radius: 8px; background: var(--nevoa); font-size: 17px; line-height: 1.45; }
   .vai-junto button { min-height: 28px; border: 0; background: none; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-  form .acao { width: 100%; margin-top: 22px; }
-  .privacidade { margin-top: 16px; font-size: 16px; line-height: 1.5; color: var(--apoio); }
+  form .acao { width: 100%; min-height: clamp(52px, 7.4vh, 60px); margin-top: clamp(12px, 2.4vh, 22px); }
+  .privacidade { margin-top: clamp(8px, 1.7vh, 16px); font-size: 16px; line-height: 1.5; color: var(--apoio); }
   .privacidade a { display: inline-block; padding: 2px 0; }
   .recebido h3 { font-size: clamp(26px, 2.2vw, 34px); }
   .recebido p { margin-top: 12px; }
@@ -244,9 +259,10 @@
   #tela video { width: 100%; max-height: calc(100vh - 150px); border-radius: 8px; background: #000; }
 
   /* ---------- Telas menores ---------- */
+  @media (max-width: 1300px) { .fecho { grid-template-columns: minmax(0, 1fr); row-gap: 18px; } .leitura .nota { max-width: none; } }
+  @media (min-width: 1024px) and (max-height: 740px), (min-width: 1024px) and (max-width: 1320px) { #teste { padding: 18px 0; } .opcoes button { padding: 6px 16px; font-size: 17px; } }
   @media (max-width: 1180px) {
     .texto-abre { width: min(66%, 760px); } .linha { gap: 20px 30px; } .linha dl { gap: 28px; }
-    .conteudos dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 1023.98px) {
     .retrato { inset: 0 0 auto; height: min(118vw, 60svh); }
@@ -262,15 +278,16 @@
     .linha dl { gap: 26px; } .linha dd { font-size: 17px; }
     .teste-info { margin-top: 14px; }
 
-    .duas, .cabeca, .leitura-corpo, .dupla .leitura-corpo, .conduz, .cadastro-grade { grid-template-columns: minmax(0, 1fr); row-gap: 36px; }
+    .duas, .cabeca, .conduz, .cadastro-grade { grid-template-columns: minmax(0, 1fr); row-gap: 36px; }
     .cabeca { row-gap: 18px; }
-    .teste-texto .nota { margin-top: 18px; }
-    .painel h3 { min-height: 0; }
-    .um .detalhe, .varios .leitura-corpo > div + div { padding-top: 0; }
-    .um .detalhe { grid-column: auto; grid-row: auto; }
+    .leitura-corpo, .fecho { grid-template-columns: minmax(0, 1fr); row-gap: clamp(22px, 4vh, 40px); }
+    .teste .painel { order: -1; } .teste .duas { row-gap: 28px; } .painel h3 { min-height: 0; }
+    .dupla .topo-dupla { display: block; } .dupla .convite-leitura .acoes { margin-top: 18px; }
     .forcas { margin-top: 12px; }
-    .historia { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); column-gap: 36px; align-items: start; }
-    .conduz img { max-height: 560px; }
+    .historia { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); column-gap: 36px; align-items: center; } .quadro { width: 100%; height: auto; }
+    .conduz img { height: min(92vw, 52vh, 560px); }
+    .dias-grade { grid-template-columns: minmax(0, 1fr); } .foto { height: 26vh; contain: none; } .dias ol { min-height: 0; margin-top: 28px; }
+    .pessoas .miolo { display: block; } .pessoas .acao { margin-top: 26px; } .perfis img { height: auto; aspect-ratio: 4 / 5; }
     .cadastro::after { background: rgba(4,9,24,0.86); }
     .perfis { display: flex; gap: 18px; margin-left: calc(var(--margem) * -1); margin-right: calc(var(--margem) * -1); padding: 0 var(--margem); scroll-padding: 0 var(--margem); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
     .perfis::-webkit-scrollbar { display: none; }
@@ -282,34 +299,45 @@
   }
   @media (min-width: 600px) and (max-width: 1023.98px) {
     .retrato { height: 68svh; } .retrato::after { top: 62%; }
-    .texto-abre { padding-top: 53svh; }
+    .texto-abre { padding-top: 50svh; }
   }
   @media (max-width: 759.98px) {
-    :root { --vao: 72px; }
-    .dias ol { display: block; }
-    .dias li + li { margin-top: 32px; }
-    .foto { width: calc(100% + 2 * var(--margem)); max-width: none; height: 74vw; margin-left: calc(var(--margem) * -1); border-radius: 0; object-position: 42% 0; }
-    .forcas { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-    .conteudos { margin-left: calc(var(--margem) * -1); margin-right: calc(var(--margem) * -1); padding: 34px var(--margem); border-radius: 0; }
-    .conteudos dl { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    :root { --vao: clamp(30px, 5vh, 48px); }
+    .retrato { height: min(104vw, 50svh); } .topo { padding-top: 14px; }
+    .texto-abre { padding: min(70vw, 33svh) var(--margem) 20px; } h1 { font-size: clamp(31px, 8.6vw, 44px); }
+    .abertura .apoio { margin-top: 10px; font-size: 16px; line-height: 1.42; } .linha { margin-top: 16px; gap: 14px; } .linha .acao { min-height: 54px; } .teste-info { margin-top: 10px; }
+    .conduz img { height: 40vh; } .conduz { row-gap: 22px; } .conduz .acao { margin-top: 18px; }
+    .perfis img { aspect-ratio: 1; } .pessoas .acao { margin-top: 18px; } .perfis-controles { padding-top: 14px; }
+    .dias ol { margin-top: 20px; row-gap: 16px; }
+    .foto { width: calc(100% + 2 * var(--margem)); max-width: none; height: 27vh; margin-left: calc(var(--margem) * -1); border-radius: 0; object-position: 42% 8%; }
+    .forcas { grid-template-columns: minmax(0, 1fr); gap: 20px; }
     .historia { display: block; }
     .historia figure { max-width: 340px; }
     .relato { margin-top: 36px; }
     .relato blockquote { margin-top: 30px; }
-    .sala { min-height: 0; } .sala .miolo { padding-top: 260px; }
+    .sala .miolo { padding-top: 160px; }
     .sala > img { height: 62%; object-position: 72% 40%; } .sala::after { background: linear-gradient(rgba(4,9,24,0.2), rgba(4,9,24,0.55) 34%, var(--noite) 60%); }
-    .sala dl { grid-template-columns: minmax(0, 1fr); gap: 26px; margin-top: 44px; }
-    .sala dt { margin-top: 6px; } .sala dd { font-size: 52px; }
+    .sala dl { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 28px; }
+    .sala dt { margin-top: 6px; } .sala dd { font-size: 46px; }
     .ver i { width: 70px; height: 70px; }
-    .sete ul { display: grid; gap: 14px; }
-    .sete li::before { width: calc(var(--n) / 7 * 100%); margin-bottom: 6px; }
+    .dobra { padding: clamp(20px, 4svh, 44px) 0; }
+    .teste h2 { font-size: clamp(31px, 9.2vw, 44px); } .dupla h2 { font-size: clamp(28px, 8vw, 38px); }
+    #inicio > h2 { margin-bottom: 14px; font-size: clamp(27px, 8vw, 38px); }
+    .teste-texto h3, .teste-texto .apoio { display: none; } .teste-texto .nota { margin-top: 0; }
+    #teste { padding: 22px 0; }
+    .conta { margin-top: 8px; font-size: 16px; } .painel h3 { margin-top: 2px; font-size: clamp(19px, 5.3vw, 24px); }
+    .opcoes { gap: 5px; margin-top: 10px; } .opcoes button { gap: 12px; min-height: 46px; padding: 6px 12px; font-size: 16px; line-height: 1.28; }
+    .opcoes button::before { width: 18px; height: 18px; }
+    .painel .voltar { margin-top: 0; font-size: 16px; } .teste .duas { row-gap: 14px; }
+    .sete ul { display: grid; gap: 10px; } .sete li { min-width: 0; }
+    .sete li::before { width: calc(var(--n) / 7 * 100%); margin-bottom: 5px; }
     .sete b { display: inline; }
-    .leitura .acao, .relato .acao, .pessoas > .acao, .conduz .acao { width: 100%; }
+    .leitura .acao, .relato .acao, .pessoas .acao, .conduz .acao { width: 100%; }
     .acao { padding: 14px 20px; }
     .relato .acao small { display: none; }
     .perguntas summary { padding: 14px 16px 14px 18px; font-size: 18px; }
     .perguntas details p { padding: 0 18px 20px; }
-    .convite dl div { grid-template-columns: 118px minmax(0, 1fr); }
+    .convite dl div { grid-template-columns: 124px minmax(0, 1fr); } .convite dt, .convite dd { font-size: 17px; }
     .ficha { margin: 0 -6px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -344,14 +372,17 @@
   </div>
 </section>
 
-<section class="bloco teste" id="teste" aria-labelledby="t-teste">
-  <div class="miolo duas" id="inicio">
-    <div class="teste-texto">
-      <h2 id="t-teste">Como Você Lidera Quando a Situação Aperta?</h2>
-      <p class="apoio">Em cada situação, escolha o que você mais faria. No fim, veja o perfil que mais aparece nas suas respostas, o que ele fortalece e o que ele custa.</p>
-      <p class="nota">As situações são de quem já conduz uma equipe. Se você está começando a liderar, <a href="#cadastro">converse com a equipe do IBN</a>.</p>
+<section class="teste dobra" id="teste" aria-labelledby="t-teste">
+  <div class="miolo" id="inicio">
+    <h2 id="t-teste">Faça Aqui o Seu Teste de Liderança</h2>
+    <div class="duas">
+      <div class="teste-texto">
+        <h3>Como Você Lidera Quando a Situação Aperta?</h3>
+        <p class="apoio">Em cada situação, escolha o que você mais faria. No fim, veja o perfil que mais aparece nas suas respostas, o que ele fortalece e o que ele custa.</p>
+        <p class="nota">As situações são de quem já conduz uma equipe. Se você está começando a liderar, <a href="#cadastro">converse com a equipe do IBN</a>.</p>
+      </div>
+      <div class="painel" id="painel"><noscript>Para fazer o teste, ative o JavaScript do navegador.</noscript></div>
     </div>
-    <div class="painel" id="painel"><noscript>Para fazer o teste, ative o JavaScript do navegador.</noscript></div>
   </div>
   <div class="miolo leitura" id="leitura" hidden></div>
 </section>
@@ -374,12 +405,14 @@
       <h2 id="t-dias">Cada Dia Prepara o Seguinte</h2>
       <p class="apoio">São três dias presenciais de conteúdo, reflexão e prática. As atividades você conhece em sala, porque a vivência faz parte do treinamento.</p>
     </div>
+    <div class="dias-grade">
     <img class="foto" src="assets/frente-a-frente.webp" alt="Dois participantes frente a frente na sala do Xtreme Leader" loading="lazy" width="1810" height="1026">
     <ol>
       <li><p class="data">Sexta-Feira, 12 de Março</p><h3>Reconhecer</h3><p>Você olha para as suas reações sob pressão e percebe o que elas provocam em quem está por perto.</p></li>
       <li><p class="data">Sábado, 13 de Março</p><h3>Compreender</h3><p>Você entende o que o medo, a tristeza, a raiva e a alegria fazem com as suas decisões.</p></li>
       <li><p class="data">Domingo, 14 de Março</p><h3>Decidir</h3><p>Você organiza a sua Roda da Vida e escolhe o que vai praticar no trabalho e em casa.</p></li>
     </ol>
+    </div>
   </div>
 </section>
 
@@ -397,15 +430,18 @@
         <li><h3>Autocontrole</h3><p><b>Perceber antes de responder.</b> Sob pressão, ajuda a conduzir a reunião em vez de reagir a ela.</p></li>
       </ul>
     </div>
-    <div class="conteudos">
-      <h3>Os Conteúdos dos Três Dias</h3>
+  </div>
+</section>
+
+<section class="bloco noite conteudos" id="conteudos" aria-labelledby="t-conteudos">
+  <div class="miolo duas">
+      <h2 id="t-conteudos">Os Conteúdos dos Três Dias</h2>
       <dl>
         <div><dt>As 16 Leis do Sucesso</dt><dd>Direção, confiança, iniciativa e autocontrole estão entre elas, com entusiasmo, imaginação e concentração.</dd></div>
         <div><dt>Metas e Realização</dt><dd>Metas de curto e de longo prazo, com um sistema para chegar a cada uma.</dd></div>
         <div><dt>Inteligência Emocional</dt><dd>O que o medo, a tristeza, a raiva e a alegria fazem com a sua forma de decidir.</dd></div>
         <div><dt>Roda da Vida</dt><dd>Ações para crescer no trabalho e estar presente em casa.</dd></div>
       </dl>
-    </div>
   </div>
 </section>
 
@@ -426,8 +462,11 @@
       <p class="nota">Este é um relato pessoal. Estêvão também participou do treinamento Vendedor Sucesso, do IBN Life. Experiências e resultados dependem do contexto, das decisões e da aplicação de cada participante.</p>
     </div>
   </div>
-  <div class="miolo pessoas">
-    <h3 class="subtitulo">Cinco Lideranças Que Também Viveram os Três Dias</h3>
+</section>
+
+<section class="bloco pessoas" id="liderancas" aria-labelledby="t-liderancas">
+  <div class="miolo">
+    <h2 id="t-liderancas">Cinco Lideranças Que Também Viveram os Três Dias</h2>
     <ul class="perfis" tabindex="0" aria-label="Pessoas que viveram o Xtreme Leader">
       <li><img src="assets/liderancas/janoel-lopes.webp" alt="Janoel Lopes" loading="lazy" style="object-position: 50% 38%"><h4>Janoel Lopes</h4><p class="cargo">CFO e Sócio da Mercosul Motores</p><p class="sobre">Lidera a área financeira de uma indústria com parque fabril de 32 mil m², mais de 400 colaboradores e uma rede autorizada com mais de 300 parceiros no Brasil.</p></li>
       <li><img src="assets/liderancas/marcio-dalmoro.webp" alt="Márcio Dalmoro" loading="lazy" style="object-position: 50% 8%"><h4>Márcio Dalmoro</h4><p class="cargo">CEO e Sócio-Proprietário da Alea Vivo</p><p class="sobre">Comanda uma rede com mais de 140 lojas físicas e 700 colaboradores, presente em quatro estados.</p></li>
@@ -459,14 +498,14 @@
   <div class="miolo duas">
     <h2 id="t-perguntas">O Que Quem Lidera Pergunta Antes de Participar</h2>
     <div>
-    <details open><summary>Preciso Ter um Cargo de Liderança?</summary><p>Não. A imersão começa pela liderança de si. Ela serve para quem já conduz pessoas e para quem está se preparando para conduzir.</p></details>
-      <details><summary>Qual É a Diferença para um Curso de Gestão?</summary><p>Um curso de gestão ensina processos e ferramentas para conduzir a empresa. O Xtreme trabalha quem conduz: emoções, confiança, iniciativa e metas. Os dois se completam.</p></details>
-      <details><summary>Quero Levar Meu Sócio ou Minha Equipe. Como Faço?</summary><p>Preencha o cadastro com o nome da empresa. A equipe do IBN conversa com você e orienta as vagas de quem vai junto.</p></details>
-      <details><summary>Como São os Três Dias?</summary><p>Você alterna conteúdo, reflexão e atividades práticas. A sequência leva você a reconhecer suas reações, compreender o efeito delas e decidir o que vai praticar depois.</p></details>
-      <details><summary>Já Fiz Outros Treinamentos. Vale para Mim?</summary><p>Sim. O conteúdo é vivido em sala e parte do momento em que você está. Conte na conversa o que você já fez, e a equipe do IBN mostra o que o Xtreme trabalha de diferente.</p></details>
-      <details><summary>E Depois dos Três Dias?</summary><p>Você volta com escolhas definidas para praticar no trabalho e em casa. Para quem quer continuar, o passo seguinte na jornada do IBN é o Supreme Life, e a equipe orienta o melhor momento.</p></details>
-      <details><summary>O Treinamento Garante Resultados?</summary><p>Não. Cada pessoa chega com uma história e decide como vai aplicar o que percebeu nos três dias.</p></details>
-      <details><summary>Como Recebo o Endereço e o Investimento?</summary><p>Preencha o cadastro desta página. A equipe do IBN envia as informações da 79ª edição pelo WhatsApp.</p></details>
+    <details name="perguntas" open><summary>Preciso Ter um Cargo de Liderança?</summary><p>Não. A imersão começa pela liderança de si. Ela serve para quem já conduz pessoas e para quem está se preparando para conduzir.</p></details>
+      <details name="perguntas"><summary>Qual É a Diferença para um Curso de Gestão?</summary><p>Um curso de gestão ensina processos e ferramentas para conduzir a empresa. O Xtreme trabalha quem conduz: emoções, confiança, iniciativa e metas. Os dois se completam.</p></details>
+      <details name="perguntas"><summary>Quero Levar Meu Sócio ou Minha Equipe. Como Faço?</summary><p>Preencha o cadastro com o nome da empresa. A equipe do IBN conversa com você e orienta as vagas de quem vai junto.</p></details>
+      <details name="perguntas"><summary>Como São os Três Dias?</summary><p>Você alterna conteúdo, reflexão e atividades práticas. A sequência leva você a reconhecer suas reações, compreender o efeito delas e decidir o que vai praticar depois.</p></details>
+      <details name="perguntas"><summary>Já Fiz Outros Treinamentos. Vale para Mim?</summary><p>Sim. O conteúdo é vivido em sala e parte do momento em que você está. Conte na conversa o que você já fez, e a equipe do IBN mostra o que o Xtreme trabalha de diferente.</p></details>
+      <details name="perguntas"><summary>E Depois dos Três Dias?</summary><p>Você volta com escolhas definidas para praticar no trabalho e em casa. Para quem quer continuar, o passo seguinte na jornada do IBN é o Supreme Life, e a equipe orienta o melhor momento.</p></details>
+      <details name="perguntas"><summary>O Treinamento Garante Resultados?</summary><p>Não. Cada pessoa chega com uma história e decide como vai aplicar o que percebeu nos três dias.</p></details>
+      <details name="perguntas"><summary>Como Recebo o Endereço e o Investimento?</summary><p>Preencha o cadastro desta página. A equipe do IBN envia as informações da 79ª edição pelo WhatsApp.</p></details>
       <p class="nota">O Xtreme é um treinamento de desenvolvimento pessoal. Quem faz acompanhamento médico ou psicológico segue com ele.</p>
     </div>
   </div>
@@ -492,7 +531,7 @@
         <div class="campo"><label for="nome">Nome</label><input id="nome" name="nome" type="text" autocomplete="name" required aria-describedby="e-nome"><p class="erro" id="e-nome" role="alert"></p></div>
         <div class="campo"><label for="whats">WhatsApp com DDD</label><input id="whats" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" required aria-describedby="e-whats"><p class="erro" id="e-whats" role="alert"></p></div>
         <div class="campo"><label for="empresa">Empresa <span>(opcional)</span></label><input id="empresa" name="empresa" type="text" autocomplete="organization"></div>
-        <p class="vai-junto" id="vai-junto" hidden>Sua leitura vai junto: <b id="vai-perfil"></b>. <button type="button" id="nao-vai">Não Enviar</button></p>
+        <p class="vai-junto" id="vai-junto" hidden>Seu resultado vai junto: <b id="vai-perfil"></b>. <button type="button" id="nao-vai">Não Enviar</button></p>
         <button class="acao" type="submit">Conversar com a Equipe</button>
         <p class="privacidade">Ao enviar, você autoriza o contato da equipe do IBN pelo WhatsApp. <a href="#privacidade" data-privacidade>Política de Privacidade</a></p>
       </form>
@@ -588,18 +627,16 @@
   var PERFIS = {"C": {"nome": "Liderança Compreensiva", "essencia": "Conduz pela escuta. Lê o momento de cada pessoa e ajusta a condução ao que encontra pela frente.", "fortalece": "Acolhimento, leitura individual, confiança para a pessoa contar o problema antes que ele cresça.", "custo": "A exceção vira regra e a cobrança se dissolve. O time aprende que sempre existe uma justificativa aceita, e você termina carregando o problema que era do outro.", "sinal": "As conversas de ajuste terminam sempre em um acordo novo, e o prazo continua onde estava."}, "E": {"nome": "Liderança por Exemplo", "essencia": "Conduz pela coerência entre discurso e prática. Vai à frente, e o time modela o que vê.", "fortalece": "Credibilidade, padrão visível, ensino sem discurso. É o estilo que sustenta cultura em momento difícil.", "custo": "Vira gargalo. Assume a tarefa em vez de desenvolver quem deveria fazê-la, e a qualidade passa a depender da sua presença.", "sinal": "Quando aperta, você senta e faz."}, "X": {"nome": "Liderança Executiva", "essencia": "Decide rápido, com base em experiência e leitura de mercado, e mira o resultado antes do processo.", "fortalece": "Direção em meio à névoa, decisão sob pressão, fim da hesitação que trava o time.", "custo": "Decide sozinho e o time desaprende a pensar. Quando o caso é novo e a experiência não cobre, o erro sai caro e chega tarde.", "sinal": "A reunião termina antes das perguntas."}, "D": {"nome": "Liderança Democrática", "essencia": "Desenvolve pelo grupo. Ouve antes de fechar e, diante da falha, trata do método em vez de procurar culpado.", "fortalece": "Adesão, participação, aprendizado que fica no time e não só em você.", "custo": "A decisão atrasa e o consenso vira refém. A responsabilidade se dilui a ponto de nenhuma entrega ter dono.", "sinal": "O assunto volta na reunião seguinte."}, "G": {"nome": "Liderança por Governança", "essencia": "Organiza pela estrutura. Define regra, papel e limite, e busca justiça pela clareza do combinado.", "fortalece": "Previsibilidade, responsabilidade nomeada, ética e sustentabilidade da operação.", "custo": "O processo vira finalidade. O time cumpre o rito e perde o resultado, e o controle começa a ser lido como desconfiança.", "sinal": "Antes de resolver o caso, ajusta-se o fluxo."}, "L": {"nome": "Liderança Liberal", "essencia": "Entrega autonomia e interfere o mínimo possível no trabalho do outro.", "fortalece": "Autonomia real, senso de dono, escala com gente madura que já sabe o caminho.", "custo": "Autonomia sem acompanhamento vira ausência. Cada um faz o que acha, o alinhamento se perde, e o time lê o silêncio como descaso. Delegar é dar clareza, capacitar e acompanhar; largar é entregar a tarefa e sumir.", "sinal": "Você descobre o problema quando ele já estourou."}, "I": {"nome": "Liderança Influente", "essencia": "Mobiliza pela visão de futuro. Vende o sonho e conquista adesão pelo entusiasmo.", "fortalece": "Engajamento, energia em momento de mudança, capacidade de virar a temperatura de uma sala.", "custo": "A promessa fica maior que a entrega. O discurso ocupa o lugar da execução, e quem não se empolga passa a ser lido como resistente.", "sinal": "Todo mundo sai animado da reunião e nada muda na terça."}};
   var bloco = $('#teste'), inicio = $('#inicio'), painel = $('#painel'), leitura = $('#leitura'), etapa = 0, escolhas = [], suaLeitura = '';
   function no(marca, classe, texto, pai) { var e = document.createElement(marca); if (classe) e.className = classe; if (texto) e.textContent = texto; if (pai) pai.appendChild(e); return e; }
-  function trazer(caixa, titulo) {
-    var topo = caixa.getBoundingClientRect().top;
-    if (topo < 0 || topo > innerHeight * 0.45) scrollTo({ top: topo + scrollY - 14, behavior: calmo ? 'auto' : 'smooth' });
+  /* A dobra fica sempre com o começo no começo da tela. */
+  function alinhar(titulo) {
+    var topo = bloco.getBoundingClientRect().top;
+    if (Math.abs(topo) > 2) scrollTo({ top: topo + scrollY, behavior: calmo ? 'auto' : 'smooth' });
     titulo.focus({ preventScroll: true });
   }
-  function perguntar(mover, avancou) {
+  function perguntar(mover) {
     var s = SITUACOES[etapa]; painel.textContent = '';
     var f = no('div', 'fita', '', painel); f.setAttribute('aria-hidden', 'true');
-    SITUACOES.forEach(function (_, i) {
-      var c = no('i', i === etapa ? 'agora' : avancou && i === etapa - 1 ? 'nova' : '', '', f);
-      if (i < etapa) c.classList.add('feita');
-    });
+    SITUACOES.forEach(function (_, i) { no('i', i === etapa ? 'agora' : i < etapa ? 'feita' : '', '', f); });
     no('p', 'conta', 'Situação ' + (etapa + 1) + ' de ' + SITUACOES.length + '. O que você mais faria?', painel);
     var h = no('h3', '', s.t, painel); h.tabIndex = -1;
     var ul = no('ul', 'opcoes', '', painel);
@@ -608,51 +645,50 @@
     s.o.slice(giro).concat(s.o.slice(0, giro)).forEach(function (o) {
       var b = no('button', '', o[1], no('li', '', '', ul)); b.type = 'button'; b.dataset.perfil = o[0];
       if (escolhas[etapa] === o[0]) b.setAttribute('aria-pressed', 'true');
-      b.addEventListener('click', function () { escolhas[etapa] = o[0]; if (++etapa < SITUACOES.length) perguntar(true, true); else mostrarLeitura(); });
+      b.addEventListener('click', function () { escolhas[etapa] = o[0]; if (++etapa < SITUACOES.length) perguntar(true); else mostrarLeitura(); });
     });
-    if (etapa) { var v = no('button', 'voltar', 'Voltar à Situação Anterior', painel); v.type = 'button'; v.addEventListener('click', function () { etapa--; perguntar(true); }); }
-    if (mover) trazer(painel, h);
+    /* Na primeira situação o lugar do Voltar fica reservado, para nada se mexer depois do primeiro clique. */
+    var v = no('button', 'voltar', 'Voltar à Situação Anterior', painel); v.type = 'button'; v.disabled = !etapa;
+    v.addEventListener('click', function () { etapa--; perguntar(true); });
+    if (mover) alinhar(h);
   }
   function detalhes(p, pai) {
     var dl = no('dl', '', '', pai);
-    [['O Que Fortalece', p.fortalece], ['O Que Custa', p.custo], ['O Sinal para Observar', p.sinal]].forEach(function (d) { var v = no('div', '', '', dl); no('dt', '', d[0], v); no('dd', '', d[1], v); });
+    [['O Que Fortalece', p.fortalece], ['O Que Custa', p.custo], ['O Sinal para Observar', p.sinal]].forEach(function (d) { var v = no('div', '', '', dl); no('dt', '', d[0], v); no('dd', '', d[1].replace(/-(?=\S)/g, '-\u2060'), v); });
   }
   function convidar(pai) {
-    var c = no('div', 'convite-leitura cheio', '', pai);
-    no('p', '', 'O Xtreme trabalha o que sustenta as suas decisões quando a pressão aumenta: direção, confiança, iniciativa e autocontrole.', c);
-    var ac = no('div', 'acoes', '', c), ir = no('a', 'acao', 'Conversar sobre a Minha Leitura', ac); ir.href = '#cadastro';
+    var ac = no('div', 'acoes', '', no('div', 'convite-leitura', '', pai)), ir = no('a', 'acao', 'Conversar sobre o Meu Resultado', ac); ir.href = '#cadastro';
     var re = no('button', 'voltar', 'Refazer o Teste', ac); re.type = 'button';
     re.addEventListener('click', function () { etapa = 0; escolhas = []; levar(''); bloco.classList.remove('noite'); leitura.hidden = true; inicio.hidden = false; perguntar(true); });
-    no('p', 'nota', 'Esta é uma leitura inicial, feita com sete situações do Teste dos Sete Perfis de Liderança do IBN. O teste completo, com mais 35 afirmações, fica no App IBN Life, e a equipe envia o link na conversa.', c);
   }
   function mostrarLeitura() {
     var soma = {}; escolhas.forEach(function (e) { soma[e] = (soma[e] || 0) + 1; });
     var lista = Object.keys(soma).sort(function (a, b) { return soma[b] - soma[a]; }), maior = soma[lista[0]];
     var topo = lista.filter(function (k) { return soma[k] === maior; }), nomes = topo.map(function (k) { return PERFIS[k].nome; }), um = topo.length === 1, dois = topo.length === 2;
     leitura.textContent = ''; leitura.className = 'miolo leitura surge' + (um ? ' um' : dois ? ' dupla' : ' varios');
-    var corpo = no('div', 'leitura-corpo', '', leitura), a = no('div', dois ? 'cheio titulo-dupla' : '', '', corpo);
-    no('p', 'inicial', 'Sua Leitura Inicial', a);
-    var h = no('h2', '', um ? 'Quando a Situação Aperta, Você Vai para a ' + nomes[0] : dois ? 'Você Alterna entre a ' + nomes[0] + ' e a ' + nomes[1] : 'Você Muda de Estilo Conforme a Situação', a); h.tabIndex = -1;
-    if (um) { no('p', 'essencia', PERFIS[topo[0]].essencia, a); detalhes(PERFIS[topo[0]], no('div', 'detalhe', '', corpo)); convidar(corpo); }
+    var corpo = no('div', 'leitura-corpo', '', leitura), a = no('div', dois ? 'topo-dupla' : '', '', corpo), t = dois ? no('div', '', '', a) : a;
+    no('p', 'rotulo', 'Seu Perfil de Liderança', t);
+    var h = no('h2', '', um ? nomes[0] : dois ? 'Dois Perfis com a Mesma Força' : 'Você Muda de Perfil Conforme a Situação', t); h.tabIndex = -1;
+    if (um) { no('p', 'essencia', PERFIS[topo[0]].essencia, a); convidar(a); detalhes(PERFIS[topo[0]], no('div', '', '', corpo)); }
     else if (dois) {
-      topo.forEach(function (k) { var l = no('div', 'lado', '', corpo); no('h3', '', PERFIS[k].nome, l); no('p', 'essencia', PERFIS[k].essencia, l); detalhes(PERFIS[k], l); });
-      convidar(corpo);
-    } else { no('p', 'essencia', 'Nenhum perfil se destacou sozinho. Veja como as suas escolhas se dividiram.', a); convidar(no('div', '', '', corpo)); }
-    var q = no('div', 'sete', '', leitura); no('h3', '', 'Suas Sete Escolhas', q); var ul = no('ul', '', '', q);
+      convidar(a);
+      topo.forEach(function (k) { var l = no('div', '', '', corpo); no('h3', '', PERFIS[k].nome, l); no('p', 'essencia', PERFIS[k].essencia, l); detalhes(PERFIS[k], l); });
+    } else { no('p', 'essencia', 'Nenhum perfil se destacou sozinho. Veja como as suas escolhas se dividiram.', a); convidar(a); }
+    var fim = no('div', 'fecho', '', leitura), q = no('div', 'sete', '', um || dois ? fim : corpo); no('h3', '', 'Suas Sete Escolhas', q); var ul = no('ul', '', '', q);
     lista.forEach(function (k) {
       var li = no('li', '', '', ul); li.style.setProperty('--n', soma[k]); if (topo.length < 3 && topo.indexOf(k) >= 0) li.className = 'maior';
-      no('b', '', PERFIS[k].nome.replace(/^Liderança (por )?/, ''), li); li.appendChild(document.createTextNode(' ' + (soma[k] === 1 ? '1 vez' : soma[k] + ' vezes')));
+      no('b', '', um || dois ? PERFIS[k].nome.replace(/^Liderança (por )?/, '') : PERFIS[k].nome, li); li.appendChild(document.createTextNode(' ')); no('span', '', soma[k] === 1 ? '1 vez' : soma[k] + ' vezes', li);
     });
+    no('p', 'nota', 'Esta é uma leitura inicial, com sete situações do Teste dos Sete Perfis de Liderança do IBN. O teste completo, com mais 35 afirmações, fica no App IBN Life, e a equipe envia o link na conversa.', fim);
     levar(topo.length > 2 ? 'estilos divididos entre ' + lista.length + ' perfis' : nomes.join(' e '));
-    bloco.classList.add('noite');
-    inicio.hidden = true; leitura.hidden = false; setTimeout(function () { leitura.classList.remove('surge'); }, 900);
+    setTimeout(function () { leitura.classList.remove('surge'); }, 800);
+    bloco.classList.add('noite'); inicio.hidden = true; leitura.hidden = false;
     scrollTo({ top: bloco.getBoundingClientRect().top + scrollY, behavior: 'instant' }); h.focus({ preventScroll: true });
   }
   /* A leitura segue com o cadastro só se a pessoa quiser. */
   function levar(texto) { suaLeitura = texto; $('#vai-junto').hidden = !texto; $('#vai-perfil').textContent = texto; }
   $('#nao-vai').addEventListener('click', function () { levar(''); nome.focus(); });
   perguntar(false);
-
   /* Cadastro. */
   var form = $('#form'), nome = $('#nome'), whats = $('#whats');
   function digitos() { var d = whats.value.replace(/\D/g, ''); if (d.length > 11 && d.slice(0, 2) === '55') d = d.slice(2); return d.slice(0, 11); }
@@ -677,11 +713,11 @@
     if (!b) return whats.focus();
     if (['', 'localhost', '127.0.0.1'].indexOf(location.hostname) < 0) {
       var empresa = $('#empresa').value.trim();
-      location.href = 'https://wa.me/5551994074227?text=' + encodeURIComponent('Olá, sou ' + nome.value.trim() + '. Quero conversar sobre o treinamento de liderança, a 79ª edição do Xtreme Leader.' + (empresa ? ' Minha empresa é ' + empresa + '.' : '') + (suaLeitura ? ' Minha leitura no teste: ' + suaLeitura + '.' : ''));
+      location.href = 'https://wa.me/5551994074227?text=' + encodeURIComponent('Olá, sou ' + nome.value.trim() + '. Quero conversar sobre o treinamento de liderança, a 79ª edição do Xtreme Leader.' + (empresa ? ' Minha empresa é ' + empresa + '.' : '') + (suaLeitura ? ' Meu resultado no teste: ' + suaLeitura + '.' : ''));
       return;
     }
     $('#r-nome').textContent = nome.value.trim().split(/\s+/)[0];
-    if (suaLeitura) $('#r-texto').textContent = 'A equipe do IBN vai chamar você no WhatsApp para conversar sobre a sua leitura, enviar o link do teste completo e orientar a próxima turma.';
+    if (suaLeitura) $('#r-texto').textContent = 'A equipe do IBN vai chamar você no WhatsApp para conversar sobre o seu resultado, enviar o link do teste completo e orientar a próxima turma.';
     form.hidden = true; $('#recebido').hidden = false; $('#recebido').focus();
   });
 })();
