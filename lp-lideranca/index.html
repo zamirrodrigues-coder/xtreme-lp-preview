@@ -363,7 +363,7 @@
   .acao, .opcoes button, .ver, .tocar, .voltar { -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
   /* Janela aberta: a página não rola por trás. */
   dialog, dialog * { overscroll-behavior: contain; }
-  @media (pointer: coarse) { html:has(dialog[open]) { overflow: hidden; } }
+  html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
