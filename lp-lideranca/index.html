@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Curso de Liderança Presencial | Xtreme Leader</title>
+<title>Curso de Liderança Presencial na Região de Porto Alegre</title>
 <!-- PRÉVIA: sem GTM e sem envio de cadastro. O noindex sai na publicação. -->
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Treinamento presencial de liderança em Gravataí, RS, de 12 a 14 de março de 2027. Três dias para fortalecer confiança, iniciativa e clareza em quem decide.">
+<meta name="description" content="Curso de liderança presencial em Gravataí, na região de Porto Alegre, de 12 a 14 de março de 2027. Três dias para líderes, gestores e empresários.">
 <link rel="canonical" href="https://zamirrodrigues-coder.github.io/xtreme-lp-preview/lp-lideranca/">
 <link rel="icon" href="assets/xtreme-mark.png">
 <meta name="theme-color" content="#040918">
@@ -36,7 +36,7 @@
   b { font-weight: 620; }
   [hidden] { display: none !important; }
   h1, h2, h3, h4, blockquote { font-weight: 640; text-wrap: balance; }
-  h1 { font-size: clamp(40px, min(4.9vw, 10.2vh), 84px); line-height: 1.03; letter-spacing: -0.042em; }
+  h1 { font-size: clamp(38px, min(4.3vw, 8.6vh), 78px); line-height: 1.04; letter-spacing: -0.042em; }
   h2 { font-size: clamp(32px, min(3.7vw, 7.4vh), 64px); line-height: 1.07; letter-spacing: -0.036em; }
   h3 { line-height: 1.18; letter-spacing: -0.024em; }
   .apoio { max-width: 34em; font-size: clamp(18px, 1.35vw, 21px); line-height: 1.5; color: var(--apoio); text-wrap: pretty; }
@@ -68,7 +68,7 @@
   .marca { display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 650; letter-spacing: -0.01em; }
   .marca img { width: 48px; height: auto; }
   .falar { font-weight: 550; text-underline-offset: 5px; text-decoration-thickness: 1px; }
-  .texto-abre { margin-top: auto; width: min(58%, 860px); padding: 40px 0 clamp(36px, 7vh, 72px) var(--margem); }
+  .texto-abre { margin-top: auto; width: min(58%, 860px); padding: clamp(18px, 4vh, 40px) 0 clamp(28px, 5.6vh, 72px) var(--margem); }
   .abertura .apoio { max-width: 31em; margin-top: 24px; font-size: clamp(18px, 1.4vw, 22px); color: var(--claro); }
   .linha { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 40px; margin-top: clamp(20px, 4.4vh, 40px); }
   .linha dl { display: flex; gap: 36px; }
@@ -264,6 +264,7 @@
   /* ---------- Telas menores ---------- */
   @media (max-width: 1300px) { .fecho { grid-template-columns: minmax(0, 1fr); row-gap: 18px; } .leitura .nota { max-width: none; } }
   @media (min-width: 1024px) and (max-height: 740px), (min-width: 1024px) and (max-width: 1320px) { #teste { padding: 18px 0; } .opcoes button { padding: 6px 16px; font-size: 17px; } }
+  @media (min-width: 1024px) { .perguntas summary { min-height: clamp(34px, 5.3vh, 62px); padding-block: 3px; font-size: 18px; } .perguntas details + details { margin-top: clamp(4px, 0.7vh, 8px); } .perguntas details p { padding-bottom: clamp(8px, 1.6vh, 20px); } }
   @media (max-width: 1180px) {
     .texto-abre { width: min(66%, 760px); } .linha { gap: 20px 30px; } .linha dl { gap: 28px; }
   }
@@ -278,7 +279,7 @@
     h1 { font-size: clamp(33px, 9.4vw, 60px); }
     .abertura .apoio { margin-top: 14px; font-size: 17px; line-height: 1.45; }
     .linha { margin-top: 22px; gap: 18px; } .linha .acao { width: 100%; max-width: 420px; min-height: 56px; }
-    .linha dl { gap: 26px; } .linha dd { font-size: 17px; }
+    .linha dl { flex-wrap: wrap; gap: 8px 26px; } .linha dd { font-size: 17px; }
     .teste-info { margin-top: 14px; }
 
     .duas, .cabeca, .conduz, .cadastro-grade { grid-template-columns: minmax(0, 1fr); row-gap: 36px; }
@@ -302,13 +303,13 @@
   }
   @media (min-width: 600px) and (max-width: 1023.98px) {
     .retrato { height: 68svh; } .retrato::after { top: 62%; }
-    .texto-abre { padding-top: 50svh; }
+    .texto-abre { padding-top: 48svh; }
   }
   @media (max-width: 759.98px) {
     :root { --vao: clamp(30px, 5vh, 48px); }
     .retrato { height: min(104vw, 50svh); } .topo { padding-top: 14px; }
-    .texto-abre { padding: min(70vw, 33svh) var(--margem) 20px; } h1 { font-size: clamp(31px, 8.6vw, 44px); }
-    .abertura .apoio { margin-top: 10px; font-size: 16px; line-height: 1.42; } .linha { margin-top: 16px; gap: 14px; } .linha .acao { min-height: 54px; } .teste-info { margin-top: 10px; }
+    .texto-abre { padding: min(60vw, 28svh) var(--margem) 14px; } h1 { font-size: clamp(28px, 7.9vw, 44px); }
+    .abertura .apoio { margin-top: 10px; font-size: 16px; line-height: 1.36; } .linha { margin-top: 14px; gap: 14px; } .linha .acao { min-height: 52px; } .teste-info { margin-top: 8px; line-height: 1.35; } .teste-info + .teste-info { margin-top: 1px; }
     .conduz img { height: 40vh; } .conduz { row-gap: 22px; } .conduz .acao { margin-top: 18px; }
     .perfis img { aspect-ratio: 1; } .pessoas .acao { margin-top: 18px; } .perfis-controles { padding-top: 14px; }
     .dias ol { margin-top: 20px; row-gap: 16px; }
@@ -344,10 +345,10 @@
     .ficha { margin: 0 -6px; }
   }
   @media (max-width: 759.98px) and (max-height: 700px) and (orientation: portrait) {
-    .retrato { height: 46svh; } .texto-abre { padding-top: 28.5svh; padding-bottom: 12px; }
+    .retrato { height: 46svh; } .retrato img { width: 80%; margin-left: auto; -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%); mask-image: linear-gradient(90deg, transparent, #000 30%); } .texto-abre { padding-top: 20.5svh; padding-bottom: 12px; } .abertura h1 { font-size: clamp(25px, 7.5vw, 34px); } .abertura .apoio { margin-top: 8px; line-height: 1.32; }
     .linha { margin-top: 12px; gap: 10px; } .linha .acao { min-height: 50px; } .teste-info { margin-top: 8px; line-height: 1.35; } .teste-info + .teste-info { margin-top: 2px; }
   }
-  @media (max-width: 379.98px) { .linha dl { flex-wrap: wrap; gap: 8px 16px; } .linha dd { font-size: 16px; } }
+  @media (max-width: 759.98px) and (orientation: portrait) { .linha dl { display: grid; gap: 2px; } .linha dl div { display: flex; flex-wrap: wrap; column-gap: 8px; } .linha dd { font-size: 16px; white-space: normal; } }
   /* Celular deitado: a abertura volta ao formato do computador, com a foto ao lado. */
   @media (max-width: 1023.98px) and (max-height: 500px) and (orientation: landscape) {
     .retrato { inset: 0; height: 100%; } .retrato img { object-position: 100% 12%; } .retrato::after { display: none; }
@@ -384,13 +385,13 @@
     <a class="falar" href="#cadastro">Conversar com a Equipe</a>
   </div>
   <div class="texto-abre">
-    <h1>Liderança de Alto Impacto para Quem Decide sob Pressão</h1>
-    <p class="apoio">Treinamento presencial de três dias para fortalecer confiança, iniciativa e clareza em quem conduz uma empresa, uma equipe ou a própria carreira.</p>
+    <h1>Treinamento de Liderança de Alto Impacto para Quem Decide sob Pressão</h1>
+    <p class="apoio">Curso de liderança presencial, em três dias, para líderes e gestores fortalecerem confiança, iniciativa e clareza ao conduzir uma empresa, uma equipe ou a própria carreira.</p>
     <div class="linha">
       <a class="acao" href="#teste">Fazer o Teste de Liderança</a>
       <dl>
         <div><dt>79ª edição</dt><dd>12 a 14 de março de 2027</dd></div>
-        <div><dt>Presencial</dt><dd>Gravataí, RS</dd></div>
+        <div><dt>Presencial</dt><dd>Gravataí, na Região de Porto Alegre</dd></div>
       </dl>
     </div>
     <p class="teste-info">São sete situações, cerca de 3 minutos, com o resultado na hora.</p>
@@ -429,7 +430,7 @@
   <div class="miolo">
     <div class="cabeca">
       <h2 id="t-dias">Cada Dia Prepara o Seguinte</h2>
-      <p class="apoio">São três dias presenciais de conteúdo, reflexão e prática. As atividades você conhece em sala, porque a vivência faz parte do treinamento.</p>
+      <p class="apoio">A imersão de liderança tem três dias presenciais de conteúdo, reflexão e prática. As atividades você conhece em sala, porque a vivência faz parte do treinamento.</p>
     </div>
     <div class="dias-grade">
     <img class="foto" src="assets/frente-a-frente.webp" alt="Dois participantes frente a frente na sala do Xtreme Leader" loading="lazy" width="1810" height="1026">
@@ -461,7 +462,7 @@
 
 <section class="bloco noite conteudos" id="conteudos" aria-labelledby="t-conteudos">
   <div class="miolo duas">
-      <h2 id="t-conteudos">Os Conteúdos dos Três Dias</h2>
+      <h2 id="t-conteudos">O Que Você Aprende no Curso de Liderança</h2>
       <dl>
         <div><dt>As 16 Leis do Sucesso</dt><dd>Direção, confiança, iniciativa e autocontrole estão entre elas, com entusiasmo, imaginação e concentração.</dd></div>
         <div><dt>Metas e Realização</dt><dd>Metas de curto e de longo prazo, com um sistema para chegar a cada uma.</dd></div>
@@ -524,8 +525,10 @@
   <div class="miolo duas">
     <h2 id="t-perguntas">O Que Quem Lidera Pergunta Antes de Participar</h2>
     <div>
-    <details name="perguntas" open><summary>Preciso Ter um Cargo de Liderança?</summary><p>Não. A imersão começa pela liderança de si. Ela serve para quem já conduz pessoas e para quem está se preparando para conduzir.</p></details>
-      <details name="perguntas"><summary>Qual É a Diferença para um Curso de Gestão?</summary><p>Um curso de gestão ensina processos e ferramentas para conduzir a empresa. O Xtreme trabalha quem conduz: emoções, confiança, iniciativa e metas. Os dois se completam.</p></details>
+    <details name="perguntas" open><summary>Para Quem É o Curso de Liderança?</summary><p>Para empresários, gestores e líderes de equipe, e para quem está se preparando para conduzir pessoas. O cargo é opcional, porque a imersão começa pela liderança de si.</p></details>
+      <details name="perguntas"><summary>Quais São os Tipos de Liderança?</summary><p>O teste desta página trabalha com sete: Liderança Compreensiva, Liderança por Exemplo, Liderança Executiva, Liderança Democrática, Liderança por Governança, Liderança Liberal e Liderança Influente. Faça o teste e veja qual aparece mais nas suas respostas.</p></details>
+      <details name="perguntas"><summary>Sou de Porto Alegre. Onde Acontece?</summary><p>Em Gravataí, na Região Metropolitana de Porto Alegre. A equipe do IBN envia o endereço pelo WhatsApp.</p></details>
+      <details name="perguntas"><summary>Qual É a Diferença para um Curso de Gestão?</summary><p>Um curso de gestão de pessoas ensina processos e ferramentas para conduzir a equipe. O Xtreme trabalha quem conduz: emoções, confiança, iniciativa e metas. Os dois se completam.</p></details>
       <details name="perguntas"><summary>Quero Levar Meu Sócio ou Minha Equipe. Como Faço?</summary><p>Preencha o cadastro com o nome da empresa. A equipe do IBN conversa com você e orienta as vagas de quem vai junto.</p></details>
       <details name="perguntas"><summary>Como São os Três Dias?</summary><p>Você alterna conteúdo, reflexão e atividades práticas. A sequência leva você a reconhecer suas reações, compreender o efeito delas e decidir o que vai praticar depois.</p></details>
       <details name="perguntas"><summary>Já Fiz Outros Treinamentos. Vale para Mim?</summary><p>Sim. O conteúdo é vivido em sala e parte do momento em que você está. Conte na conversa o que você já fez, e a equipe do IBN mostra o que o Xtreme trabalha de diferente.</p></details>
