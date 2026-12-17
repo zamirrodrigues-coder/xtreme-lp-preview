@@ -83,18 +83,19 @@
   /* ---------- Teste: apresentação, pergunta e resultado ---------- */
   .teste h2 { font-size: clamp(34px, min(4.4vw, 8.4vh), 76px); line-height: 1.04; letter-spacing: -0.042em; }
   .teste h2:focus, .teste h3:focus { outline: none; }
-  #teste { padding: clamp(20px, 5vh, 72px) 0; }
+  #teste { padding: clamp(20px, 4.4vh, 72px) 0; }
   #inicio > h2 { margin-bottom: clamp(14px, 3.8vh, 46px); font-size: clamp(34px, min(4.4vw, 7.6vh), 76px); }
   .teste .duas { column-gap: clamp(36px, 5vw, 96px); }
   .teste-texto h3 { font-size: clamp(26px, min(2.6vw, 5.2vh), 44px); line-height: 1.1; letter-spacing: -0.034em; }
   .teste-texto .apoio { margin-top: clamp(12px, 2.4vh, 22px); }
   .teste-texto .nota { max-width: 30em; margin-top: clamp(14px, 3vh, 28px); }
-  .fita { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .fita { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
   .fita i { height: 6px; border-radius: 3px; background: #DCE0E9; }
   .fita .agora { background: var(--tinta); }
   .fita .feita { background: var(--vermelho); }
   .conta { margin-top: clamp(8px, 1.8vh, 18px); font-size: 17px; color: var(--apoio); }
-  .painel h3 { min-height: 2.36em; margin-top: clamp(2px, 0.8vh, 8px); font-size: clamp(22px, min(2vw, 3.7vh), 32px); }
+  .pergunta { margin-top: 6px; font-size: clamp(18px, min(1.4vw, 2.7vh), 22px); line-height: 1.35; }
+  .painel h3 { min-height: 0; margin-top: clamp(2px, 0.8vh, 8px); font-size: clamp(22px, min(2vw, 3.7vh), 32px); }
   .opcoes { display: grid; gap: clamp(5px, 1vh, 8px); margin-top: clamp(8px, 1.9vh, 22px); }
   .opcoes button { display: flex; align-items: center; gap: 16px; width: 100%; min-height: clamp(43px, 6.4vh, 58px); padding: 8px 20px; border: 0; border-radius: 8px; background: var(--nevoa); line-height: 1.35; text-align: left; cursor: pointer; transition: background-color 0.12s, color 0.12s; }
   .opcoes button::before { content: ""; flex: none; width: 20px; height: 20px; border: 2px solid #7B859B; border-radius: 50%; background: #FFF; }
@@ -115,26 +116,12 @@
   .convite-leitura .acoes { margin-top: clamp(18px, 3.4vh, 32px); }
   .leitura .nota { max-width: 46em; text-wrap: pretty; }
   .leitura-corpo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(40px, 6vw, 104px); align-items: center; }
-  .dupla .leitura-corpo { align-items: start; row-gap: clamp(18px, 3.6vh, 40px); }
-  .dupla .topo-dupla { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 40px; }
-  .dupla h2 { font-size: clamp(30px, min(3.2vw, 6vh), 54px); } .dupla .rotulo { margin-bottom: 2px; }
-  .dupla .fecho { margin-top: clamp(14px, 3vh, 40px); }
-  .dupla .convite-leitura .acoes { margin-top: 0; }
-  .dupla h3 { font-size: clamp(24px, min(2vw, 3.8vh), 32px); }
-  .dupla .essencia { margin: 4px 0 clamp(10px, 2vh, 20px); font-size: clamp(17px, min(1.3vw, 2.5vh), 21px); }
-  .dupla dl > div + div { margin-top: clamp(8px, 1.6vh, 18px); }
   .fecho { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); column-gap: clamp(32px, 4vw, 72px); align-items: end; margin-top: clamp(20px, 5vh, 56px); }
   .sete h3 { font-size: 17px; letter-spacing: -0.01em; }
-  .sete ul { display: flex; gap: 4px; margin-top: 10px; }
-  .sete li { flex: var(--n) 1 0; min-width: min(122px, calc((100% - 20px) / 6)); font-size: 16px; line-height: 1.3; color: var(--claro); }
-  .sete li::before { content: ""; display: block; height: 8px; margin-bottom: 8px; border-radius: 3px; background: #5C6885; }
-  .sete .maior::before { background: var(--vermelho); }
+  .sete ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 2vh, 18px) 14px; margin-top: 12px; }
+  .sete li { padding-top: 7px; border-top: 3px solid #5C6885; font-size: 16px; line-height: 1.3; color: var(--claro); }
+  .sete .maior { border-color: var(--vermelho); }
   .sete b { display: block; color: #FFF; }
-  .varios .sete ul { display: grid; gap: clamp(8px, 1.8vh, 18px); margin-top: 16px; }
-  .varios .sete li { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; font-size: 18px; }
-  .varios .sete li::before { display: none; }
-  .varios .sete b { font-size: clamp(20px, min(1.9vw, 3.8vh), 30px); letter-spacing: -0.028em; }
-  .varios .fecho { grid-template-columns: minmax(0, 1fr); }
 
   /* ---------- A sala, com o vídeo e os números ---------- */
   .sala { position: relative; display: flex; align-items: flex-end; min-height: 100vh; min-height: 100svh; background: var(--noite); color: #FFF; isolation: isolate; overflow: hidden; }
@@ -286,7 +273,6 @@
     .cabeca { row-gap: 18px; }
     .leitura-corpo, .fecho { grid-template-columns: minmax(0, 1fr); row-gap: clamp(22px, 4vh, 40px); }
     .teste .painel { order: -1; } .teste .duas { row-gap: 28px; } .painel h3 { min-height: 0; }
-    .dupla .topo-dupla { display: block; } .dupla .convite-leitura .acoes { margin-top: 18px; }
     .forcas { margin-top: 12px; }
     .historia { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); column-gap: 36px; align-items: center; } .quadro { width: 100%; height: auto; }
     .conduz img { height: min(92vw, 52vh, 560px); }
@@ -325,7 +311,7 @@
     .sala dt { margin-top: 6px; } .sala dd { font-size: 46px; }
     .ver i { width: 70px; height: 70px; }
     .dobra { padding: clamp(20px, 4svh, 44px) 0; }
-    .teste h2 { font-size: clamp(31px, 9.2vw, 44px); } .dupla h2 { font-size: clamp(28px, 8vw, 38px); }
+    .teste h2 { font-size: clamp(31px, 9.2vw, 44px); }
     #inicio > h2 { margin-bottom: 14px; font-size: clamp(27px, 8vw, 38px); }
     .teste-texto h3, .teste-texto .apoio { display: none; } .teste-texto .nota { margin-top: 0; }
     #teste { padding: 22px 0; }
@@ -333,9 +319,7 @@
     .opcoes { gap: 5px; margin-top: 10px; } .opcoes button { gap: 12px; min-height: 46px; padding: 6px 12px; font-size: 16px; line-height: 1.28; }
     .opcoes button::before { width: 18px; height: 18px; }
     .painel .voltar { margin-top: 0; font-size: 16px; } .teste .duas { row-gap: 14px; }
-    .sete ul { display: grid; gap: 10px; } .sete li { min-width: 0; }
-    .sete li::before { width: calc(var(--n) / 7 * 100%); margin-bottom: 5px; }
-    .sete b { display: inline; }
+    .sete ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pergunta { margin-top: 3px; font-size: 17px; }
     .leitura .acao, .relato .acao, .pessoas .acao, .conduz .acao { width: 100%; }
     .acao { padding: 14px 20px; }
     .relato .acao small { display: none; }
@@ -405,7 +389,7 @@
     <div class="duas">
       <div class="teste-texto">
         <h3>Como Você Lidera Quando a Situação Aperta?</h3>
-        <p class="apoio">Em cada situação, escolha o que você mais faria. No fim, veja o perfil que mais aparece nas suas respostas, o que ele fortalece e o que ele custa.</p>
+        <p class="apoio">São sete momentos da rotina de quem lidera. Em cada um, marque a sua primeira reação. No fim, veja o perfil que mais conduz você, o que ele fortalece e o que ele custa.</p>
         <p class="nota">As situações são de quem já conduz uma equipe. Se você está começando a liderar, <a href="#cadastro">converse com a equipe do IBN</a>.</p>
       </div>
       <div class="painel" id="painel"><noscript>Para fazer o teste, ative o JavaScript do navegador.</noscript></div>
@@ -651,10 +635,11 @@
   tela.addEventListener('click', function (e) { if (e.target === tela) tela.close(); });
   tela.addEventListener('close', function () { filme.pause(); filme.removeAttribute('src'); filme.load(); });
 
-  /* Teste: as sete situações do Teste dos Sete Perfis de Liderança, do App IBN Life. As respostas ficam só nesta página. */
-  var SITUACOES = [{"t": "Alguém que sempre entregou bem começou a errar e a atrasar nas últimas duas semanas.", "o": [["C", "Chamo para uma conversa reservada e pergunto o que mudou."], ["E", "Passo a trabalhar mais perto, para a pessoa ver o padrão de novo."], ["X", "Falo que o desempenho caiu e defino o que espero na próxima semana."], ["D", "Levo ao time a redistribuição temporária das tarefas dela."], ["G", "Reviso as entregas contra o combinado e mostro os números para ela."], ["L", "Dou tempo para a pessoa se reorganizar sozinha antes de eu entrar."], ["I", "Lembro a pessoa do que ela é capaz e do que está em jogo."]]}, {"t": "Você combinou um padrão de trabalho e, três meses depois, quase ninguém segue.", "o": [["C", "Pergunto a cada um o que atrapalha seguir o combinado."], ["E", "Volto a cumprir o padrão à risca eu mesmo, todo dia, à vista de todos."], ["X", "Determino que a partir de hoje quem não seguir refaz."], ["D", "Reabro o padrão com o time e refazemos o combinado juntos."], ["G", "Registro o padrão por escrito, com ponto de verificação semanal."], ["L", "Deixo cada um trabalhar do jeito em que rende mais."], ["I", "Relembro por que aquele padrão existe e o que ele protege."]]}, {"t": "O sistema caiu no meio da operação e o cliente está esperando resposta agora.", "o": [["C", "Primeiro checo como está quem vai ter que virar a noite."], ["E", "Entro na solução junto com a equipe técnica."], ["X", "Assumo, defino a ordem das ações e falo eu com o cliente."], ["D", "Reúno rapidamente quem entende e decidimos o caminho."], ["G", "Sigo o protocolo de incidente que já está definido."], ["L", "Deixo o time técnico conduzir, a especialidade é deles."], ["I", "Falo com time e cliente para segurar a confiança enquanto resolvemos."]]}, {"t": "O mesmo tipo de erro aconteceu três vezes neste mês, com pessoas diferentes.", "o": [["C", "Converso com cada um para entender o que está pesando."], ["E", "Mostro na prática, mais uma vez, como a tarefa deveria ser feita."], ["X", "Determino conferência obrigatória antes de qualquer envio."], ["D", "Levo ao time para acharmos juntos onde o método falha."], ["G", "Mudo o processo e crio o ponto de controle que não existia."], ["L", "Confio que quem errou já entendeu e ajusta sozinho."], ["I", "Falo do impacto desses erros na imagem do time."]]}, {"t": "Uma pessoa experiente do time diz que você acompanha de perto demais.", "o": [["C", "Pergunto o que exatamente incomoda no meu acompanhamento."], ["E", "Explico o padrão que eu sustento e por que acompanho assim."], ["X", "Defino o resultado esperado e reduzo o acompanhamento a ele."], ["D", "Combinamos juntos qual é o ponto certo de acompanhamento."], ["G", "Formalizo a alçada dela e os pontos em que ainda passo."], ["L", "Recuo e passo a acompanhar apenas o que ela trouxer."], ["I", "Aproveito para ampliar o escopo dela e dar mais desafio."]]}, {"t": "Existem dois caminhos válidos para o projeto e o time está dividido ao meio.", "o": [["C", "Escuto cada lado em separado para entender o que está por trás."], ["E", "Mostro qual caminho eu seguiria e por quê."], ["X", "Decido eu, para o projeto não parar."], ["D", "Conduzo a discussão até o time chegar a uma escolha."], ["G", "Defino critérios de decisão e aplico aos dois caminhos."], ["L", "Deixo o grupo resolver, eles conhecem o detalhe melhor que eu."], ["I", "Aponto o caminho que mais nos aproxima da visão."]]}, {"t": "A meta do trimestre veio bem acima da anterior e o time acha que não dá.", "o": [["C", "Escuto o que faz o time achar que não dá."], ["E", "Puxo a frente e mostro na prática que o ritmo é possível."], ["X", "Quebro a meta em números semanais e cobro cada um."], ["D", "Construo o plano com o time, para a meta virar deles."], ["G", "Reviso a capacidade e negocio o que for irreal."], ["L", "Passo a meta e deixo o time definir como chegar lá."], ["I", "Recoloco o time em pé mostrando o que essa meta significa."]]}];
+  /* Teste: cada situação mede um momento da liderança e tem uma pergunta própria; cada resposta é a primeira reação de um perfil. As respostas ficam só nesta página.
+     A última situação da lista só aparece quando há empate, e só com os perfis empatados, para o resultado sempre apontar um. */
+  var SITUACOES = [{"m": "Ao Cobrar", "t": "Pela segunda semana seguida, o time não entrega o que foi combinado.", "p": "O que você acha que faltou?", "o": [["C", "Perguntar como as pessoas estão."], ["E", "Mostrar como se faz."], ["X", "Uma cobrança mais firme."], ["D", "Ouvir o time antes de combinar."], ["G", "Definir prazo e responsável."], ["L", "Tempo para o time se organizar."], ["I", "O time enxergar por que a entrega importa."]]}, {"m": "Ao Decidir", "t": "O time está dividido ao meio entre dois caminhos, e os dois são bons.", "p": "Como você quer sair desse empate?", "o": [["C", "Cuidando para ninguém sair perdendo."], ["E", "Testando na prática, para o time ver o resultado."], ["X", "Escolhendo um e seguindo em frente."], ["D", "Conversando até chegar a um acordo."], ["G", "Comparando os dois pelos mesmos critérios."], ["L", "Deixando quem vai executar escolher."], ["I", "Fazendo o time se apaixonar por um deles."]]}, {"m": "Na Urgência", "t": "O sistema caiu no meio da operação e o cliente está esperando resposta agora.", "p": "Qual é o seu primeiro impulso?", "o": [["C", "Cuidar de quem está sob pressão."], ["E", "Pôr a mão na massa com a equipe."], ["X", "Assumir o comando."], ["D", "Decidir a saída junto com o time."], ["G", "Seguir o plano de emergência."], ["L", "Deixar a equipe técnica trabalhar."], ["I", "Passar confiança a todo mundo."]]}, {"m": "Depois do Erro", "t": "Um erro do time chegou ao cliente e já foi corrigido.", "p": "O que você pensa agora?", "o": [["C", "Como está quem errou?"], ["E", "Na próxima entrega, eu faço junto."], ["X", "Quanto esse erro custou?"], ["D", "O time precisa conversar sobre isso."], ["G", "Falta uma conferência nesse processo."], ["L", "Quem errou já sabe o que ajustar."], ["I", "Quero o time de cabeça erguida amanhã."]]}, {"m": "Ao Delegar", "t": "Alguém do time vai assumir o maior cliente da empresa no seu lugar.", "p": "O que importa para você nessa passagem?", "o": [["C", "Essa pessoa se sentir pronta."], ["E", "Essa pessoa ver antes como eu atendo."], ["X", "Esse cliente continuar comprando."], ["D", "O time apoiar essa mudança."], ["G", "Ficar definido quem decide o quê."], ["L", "Essa pessoa conduzir do jeito dela."], ["I", "Essa pessoa enxergar o tamanho da oportunidade."]]}, {"m": "Na Discordância", "t": "Você apresenta uma ideia na reunião, e alguém do time diz que não vai funcionar.", "p": "O que passa pela sua cabeça na hora?", "o": [["C", "O que será que preocupa essa pessoa?"], ["E", "Eu faço e mostro que funciona."], ["X", "Já pensei nisso, vamos em frente."], ["D", "O que o resto do time acha?"], ["G", "Com base em qual critério?"], ["L", "Quem está mais perto do trabalho sabe melhor."], ["I", "Eu consigo fazer essa pessoa gostar da ideia."]]}, {"m": "Diante do Desafio", "t": "A meta do trimestre veio bem acima da anterior, e o time acha que não dá.", "p": "O que vai fazer o time chegar lá?", "o": [["C", "O apoio certo para cada pessoa."], ["E", "Eu ir na frente e dar o exemplo."], ["X", "Foco e cobrança todo dia."], ["D", "Um plano feito em grupo."], ["G", "A meta dividida por área e por semana."], ["L", "Liberdade para cada pessoa achar o caminho."], ["I", "O time acreditar que é possível."]]}, {"m": "Ao Assumir", "t": "Hoje você assume uma equipe que está há um mês sem liderança.", "p": "Por onde você começa?", "o": [["C", "Conhecendo cada pessoa de perto."], ["E", "Trabalhando ao lado da equipe."], ["X", "Definindo o rumo ainda hoje."], ["D", "Decidindo em grupo os próximos passos."], ["G", "Organizando quem responde pelo quê."], ["L", "Avisando que entro quando precisarem de mim."], ["I", "Mostrando aonde a equipe pode chegar."]]}];
   var PERFIS = {"C": {"nome": "Liderança Compreensiva", "essencia": "Conduz pela escuta. Lê o momento de cada pessoa e ajusta a condução ao que encontra pela frente.", "fortalece": "Acolhimento, leitura individual, confiança para a pessoa contar o problema antes que ele cresça.", "custo": "A exceção vira regra e a cobrança se dissolve. O time aprende que sempre existe uma justificativa aceita, e você termina carregando o problema que era do outro.", "sinal": "As conversas de ajuste terminam sempre em um acordo novo, e o prazo continua onde estava."}, "E": {"nome": "Liderança por Exemplo", "essencia": "Conduz pela coerência entre discurso e prática. Vai à frente, e o time modela o que vê.", "fortalece": "Credibilidade, padrão visível, ensino sem discurso. É o estilo que sustenta cultura em momento difícil.", "custo": "Vira gargalo. Assume a tarefa em vez de desenvolver quem deveria fazê-la, e a qualidade passa a depender da sua presença.", "sinal": "Quando aperta, você senta e faz."}, "X": {"nome": "Liderança Executiva", "essencia": "Decide rápido, com base em experiência e leitura de mercado, e mira o resultado antes do processo.", "fortalece": "Direção em meio à névoa, decisão sob pressão, fim da hesitação que trava o time.", "custo": "Decide sozinho e o time desaprende a pensar. Quando o caso é novo e a experiência não cobre, o erro sai caro e chega tarde.", "sinal": "A reunião termina antes das perguntas."}, "D": {"nome": "Liderança Democrática", "essencia": "Desenvolve pelo grupo. Ouve antes de fechar e, diante da falha, trata do método em vez de procurar culpado.", "fortalece": "Adesão, participação, aprendizado que fica no time e não só em você.", "custo": "A decisão atrasa e o consenso vira refém. A responsabilidade se dilui a ponto de nenhuma entrega ter dono.", "sinal": "O assunto volta na reunião seguinte."}, "G": {"nome": "Liderança por Governança", "essencia": "Organiza pela estrutura. Define regra, papel e limite, e busca justiça pela clareza do combinado.", "fortalece": "Previsibilidade, responsabilidade nomeada, ética e sustentabilidade da operação.", "custo": "O processo vira finalidade. O time cumpre o rito e perde o resultado, e o controle começa a ser lido como desconfiança.", "sinal": "Antes de resolver o caso, ajusta-se o fluxo."}, "L": {"nome": "Liderança Liberal", "essencia": "Entrega autonomia e interfere o mínimo possível no trabalho do outro.", "fortalece": "Autonomia real, senso de dono, escala com gente madura que já sabe o caminho.", "custo": "Autonomia sem acompanhamento vira ausência. Cada um faz o que acha, o alinhamento se perde, e o time lê o silêncio como descaso. Delegar é dar clareza, capacitar e acompanhar; largar é entregar a tarefa e sumir.", "sinal": "Você descobre o problema quando ele já estourou."}, "I": {"nome": "Liderança Influente", "essencia": "Mobiliza pela visão de futuro. Vende o sonho e conquista adesão pelo entusiasmo.", "fortalece": "Engajamento, energia em momento de mudança, capacidade de virar a temperatura de uma sala.", "custo": "A promessa fica maior que a entrega. O discurso ocupa o lugar da execução, e quem não se empolga passa a ser lido como resistente.", "sinal": "Todo mundo sai animado da reunião e nada muda na terça."}};
-  var bloco = $('#teste'), inicio = $('#inicio'), painel = $('#painel'), leitura = $('#leitura'), etapa = 0, escolhas = [], suaLeitura = '';
+  var bloco = $('#teste'), inicio = $('#inicio'), painel = $('#painel'), leitura = $('#leitura'), etapa = 0, escolhas = [], ordem = [], suaLeitura = '', TOTAL = SITUACOES.length - 1;
   function no(marca, classe, texto, pai) { var e = document.createElement(marca); if (classe) e.className = classe; if (texto) e.textContent = texto; if (pai) pai.appendChild(e); return e; }
   /* A dobra fica sempre com o começo no começo da tela. */
   function alinhar(titulo) {
@@ -662,23 +647,40 @@
     if (Math.abs(topo) > 2) scrollTo({ top: topo + scrollY, behavior: calmo ? 'auto' : 'smooth' });
     titulo.focus({ preventScroll: true });
   }
+  /* A ordem das respostas é sorteada uma vez por teste, para nenhum perfil ter lugar certo na lista. */
+  function sortear() {
+    ordem = SITUACOES.map(function (s) {
+      var o = s.o.slice(); for (var i = o.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = o[i]; o[i] = o[j]; o[j] = x; } return o;
+    });
+  }
+  function contar() {
+    var soma = {}; escolhas.forEach(function (e) { soma[e] = (soma[e] || 0) + 1; });
+    var lista = Object.keys(soma).sort(function (a, b) { return soma[b] - soma[a]; });
+    return { soma: soma, lista: lista, topo: lista.filter(function (k) { return soma[k] === soma[lista[0]]; }) };
+  }
   function perguntar(mover) {
-    var s = SITUACOES[etapa]; painel.textContent = '';
+    var s = SITUACOES[etapa], extra = etapa === TOTAL, opcoes = ordem[etapa];
+    if (extra) { var topo = contar().topo; opcoes = opcoes.filter(function (o) { return topo.indexOf(o[0]) >= 0; }); }
+    painel.style.minHeight = extra ? painel.offsetHeight + 'px' : ''; /* O desempate tem menos respostas; o título fica no mesmo lugar. */
+    painel.textContent = '';
     var f = no('div', 'fita', '', painel); f.setAttribute('aria-hidden', 'true');
-    SITUACOES.forEach(function (_, i) { no('i', i === etapa ? 'agora' : i < etapa ? 'feita' : '', '', f); });
-    no('p', 'conta', 'Situação ' + (etapa + 1) + ' de ' + SITUACOES.length + '. O que você mais faria?', painel);
-    var h = no('h3', '', s.t, painel); h.tabIndex = -1;
+    SITUACOES.slice(0, extra ? TOTAL + 1 : TOTAL).forEach(function (_, i) { no('i', i === etapa ? 'agora' : i < etapa ? 'feita' : '', '', f); });
+    no('p', 'conta', (extra ? 'Última situação' : 'Situação ' + (etapa + 1) + ' de ' + TOTAL) + '. ' + s.m, painel);
+    var h = no('h3', '', s.t, painel); h.tabIndex = -1; no('p', 'pergunta', s.p, painel);
     var ul = no('ul', 'opcoes', '', painel);
-    /* Cada situação começa por um perfil diferente, para a posição na lista não puxar a resposta. */
-    var giro = etapa * 3 % 7;
-    s.o.slice(giro).concat(s.o.slice(0, giro)).forEach(function (o) {
+    opcoes.forEach(function (o) {
       var b = no('button', '', o[1], no('li', '', '', ul)); b.type = 'button'; b.dataset.perfil = o[0];
       if (escolhas[etapa] === o[0]) b.setAttribute('aria-pressed', 'true');
-      b.addEventListener('click', function () { escolhas[etapa] = o[0]; if (++etapa < SITUACOES.length) perguntar(true); else mostrarLeitura(); });
+      b.addEventListener('click', function () {
+        escolhas[etapa] = o[0];
+        if (!extra) escolhas.length = Math.min(escolhas.length, TOTAL); /* Mudou uma resposta, o desempate recomeça. */
+        etapa++;
+        if (etapa < TOTAL || (etapa === TOTAL && contar().topo.length > 1)) perguntar(true); else mostrarLeitura();
+      });
     });
     /* Na primeira situação o lugar do Voltar fica reservado, para nada se mexer depois do primeiro clique. */
     var v = no('button', 'voltar', 'Voltar à Situação Anterior', painel); v.type = 'button'; v.disabled = !etapa;
-    v.addEventListener('click', function () { etapa--; perguntar(true); });
+    v.addEventListener('click', function () { if (extra) escolhas.length = TOTAL; etapa--; perguntar(true); });
     if (mover) alinhar(h);
   }
   function detalhes(p, pai) {
@@ -688,28 +690,21 @@
   function convidar(pai) {
     var ac = no('div', 'acoes', '', no('div', 'convite-leitura', '', pai)), ir = no('a', 'acao', 'Conversar sobre o Meu Resultado', ac); ir.href = '#cadastro';
     var re = no('button', 'voltar', 'Refazer o Teste', ac); re.type = 'button';
-    re.addEventListener('click', function () { etapa = 0; escolhas = []; levar(''); bloco.classList.remove('noite'); leitura.hidden = true; inicio.hidden = false; perguntar(true); });
+    re.addEventListener('click', function () { etapa = 0; escolhas = []; sortear(); levar(''); bloco.classList.remove('noite'); leitura.hidden = true; inicio.hidden = false; perguntar(true); });
   }
   function mostrarLeitura() {
-    var soma = {}; escolhas.forEach(function (e) { soma[e] = (soma[e] || 0) + 1; });
-    var lista = Object.keys(soma).sort(function (a, b) { return soma[b] - soma[a]; }), maior = soma[lista[0]];
-    var topo = lista.filter(function (k) { return soma[k] === maior; }), nomes = topo.map(function (k) { return PERFIS[k].nome; }), um = topo.length === 1, dois = topo.length === 2;
-    leitura.textContent = ''; leitura.className = 'miolo leitura surge' + (um ? ' um' : dois ? ' dupla' : ' varios');
-    var corpo = no('div', 'leitura-corpo', '', leitura), a = no('div', dois ? 'topo-dupla' : '', '', corpo), t = dois ? no('div', '', '', a) : a;
-    no('p', 'rotulo', 'Seu Perfil de Liderança', t);
-    var h = no('h2', '', um ? nomes[0] : dois ? 'Dois Perfis com a Mesma Força' : 'Você Muda de Perfil Conforme a Situação', t); h.tabIndex = -1;
-    if (um) { no('p', 'essencia', PERFIS[topo[0]].essencia, a); convidar(a); detalhes(PERFIS[topo[0]], no('div', '', '', corpo)); }
-    else if (dois) {
-      convidar(a);
-      topo.forEach(function (k) { var l = no('div', '', '', corpo); no('h3', '', PERFIS[k].nome, l); no('p', 'essencia', PERFIS[k].essencia, l); detalhes(PERFIS[k], l); });
-    } else { no('p', 'essencia', 'Nenhum perfil se destacou sozinho. Veja como as suas escolhas se dividiram.', a); convidar(a); }
-    var fim = no('div', 'fecho', '', leitura), q = no('div', 'sete', '', um || dois ? fim : corpo); no('h3', '', 'Suas Sete Escolhas', q); var ul = no('ul', '', '', q);
-    lista.forEach(function (k) {
-      var li = no('li', '', '', ul); li.style.setProperty('--n', soma[k]); if (topo.length < 3 && topo.indexOf(k) >= 0) li.className = 'maior';
-      no('b', '', um || dois ? PERFIS[k].nome.replace(/^Liderança (por )?/, '') : PERFIS[k].nome, li); li.appendChild(document.createTextNode(' ')); no('span', '', soma[k] === 1 ? '1 vez' : soma[k] + ' vezes', li);
+    var c = contar(), meu = c.lista[0], p = PERFIS[meu];
+    leitura.textContent = ''; leitura.className = 'miolo leitura surge um';
+    var corpo = no('div', 'leitura-corpo', '', leitura), a = no('div', '', '', corpo);
+    no('p', 'rotulo', 'Seu Perfil de Liderança', a);
+    var h = no('h2', '', p.nome, a); h.tabIndex = -1;
+    no('p', 'essencia', p.essencia, a); convidar(a); detalhes(p, no('div', '', '', corpo));
+    var fim = no('div', 'fecho', '', leitura), q = no('div', 'sete', '', fim); no('h3', '', 'Como Você Reage em Cada Momento', q); var ul = no('ul', '', '', q);
+    escolhas.forEach(function (k, i) {
+      var li = no('li', k === meu ? 'maior' : '', '', ul); no('span', '', SITUACOES[i].m, li); li.appendChild(document.createTextNode(' ')); no('b', '', PERFIS[k].nome.replace(/^Liderança (por )?/, ''), li);
     });
-    no('p', 'nota', 'Esta é uma leitura inicial, com sete situações do Teste dos Sete Perfis de Liderança do IBN. O teste completo, com mais 35 afirmações, fica no App IBN Life, e a equipe envia o link na conversa.', fim);
-    levar(topo.length > 2 ? 'estilos divididos entre ' + lista.length + ' perfis' : nomes.join(' e '));
+    no('p', 'nota', 'Este resultado vem das suas primeiras reações nesta página. O Teste dos Sete Perfis de Liderança completo fica no App IBN Life, e a equipe envia o link na conversa.', fim);
+    levar(p.nome);
     setTimeout(function () { leitura.classList.remove('surge'); }, 800);
     bloco.classList.add('noite'); inicio.hidden = true; leitura.hidden = false;
     scrollTo({ top: bloco.getBoundingClientRect().top + scrollY, behavior: 'instant' }); h.focus({ preventScroll: true });
@@ -717,7 +712,7 @@
   /* A leitura segue com o cadastro só se a pessoa quiser. */
   function levar(texto) { suaLeitura = texto; $('#vai-junto').hidden = !texto; $('#vai-perfil').textContent = texto; }
   $('#nao-vai').addEventListener('click', function () { levar(''); nome.focus(); });
-  perguntar(false);
+  sortear(); perguntar(false);
   /* Cadastro. */
   var form = $('#form'), nome = $('#nome'), whats = $('#whats');
   function digitos() { var d = whats.value.replace(/\D/g, ''); if (d.length > 11 && d.slice(0, 2) === '55') d = d.slice(2); return d.slice(0, 11); }
