@@ -67,9 +67,6 @@
   .bloco { position: relative; overflow: hidden; display: flex; align-items: center; min-height: 100vh; min-height: 100svh; padding: var(--respiro) 0; isolation: isolate; }
 
   .titulo { font-size: clamp(32px, min(3.9vw, 7.6vh), 60px); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; }
-  .rotulo { margin-bottom: clamp(6px, 1.6vh, 18px); font-size: 16px; font-weight: 500; line-height: 1.3; }
-  .noite .rotulo { color: var(--brasa-clara); }
-  .creme .rotulo { color: var(--brasa); }
   .apoio { margin-top: clamp(10px, 2.2vh, 24px); max-width: 52ch; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.6; }
   .noite .apoio { color: var(--claro-1); }
   .creme .apoio { color: var(--tinta-1); }
@@ -194,7 +191,6 @@
     content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
     background: radial-gradient(58% 46% at 78% 6%, rgba(200,30,20,0.30) 0%, rgba(200,30,20,0.10) 42%, rgba(10,10,10,0) 72%);
   }
-  .liderancas .apoio { max-width: none; }
   .perfis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: var(--vao); margin-top: clamp(14px, 3.6vh, 48px); }
   .perfis li { position: relative; min-width: 0; }
   .perfis li + li::before { content: ""; position: absolute; left: calc(var(--vao) / -2); top: 0; bottom: 0; width: 1px; background: var(--fio-claro); }
@@ -376,6 +372,9 @@
   /* Toque: resposta imediata e área de pelo menos 44px. */
   a, button, summary, label { touch-action: manipulation; }
   .acao, .tocar, .controles button { -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+  /* Janela aberta: a página não rola por trás. */
+  dialog, dialog * { overscroll-behavior: contain; }
+  @media (pointer: coarse) { html:has(dialog[open]) { overflow: hidden; } }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -422,7 +421,6 @@
   <div class="grade espelho-grade">
     <div class="espelho-texto">
       <div>
-        <p class="rotulo">O Espelho</p>
         <h2 class="titulo" id="t-espelho">Você Pode Estar Reagindo Antes Mesmo de Perceber o Que Está Sentindo</h2>
         <p class="apoio">Quando isso acontece, decisões, relações e direção podem ser afetadas sem que você perceba. O primeiro passo é reconhecer esse padrão.</p>
       </div>
@@ -438,7 +436,6 @@
 
 <section class="bloco noite trabalhado" id="o-que-sera-trabalhado" aria-labelledby="t-trabalhado">
   <div class="grade">
-    <p class="rotulo">O Que Será Trabalhado</p>
     <h2 class="titulo" id="t-trabalhado">Cada Emoção Tem uma Função</h2>
     <p class="apoio">Medo, tristeza, raiva e alegria fazem parte de você. No Xtreme, você reconhece qual delas está conduzindo as suas reações e escolhe o próximo passo.</p>
     <ul class="emocoes">
@@ -469,7 +466,6 @@
   </div>
   <div class="grade depoimento-grade">
     <div class="dep-cab">
-      <p class="rotulo">Uma História Real</p>
       <h2 class="titulo" id="t-depoimento">O Resgate Começou por Dentro e Chegou ao Negócio</h2>
       <p class="apoio">Estêvão Nury chegou ao Xtreme Leader por indicação, endividado e sem perspectiva. A transformação começou na forma de pensar e alcançou as pessoas, as decisões e a empresa que ele fundou aos 19 anos.</p>
     </div>
@@ -491,9 +487,7 @@
 
 <section class="bloco noite liderancas" id="liderancas" aria-labelledby="t-liderancas">
   <div class="grade">
-    <p class="rotulo">Quem Já Viveu o Xtreme</p>
-    <h2 class="titulo" id="t-liderancas">Lideranças Reais, em Contextos Reais</h2>
-    <p class="apoio">Conheça algumas das pessoas que viveram o Xtreme Leader e os contextos em que exercem sua liderança.</p>
+    <h2 class="titulo" id="t-liderancas">Cinco Lideranças Que Viveram o Xtreme</h2>
     <ul class="perfis" tabindex="0" aria-label="Pessoas que viveram o Xtreme Leader">
       <li><img src="assets/liderancas/janoel-lopes.webp" alt="Janoel Lopes" loading="lazy" style="object-position: 50% 38%"><h3>Janoel Lopes</h3><p class="cargo">CFO e Sócio da Mercosul Motores</p><p class="sobre">Lidera a área financeira de uma indústria com parque fabril de 32 mil m², mais de 400 colaboradores e uma rede autorizada com mais de 300 parceiros no Brasil.</p></li>
       <li><img src="assets/liderancas/marcio-dalmoro.webp" alt="Márcio Dalmoro" loading="lazy" style="object-position: 50% 8%"><h3>Márcio Dalmoro</h3><p class="cargo">CEO e Sócio-Proprietário da Alea Vivo</p><p class="sobre">Comanda uma rede com mais de 140 lojas físicas e 700 colaboradores, presente em quatro estados.</p></li>
@@ -561,7 +555,6 @@
   <img class="cadastro-foto" src="assets/xtreme-decisao-fecho.webp" alt="" loading="lazy">
   <div class="grade cadastro-grade">
     <div>
-      <p class="rotulo">O Próximo Passo</p>
       <h2 class="titulo" id="t-cadastro">Receba os Detalhes da Próxima Turma</h2>
       <p class="apoio">Deixe seu nome e WhatsApp. A equipe do IBN envia as orientações para participar e responde as suas dúvidas.</p>
       <dl class="fatos">
@@ -578,7 +571,7 @@
         <div class="campo"><label for="nome">Nome</label><input id="nome" name="nome" type="text" autocomplete="name" required aria-describedby="e-nome"><p class="erro" id="e-nome" role="alert"></p></div>
         <div class="campo"><label for="whats">WhatsApp com DDD</label><input id="whats" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" required aria-describedby="e-whats"><p class="erro" id="e-whats" role="alert"></p></div>
         <div class="campo"><label for="indicou">Quem Indicou Você <span>(opcional)</span></label><input id="indicou" name="indicou" type="text" autocomplete="off"></div>
-        <button class="acao" type="submit">Quero Viver o Xtreme</button>
+        <button class="acao" type="submit">Receber os Detalhes</button>
         <p class="privacidade">Ao enviar, você autoriza o contato da equipe do IBN pelo WhatsApp. <a href="#privacidade" data-privacidade>Política de Privacidade</a></p>
       </form>
       <div class="recebido" id="recebido" tabindex="-1" hidden>
