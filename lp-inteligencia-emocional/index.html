@@ -165,6 +165,12 @@
   .assinatura b { display: block; color: var(--noite); font-weight: 700; }
   .depoimento .apoio { max-width: 62ch; line-height: 1.5; }
   .depoimento .acao { margin-top: clamp(12px, 3vh, 28px); }
+  .outras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px clamp(18px, 2vw, 32px); margin-top: clamp(14px, 3vh, 30px); padding-top: clamp(12px, 2.6vh, 26px); border-top: 1px solid var(--fio-tinta); }
+  .outra { display: grid; grid-template-columns: clamp(104px, 9vw, 150px) minmax(0, 1fr); align-items: center; column-gap: 14px; width: 100%; padding: 0; border: 0; background: none; color: var(--noite); font: 500 17px/1.32 'Jost', system-ui, sans-serif; text-align: left; cursor: pointer; }
+  .outra i { position: relative; display: block; background: var(--noite); } .outra img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  .outra svg { position: absolute; right: 6px; bottom: 6px; width: 32px; height: 32px; padding: 9px 8px 9px 11px; border-radius: 50%; background: var(--brasa); color: var(--creme); }
+  .outra small { display: block; margin-top: 4px; font-size: 16px; line-height: 1.35; color: var(--tinta-1); } .outra b { font-weight: 700; }
+  @media (hover: hover) and (pointer: fine) { .outra:hover svg { background: #A9170E; } }
   .nota { margin-top: clamp(10px, 2.4vh, 24px); max-width: 72ch; font-size: 15px; line-height: 1.55; color: var(--tinta-2); }
   .quadro { position: relative; background: var(--noite); }
   .quadro video { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; background: var(--noite); }
@@ -346,6 +352,7 @@
     .depoimento-x { display: none; }
     .dep-video { width: 100%; margin-top: 28px; max-width: 320px; } .dep-corpo { margin-top: 8px; }
     .depoimento .acao { width: 100%; }
+    .outras { grid-template-columns: minmax(0, 1fr); }
     .publico-fecho { flex-direction: column; align-items: stretch; }
     .publico li { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
     .conduz-foto { height: min(92vw, 40vh); margin-bottom: 26px; }
@@ -396,7 +403,7 @@
   <div class="marca"><img src="assets/xtreme-mark.png" alt="Xtreme Leader"></div>
   <div class="conteudo">
     <p class="selo">Curso Presencial | Xtreme Leader</p>
-    <h1>Imersão de Inteligência Emocional para Liderar a Sua Própria Vida</h1>
+    <h1>Imersão de inteligência emocional para liderar a sua própria vida</h1>
     <p class="apoio">Três dias de imersão para reconhecer o medo, a tristeza, a alegria e a raiva, e escolher como agir a partir do que você sente.</p>
     <a class="acao" href="#cadastro">Quero Viver o Xtreme</a>
     <p class="turma">79ª Edição | Presencial em Gravataí, na Região de Porto Alegre<br>12 a 14 de março de 2027</p>
@@ -423,7 +430,7 @@
   <div class="grade espelho-grade">
     <div class="espelho-texto">
       <div>
-        <h2 class="titulo" id="t-espelho">Você Pode Estar Reagindo Antes Mesmo de Perceber o Que Está Sentindo</h2>
+        <h2 class="titulo" id="t-espelho">Você pode estar reagindo antes mesmo de perceber o que está sentindo</h2>
         <p class="apoio">Quando isso acontece, decisões, relações e direção podem ser afetadas sem que você perceba. O primeiro passo é reconhecer esse padrão.</p>
       </div>
       <a class="acao" href="#o-que-sera-trabalhado">Quero Entender Melhor</a>
@@ -438,7 +445,7 @@
 
 <section class="bloco noite trabalhado" id="o-que-sera-trabalhado" aria-labelledby="t-trabalhado">
   <div class="grade">
-    <h2 class="titulo" id="t-trabalhado">Cada Emoção Tem uma Função</h2>
+    <h2 class="titulo" id="t-trabalhado">Cada emoção tem uma função</h2>
     <p class="apoio">Medo, tristeza, raiva e alegria fazem parte de você. No Xtreme, um curso de inteligência emocional presencial, você reconhece qual delas está conduzindo as suas reações e escolhe o próximo passo.</p>
     <ul class="emocoes">
       <li><h3>Medo</h3><p class="funcao">Protege e alerta.</p><p class="auto"><b>No automático,</b> pode virar fuga, paralisia ou controle em excesso.</p></li>
@@ -447,11 +454,11 @@
       <li><h3>Alegria</h3><p class="funcao">Aproxima e dá energia.</p><p class="auto"><b>No automático,</b> pode esconder um desconforto ou apressar uma escolha.</p></li>
     </ul>
     <div class="frentes">
-      <div><h3>O Que Você Aprende na Imersão de Inteligência Emocional</h3><p class="frentes-apoio">São três dias presenciais de conteúdo, reflexão e prática.</p></div>
+      <div><h3>O que você aprende na imersão de inteligência emocional</h3><p class="frentes-apoio">São três dias presenciais de conteúdo, reflexão e prática.</p></div>
       <dl>
-        <div><dt>Os Quatro Passos da Inteligência Emocional</dt><dd>Um caminho prático entre sentir e agir, com a Linguagem do Sucesso.</dd></div>
+        <div><dt>Os quatro passos da inteligência emocional</dt><dd>Um caminho prático entre sentir e agir, com a Linguagem do Sucesso.</dd></div>
         <div><dt>As 16 Leis do Sucesso</dt><dd>Objetivo principal, iniciativa, confiança e concentração nas suas escolhas.</dd></div>
-        <div><dt>Metas e Realização</dt><dd>Metas de curto e de longo prazo, com compromissos práticos.</dd></div>
+        <div><dt>Metas e realização</dt><dd>Metas de curto e de longo prazo, com compromissos práticos.</dd></div>
         <div><dt>Roda da Vida</dt><dd>Um retrato das áreas da sua vida e as ações para equilibrar cada uma.</dd></div>
       </dl>
     </div>
@@ -468,7 +475,7 @@
   </div>
   <div class="grade depoimento-grade">
     <div class="dep-cab">
-      <h2 class="titulo" id="t-depoimento">O Resgate Começou por Dentro e Chegou ao Negócio</h2>
+      <h2 class="titulo" id="t-depoimento">O resgate começou por dentro e chegou ao negócio</h2>
       <p class="apoio">Estêvão Nury chegou ao Xtreme Leader por indicação, endividado e sem perspectiva. A transformação começou na forma de pensar e alcançou as pessoas, as decisões e a empresa que ele fundou aos 19 anos.</p>
     </div>
     <figure class="dep-video">
@@ -481,15 +488,19 @@
     <div class="dep-corpo">
       <blockquote class="frase">“Nessa busca de resgate de mim mesmo, nessa busca de resgatar o amor pela minha empresa.”</blockquote>
       <p class="assinatura"><b>Estêvão Nury</b>Fundador da Nury Energia</p>
+      <ul class="outras">
+        <li><button type="button" class="outra" data-video="assets/depoimento-rosangela.mp4" data-titulo="Rosangela Bortoluzzi" aria-label="Assistir ao depoimento de Rosangela Bortoluzzi, 1 minuto e 23 segundos"><i><img src="assets/depoimento-rosangela-rosto.webp" alt="" width="576" height="432" loading="lazy"><svg viewBox="0 0 24 28" aria-hidden="true"><polygon points="0,0 24,14 0,28" fill="currentColor"/></svg></i><span>“Não tem como eu pensar em liderança sem pensar na minha autoliderança.”<small><b>Rosangela Bortoluzzi</b>, advogada</small></span></button></li>
+        <li><button type="button" class="outra" data-video="assets/depoimento-rafael.mp4" data-titulo="Rafael Xavier" aria-label="Assistir ao depoimento de Rafael Xavier, 1 minuto e 2 segundos"><i><img src="assets/depoimento-rafael-rosto.webp" alt="" width="576" height="432" loading="lazy"><svg viewBox="0 0 24 28" aria-hidden="true"><polygon points="0,0 24,14 0,28" fill="currentColor"/></svg></i><span>“Ali eu consegui recuperar minha essência.”<small><b>Rafael Xavier</b>, empresário do setor alimentício</small></span></button></li>
+      </ul>
       <a class="acao" href="#cadastro">Quero Viver o Xtreme</a>
-      <p class="nota">Este é um relato pessoal. Estêvão também participou do treinamento Vendedor Sucesso, do IBN Life. Experiências e resultados dependem do contexto, das decisões e da aplicação de cada participante.</p>
+      <p class="nota">Os relatos são pessoais. Estêvão também participou do treinamento Vendedor Sucesso, do IBN Life. Experiências e resultados dependem do contexto, das decisões e da aplicação de cada participante.</p>
     </div>
   </div>
 </section>
 
 <section class="bloco noite liderancas" id="liderancas" aria-labelledby="t-liderancas">
   <div class="grade">
-    <h2 class="titulo" id="t-liderancas">Cinco Lideranças Que Viveram o Xtreme</h2>
+    <h2 class="titulo" id="t-liderancas">Cinco lideranças que viveram o Xtreme</h2>
     <ul class="perfis" tabindex="0" aria-label="Pessoas que viveram o Xtreme Leader">
       <li><img src="assets/liderancas/janoel-lopes.webp" alt="Janoel Lopes" loading="lazy" style="object-position: 50% 38%"><h3>Janoel Lopes</h3><p class="cargo">CFO e Sócio da Mercosul Motores</p><p class="sobre">Lidera a área financeira de uma indústria com parque fabril de 32 mil m², mais de 400 colaboradores e uma rede autorizada com mais de 300 parceiros no Brasil.</p></li>
       <li><img src="assets/liderancas/marcio-dalmoro.webp" alt="Márcio Dalmoro" loading="lazy" style="object-position: 50% 8%"><h3>Márcio Dalmoro</h3><p class="cargo">CEO e Sócio-Proprietário da Alea Vivo</p><p class="sobre">Comanda uma rede com mais de 140 lojas físicas e 700 colaboradores, presente em quatro estados.</p></li>
@@ -507,11 +518,11 @@
 
 <section class="bloco creme publico" id="para-quem-e" aria-labelledby="t-publico">
   <div class="grade">
-    <h2 class="titulo" id="t-publico">O Xtreme É para Quem Quer</h2>
+    <h2 class="titulo" id="t-publico">O Xtreme é para quem quer</h2>
     <ol>
       <li><h3>Evoluir</h3><p>Você já construiu bastante e busca um salto real, na vida pessoal e no trabalho.</p></li>
-      <li><h3>Retomar a Direção</h3><p>Com autoconhecimento, você volta ao comando das suas escolhas, com motivação e um rumo claro.</p></li>
-      <li><h3>Viver com Equilíbrio</h3><p>Você vence fora e também está presente em casa.</p></li>
+      <li><h3>Retomar a direção</h3><p>Com autoconhecimento, você volta ao comando das suas escolhas, com motivação e um rumo claro.</p></li>
+      <li><h3>Viver com equilíbrio</h3><p>Você vence fora e também está presente em casa.</p></li>
     </ol>
     <div class="publico-fecho">
       <p class="nota">O Xtreme é um treinamento de desenvolvimento pessoal. Quem faz acompanhamento médico ou psicológico segue com ele.</p>
@@ -524,11 +535,11 @@
   <div class="grade conduz-grade">
     <img class="conduz-foto" src="assets/marcio-martins.webp" alt="Marcio Martins, fundador e Head Trainer do IBN Life" loading="lazy" width="770" height="800">
     <div>
-      <h2 class="titulo" id="t-conduz">Marcio Martins Conduz os Três Dias</h2>
+      <h2 class="titulo" id="t-conduz">Marcio Martins conduz os três dias</h2>
       <p class="apoio">Fundador e Head Trainer do IBN Life, Marcio forma pessoas em Programação Neurolinguística e Coaching há mais de 27 anos. Ele conduz pessoalmente as imersões.</p>
       <dl class="numeros">
         <div><dt>anos de experiência</dt><dd>27</dd></div>
-        <div><dt>pessoas formadas</dt><dd>35.000</dd></div>
+        <div><dt>pessoas formadas</dt><dd>40.000</dd></div>
         <div><dt>à frente do IBN Life</dt><dd>Desde 2013</dd></div>
       </dl>
       <button type="button" class="por-dentro" data-video="assets/xtreme-por-dentro.mp4" data-titulo="O Xtreme por Dentro">
@@ -541,17 +552,17 @@
 
 <section class="bloco creme perguntas" id="perguntas" aria-labelledby="t-perguntas">
   <div class="grade perguntas-grade">
-    <h2 class="titulo" id="t-perguntas">O Que Você Precisa Saber Antes de Participar</h2>
+    <h2 class="titulo" id="t-perguntas">O que você precisa saber antes de participar</h2>
     <div>
-      <details name="perguntas" open><summary>O Que É uma Imersão de Inteligência Emocional?</summary><p>É um treinamento presencial e intensivo. No Xtreme, são três dias seguidos para reconhecer o medo, a tristeza, a alegria e a raiva, praticar a escolha entre sentir e agir e definir as suas metas.</p></details>
-      <details name="perguntas"><summary>Qual É a Diferença para um Curso Online?</summary><p>No curso online, você estuda sozinho, no seu ritmo. Na imersão, você pratica com outras pessoas, em três dias dedicados a isso.</p></details>
-      <details name="perguntas"><summary>Sou de Porto Alegre. Onde Acontece?</summary><p>Em Gravataí, na Região Metropolitana de Porto Alegre. A equipe do IBN envia o endereço pelo WhatsApp.</p></details>
-      <details name="perguntas"><summary>Como São os Três Dias?</summary><p>Você alterna conteúdo, reflexão e atividades práticas. A sequência leva você a reconhecer suas reações, compreender o efeito delas e decidir o que vai praticar depois.</p></details>
-      <details name="perguntas"><summary>Posso Presentear Alguém com o Xtreme?</summary><p>Sim. Você pode presentear alguém com uma vaga. Preencha o cadastro com o seu nome e o seu WhatsApp, e a equipe do IBN orienta você.</p></details>
-      <details name="perguntas"><summary>O Xtreme É uma Terapia?</summary><p>O Xtreme é um treinamento de desenvolvimento pessoal e autoliderança. Ele não substitui psicoterapia, acompanhamento médico ou tratamento de saúde mental.</p></details>
-      <details name="perguntas"><summary>Preciso Liderar uma Equipe para Participar?</summary><p>Não. A imersão começa pela liderança de si. Ela serve para quem lidera equipes e para quem quer conduzir melhor as próprias escolhas.</p></details>
-      <details name="perguntas"><summary>O Treinamento Garante Resultados?</summary><p>Não. Cada pessoa chega com uma história e decide como vai aplicar o que percebeu nos três dias.</p></details>
-      <details name="perguntas"><summary>Como Recebo o Endereço e o Investimento?</summary><p>Preencha o cadastro desta página. A equipe do IBN envia as informações da 79ª edição pelo WhatsApp.</p></details>
+      <details name="perguntas" open><summary>O que é uma imersão de inteligência emocional?</summary><p>É um treinamento presencial e intensivo. No Xtreme, são três dias seguidos para reconhecer o medo, a tristeza, a alegria e a raiva, praticar a escolha entre sentir e agir e definir as suas metas.</p></details>
+      <details name="perguntas"><summary>Qual é a diferença para um curso online?</summary><p>No curso online, você estuda sozinho, no seu ritmo. Na imersão, você pratica com outras pessoas, em três dias dedicados a isso.</p></details>
+      <details name="perguntas"><summary>Sou de Porto Alegre. Onde acontece?</summary><p>Em Gravataí, na Região Metropolitana de Porto Alegre. A equipe do IBN envia o endereço pelo WhatsApp.</p></details>
+      <details name="perguntas"><summary>Como são os três dias?</summary><p>Você alterna conteúdo, reflexão e atividades práticas. A sequência leva você a reconhecer suas reações, compreender o efeito delas e decidir o que vai praticar depois.</p></details>
+      <details name="perguntas"><summary>Posso presentear alguém com o Xtreme?</summary><p>Sim. Você pode presentear alguém com uma vaga. Preencha o cadastro com o seu nome e o seu WhatsApp, e a equipe do IBN orienta você.</p></details>
+      <details name="perguntas"><summary>O Xtreme é uma terapia?</summary><p>O Xtreme é um treinamento de desenvolvimento pessoal e autoliderança. Ele não substitui psicoterapia, acompanhamento médico ou tratamento de saúde mental.</p></details>
+      <details name="perguntas"><summary>Preciso liderar uma equipe para participar?</summary><p>Não. A imersão começa pela liderança de si. Ela serve para quem lidera equipes e para quem quer conduzir melhor as próprias escolhas.</p></details>
+      <details name="perguntas"><summary>O treinamento garante resultados?</summary><p>Não. Cada pessoa chega com uma história e decide como vai aplicar o que percebeu nos três dias.</p></details>
+      <details name="perguntas"><summary>Como recebo o endereço e o investimento?</summary><p>Preencha o cadastro desta página. A equipe do IBN envia as informações da 79ª edição pelo WhatsApp.</p></details>
     </div>
   </div>
 </section>
@@ -560,7 +571,7 @@
   <img class="cadastro-foto" src="assets/xtreme-decisao-fecho.webp" alt="" loading="lazy">
   <div class="grade cadastro-grade">
     <div>
-      <h2 class="titulo" id="t-cadastro">Receba os Detalhes da Próxima Turma</h2>
+      <h2 class="titulo" id="t-cadastro">Receba os detalhes da próxima turma</h2>
       <p class="apoio">Deixe seu nome e WhatsApp. A equipe do IBN envia as orientações para participar e responde as suas dúvidas.</p>
       <dl class="fatos">
         <div><dt>Edição</dt><dd>79ª do Xtreme Leader</dd></div>
@@ -575,12 +586,12 @@
       <form id="form" novalidate aria-labelledby="t-cadastro">
         <div class="campo"><label for="nome">Nome</label><input id="nome" name="nome" type="text" autocomplete="name" required aria-describedby="e-nome"><p class="erro" id="e-nome" role="alert"></p></div>
         <div class="campo"><label for="whats">WhatsApp com DDD</label><input id="whats" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" required aria-describedby="e-whats"><p class="erro" id="e-whats" role="alert"></p></div>
-        <div class="campo"><label for="indicou">Quem Indicou Você <span>(opcional)</span></label><input id="indicou" name="indicou" type="text" autocomplete="off"></div>
+        <div class="campo"><label for="indicou">Quem indicou você <span>(opcional)</span></label><input id="indicou" name="indicou" type="text" autocomplete="off"></div>
         <button class="acao" type="submit">Receber os Detalhes</button>
         <p class="privacidade">Ao enviar, você autoriza o contato da equipe do IBN pelo WhatsApp. <a href="#privacidade" data-privacidade>Política de Privacidade</a></p>
       </form>
       <div class="recebido" id="recebido" tabindex="-1" hidden>
-        <h3>Cadastro Recebido, <span id="r-nome"></span></h3>
+        <h3>Cadastro recebido, <span id="r-nome"></span></h3>
         <p>A equipe do IBN vai chamar você no WhatsApp com os detalhes da próxima turma.</p>
       </div>
     </div>
@@ -603,15 +614,15 @@
   <div class="dialogo-topo"><h2 id="t-privacidade">Política de Privacidade</h2><button type="button" class="fechar">Fechar</button></div>
   <div class="texto-corpo" tabindex="0">
     <p>O IBN Life é responsável pelos dados que você envia nesta página. Veja como eles são usados.</p>
-    <h3>Dados Que Você Envia</h3>
+    <h3>Dados que você envia</h3>
     <p>Seu nome, seu WhatsApp e, se você quiser, o nome de quem indicou o treinamento.</p>
-    <h3>Como Eles São Usados</h3>
+    <h3>Como eles são usados</h3>
     <p>A equipe do IBN usa esses dados para falar com você sobre o Xtreme Leader, enviar orientações e responder as suas dúvidas.</p>
-    <h3>Quem Tem Acesso</h3>
+    <h3>Quem tem acesso</h3>
     <p>A equipe de atendimento do IBN e as empresas que fornecem os sistemas de cadastro e de mensagens usados por ela.</p>
-    <h3>Medição da Página</h3>
+    <h3>Medição da página</h3>
     <p>A página pode usar cookies para contar visitas e medir o resultado dos anúncios. Você pode bloquear os cookies no seu navegador.</p>
-    <h3>Seus Direitos</h3>
+    <h3>Seus direitos</h3>
     <p>Você pode consultar, corrigir ou apagar os seus dados e encerrar os contatos quando quiser. Escreva para <a href="mailto:contato@ibnlife.com.br">contato@ibnlife.com.br</a>.</p>
     <h3>Responsável</h3>
     <p>IBN Life. Rua das Camélias, 75, Porto Alegre, RS, CEP 91420-370.</p>
