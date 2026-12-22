@@ -90,9 +90,9 @@
     .fim { padding-block: 12px 0; } .cartao { padding-block: 18px; } form { gap: 10px; margin-top: 10px; } .campo input, .par span { height: 46px; min-height: 46px; }
   }
   /* Capa: Marcio no canto, a chamada ao lado */
-  .abertura { grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); column-gap: clamp(20px, 2.4vw, 48px); padding: 0 var(--margem) 0 0; background: linear-gradient(180deg, #FFF 0, #E9EAED 62%, #D3D6DB 100%); }
-  .marcio { align-self: end; justify-self: start; width: auto; height: min(94vh, 49vw); max-width: none; margin-left: clamp(-60px, -1vw, 0px); }
-  .convite { position: relative; display: grid; justify-items: start; padding: clamp(20px, 4vh, 50px) 0; } .convite > img { width: auto; height: clamp(38px, 6.4vh, 62px); }
+  .abertura { grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(24px, 3vw, 64px); padding: 0 var(--margem) 0 0; background: linear-gradient(180deg, #FFF 0, #E9EAED 62%, #D3D6DB 100%); }
+  .marcio { align-self: end; justify-self: start; width: auto; height: calc(100vh - clamp(24px, 4vh, 48px)); height: calc(100svh - clamp(24px, 4vh, 48px)); max-width: none; margin-left: clamp(12px, 4vw, 80px); }
+  .convite { position: relative; display: grid; justify-items: center; text-align: center; padding: clamp(20px, 4vh, 50px) 0; } .convite > img { width: auto; height: clamp(38px, 6.4vh, 62px); }
   .abertura h1 { margin-top: clamp(16px, 4vh, 44px); } .abertura .apoio { max-width: 30em; margin-top: clamp(12px, 2.8vh, 30px); color: var(--apoio); }
   .quando { margin-top: clamp(14px, 3vh, 32px); font-size: clamp(18px, min(1.3vw, 2.7vh), 23px); line-height: 1.4; color: var(--apoio); } .quando b { display: block; font-size: 1.22em; font-weight: 700; letter-spacing: -0.02em; color: var(--tinta); }
   .abertura .acao { margin-top: clamp(16px, 3.6vh, 40px); } .preco { margin-top: clamp(8px, 1.6vh, 16px); font-size: clamp(17px, min(1.15vw, 2.4vh), 20px); line-height: 1.35; color: var(--tinta); }
@@ -121,21 +121,25 @@
   .paradas { display: grid; grid-template-columns: repeat(4, 1fr); } .paradas button { min-height: 46px; border: 0; background: none; font-size: clamp(17px, min(1.25vw, 2.6vh), 22px); font-weight: 500; letter-spacing: -0.015em; color: #5C616B; cursor: pointer; } .paradas .ativa { font-weight: 720; color: var(--tinta); }
   .leva { display: grid; align-content: space-between; gap: clamp(16px, 3vh, 36px); min-height: clamp(220px, 38vh, 420px); padding: clamp(20px, 3.8vh, 46px) clamp(20px, 2.4vw, 46px); border-radius: clamp(16px, 1.5vw, 26px); background: var(--noite); color: #FFF; } .duvida { font-size: clamp(25px, min(2.5vw, 5.2vh), 48px); font-weight: 700; line-height: 1.12; letter-spacing: -0.036em; text-wrap: balance; } .leva h3 { font-size: clamp(17px, 1.15vw, 20px); font-weight: 660; color: var(--ouro); } #leva { min-height: 2.8em; margin-top: 4px; font-size: clamp(18px, min(1.4vw, 2.9vh), 25px); line-height: 1.4; text-wrap: balance; }
 
-  @media (min-width: 900px) and (max-width: 1180px) { .abertura { grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); } .marcio { height: min(94vh, 57vw); margin-left: -136px; } .escada li { grid-template-columns: minmax(0, 1fr); } .regua .painel { grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); padding-inline: 28px; } }
+  @media (min-width: 900px) and (max-width: 1180px) { .escada li { grid-template-columns: minmax(0, 1fr); } .regua .painel { grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); padding-inline: 28px; } }
   @media (max-width: 899.98px) {
-    .abertura { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); height: 100vh; height: 100svh; padding: 0 var(--margem); } .convite { grid-row: 1; padding: 18px 0 0; } .convite > img { height: 36px; } .abertura h1 { margin-top: 14px; font-size: min(11.6vw, 7svh); } .abertura .apoio { margin-top: 8px; } .quando { margin-top: 10px; font-size: clamp(16.5px, 2.6vw, 22px); line-height: 1.35; } .abertura .acao { width: 100%; margin-top: 12px; } .preco { width: 100%; margin-top: 7px; text-align: center; font-size: clamp(16px, 2.4vw, 20px); }
-    .marcio { grid-row: 2; align-self: stretch; justify-self: center; width: calc(100% + var(--margem) * 2); height: 100%; margin: 8px 0 0; object-fit: contain; object-position: 50% 100%; }
+    .abertura { display: block; height: 100vh; height: 100svh; min-height: 0; padding: 0; }
+    .abertura::after { content: ""; position: absolute; inset: auto 0 0; z-index: 1; height: 32%; background: linear-gradient(180deg, rgba(20, 23, 31, 0), rgba(20, 23, 31, 0.72) 58%, rgba(20, 23, 31, 0.86)); pointer-events: none; }
+    .marcio { position: absolute; left: 0; bottom: 0; z-index: 0; width: auto; height: min(175vw, 88.5svh); max-width: none; margin: 0; transform: translateX(-31%); -webkit-mask-image: linear-gradient(90deg, #000 67%, rgba(0, 0, 0, 0.55) 74%, rgba(0, 0, 0, 0.18) 82%, transparent 92%); mask-image: linear-gradient(90deg, #000 67%, rgba(0, 0, 0, 0.55) 74%, rgba(0, 0, 0, 0.18) 82%, transparent 92%); }
+    .convite { --lado: min(41.3vw, 20.9svh); position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 28px 10px 24px var(--lado); }
+    .convite > img { height: 38px; } .abertura h1 { margin-top: 12px; font-size: clamp(30px, min(10.6vw, 6.4svh), 64px); line-height: 1.02; } .abertura .apoio { margin-top: 10px; font-size: clamp(15px, 3.9vw, 19px); line-height: 1.38; } .quando { margin-top: 12px; font-size: clamp(14px, 3.6vw, 19px); line-height: 1.35; } .quando b { font-size: 1.06em; letter-spacing: -0.03em; }
+    .abertura .acao { align-self: stretch; width: auto; margin: auto 1px 0 calc(11px - var(--lado)); min-height: 60px; font-size: clamp(18px, 4.9vw, 22px); } .preco { align-self: stretch; margin: 8px 1px 0 calc(11px - var(--lado)); text-align: center; font-size: clamp(15px, 3.9vw, 18px); color: #FFF; }
     .escada { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(90px, 1fr) auto; row-gap: 10px; padding-top: 20px; padding-bottom: calc(var(--barra) + 12px); height: 100vh; height: 100svh; } .escada h2 { font-size: clamp(25px, 6.9vw, 52px); } .escada .apoio { margin-top: 6px; } .escada ul { margin-top: 6px; } .escada li { grid-template-columns: minmax(0, 1fr); gap: 0; padding: clamp(5px, 0.9svh, 13px) 0; font-size: clamp(16px, 2.6vw, 22px); line-height: 1.28; } .escada > img { min-height: 0; height: 100%; } .faixa { padding: 11px 14px; font-size: clamp(19px, 5.2vw, 38px); }
     .celular { grid-template-columns: minmax(0, 1fr); align-content: space-evenly; row-gap: 14px; padding-block: 20px calc(var(--barra) + 14px); } .celular .texto { display: contents; } .celular h2 { order: 1; } .celular .apoio { display: none; } .aparelho { order: 3; width: min(100% + 20px, 480px); margin: 0 -10px; padding: 7px; border-radius: 30px; transform: none; box-shadow: inset 0 0 0 2px #4A4E57, 0 16px 34px rgba(20, 23, 31, 0.2); } .tela { min-height: 0; gap: 9px; padding: 14px 14px 10px; border-radius: 24px; } .tela::before { display: none; } .cena { font-size: clamp(18px, 4.9vw, 25px); } .tela fieldset { gap: 6px; } .tela label span { min-height: 44px; padding: 4px 11px; font-size: clamp(16px, 2.6vw, 21px); } .volta { min-height: 2.6em; line-height: 1.3; }
     .celular ul { order: 4; margin: 0; } .celular li { padding: 6px 0; font-size: clamp(16px, 2.6vw, 22px); line-height: 1.3; } .celular .acao { display: none; }
     .regua { align-items: stretch; padding-inline: 12px; padding-top: 12px; padding-bottom: calc(var(--barra) + 12px); } .regua .painel { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; row-gap: 18px; min-height: 0; padding: 20px 16px 16px; } .regua .apoio { margin-top: 8px; } .escolha { align-self: stretch; grid-template-rows: auto 1fr; } .trilho { padding: 14px 8px 6px; } .paradas button { padding: 0; font-size: clamp(16px, 4.3vw, 22px); } .leva { min-height: 0; padding: 20px 18px; } .regua h2 { font-size: clamp(27px, 7.6vw, 54px); } .duvida { font-size: clamp(27px, 8.4vw, 58px); } #leva { font-size: clamp(18px, 5vw, 30px); min-height: 4.2em; text-wrap: pretty; }
   }
   @media (max-width: 899.98px) and (max-height: 700px) {
-    .quando, .preco { font-size: 16px; letter-spacing: -0.02em; } .preco { width: calc(100% + 24px); margin-inline: -12px; } .convite { padding-top: 12px; } .convite > img { height: 30px; } .abertura h1 { margin-top: 10px; } .quando { margin-top: 8px; } .abertura .acao { min-height: 48px; margin-top: 10px; } .escada h2 { font-size: 23.5px; } .escada { row-gap: 6px; padding-top: 12px; } .escada ul { margin-top: 6px; } .escada li { line-height: 1.22; } .faixa { padding: 9px 12px; }
+    .convite { padding-top: 16px; padding-bottom: 16px; } .convite > img { height: 28px; } .abertura h1 { margin-top: 8px; } .abertura .apoio { margin-top: 8px; } .quando { margin-top: 8px; } .abertura .acao { min-height: 52px; } .escada h2 { font-size: 23.5px; } .escada { row-gap: 6px; padding-top: 12px; } .escada ul { margin-top: 6px; } .escada li { line-height: 1.22; } .faixa { padding: 9px 12px; }
     .celular h2 { font-size: 25px; } .celular { row-gap: 8px; padding-block: 12px calc(var(--barra) + 8px); } .tela { gap: 7px; padding: 10px 12px 6px; } .celular li { padding: 4px 0; line-height: 1.22; } .regua { padding-top: 8px; padding-bottom: calc(var(--barra) + 8px); } .regua .painel { row-gap: 12px; padding-top: 16px; } .leva { padding: 16px; } .duvida { font-size: 25px; }
   }
   @media (max-width: 899.98px) and (min-height: 900px) {
-    .abertura h1 { font-size: min(11.6vw, 6.3svh); } .regua .painel { grid-template-rows: auto auto; align-content: center; row-gap: 40px; padding-inline: 36px; } .escolha { grid-template-rows: auto auto; } .leva { min-height: 34svh; padding: 34px; }
+    .regua .painel { grid-template-rows: auto auto; align-content: center; row-gap: 40px; padding-inline: 36px; } .escolha { grid-template-rows: auto auto; } .leva { min-height: 34svh; padding: 34px; }
     .aparelho { width: min(100%, 620px); padding: 11px; border-radius: 46px; } .tela { gap: 14px; padding: 32px 30px 24px; border-radius: 36px; } .pergunta, .volta, .tela label span { font-size: 21px; } .cena { font-size: 33px; } .tela fieldset { gap: 10px; } .tela label span { min-height: 62px; padding-inline: 20px; } .celular li { padding: 13px 0; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
@@ -144,11 +148,11 @@
 <body>
 <main>
 <section class="dobra abertura" aria-labelledby="titulo">
-  <img class="marcio" src="assets/marcio-capa.webp" alt="Marcio Martins, que conduz a palestra" width="1096" height="1204">
+  <img class="marcio" src="assets/marcio-capa-colete.webp" alt="Marcio Martins, que conduz a palestra" width="976" height="1777">
   <div class="convite" id="primeiro">
     <img src="assets/ibnlife-logo.webp" alt="IBN Life" width="480" height="153">
     <h1 id="titulo">Sua Equipe Decide <span>ou Espera por Você?</span></h1>
-    <p class="apoio">Uma noite para entender por que a decisão volta para a sua mesa e formar uma equipe que decide.</p>
+    <p class="apoio">Uma noite para compreender como sua liderança influencia a capacidade de decisão da sua equipe.</p>
     <p class="quando"><b>14 de janeiro, das 19h às 21h</b> Palestra de liderança presencial e online</p>
     <a class="acao" href="#inscricao">Quero Meu Ingresso</a>
     <p class="preco">R$&nbsp;49 com os testes de liderança incluídos</p>
