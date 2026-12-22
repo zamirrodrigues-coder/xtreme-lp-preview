@@ -300,15 +300,13 @@
     .dias-grade { grid-template-columns: minmax(0, 1fr); } .foto { height: 26vh; contain: none; } .dias ol { min-height: 0; margin-top: 28px; }
     .pessoas .miolo { display: block; } .pessoas .acao { margin-top: 26px; } .perfis img { height: auto; aspect-ratio: 4 / 5; }
     .cadastro::after { background: rgba(4,9,24,0.86); }
-    .perfis, .conteudos dl { display: flex; gap: 18px; margin-left: calc(var(--margem) * -1); margin-right: calc(var(--margem) * -1); padding: 0 var(--margem); scroll-padding: 0 var(--margem); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-    .perfis::-webkit-scrollbar, .conteudos dl::-webkit-scrollbar { display: none; }
+    .perfis { display: flex; gap: 18px; margin-left: calc(var(--margem) * -1); margin-right: calc(var(--margem) * -1); padding: 0 var(--margem); scroll-padding: 0 var(--margem); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .perfis::-webkit-scrollbar { display: none; }
     .perfis li { flex: 0 0 min(70vw, 280px); scroll-snap-align: start; }
-    .conteudos dl > div { flex: 0 0 min(80vw, 360px); scroll-snap-align: start; }
     .perfis-controles { display: flex; align-items: center; gap: 16px; padding-top: 24px; }
     .perfis-controles button { display: grid; place-items: center; width: 50px; height: 50px; border: 0; border-radius: 8px; background: var(--nevoa); cursor: pointer; }
     .perfis-controles button:disabled { opacity: 0.45; cursor: default; }
     .perfis-conta { font-variant-numeric: tabular-nums; }
-    .conteudos .perfis-controles { margin-top: -12px; padding-top: 0; } .conteudos .perfis-controles button { color: var(--tinta); }
   }
   @media (min-width: 600px) and (max-width: 1023.98px) {
     .retrato { height: 68svh; } .retrato::after { top: 62%; }
@@ -471,7 +469,7 @@
 <section class="bloco noite conteudos" id="conteudos" aria-labelledby="t-conteudos">
   <div class="miolo duas">
       <h2 id="t-conteudos">O Que Você Aprende no Curso de Liderança</h2>
-      <dl tabindex="0" aria-label="O que você aprende no curso">
+      <dl>
         <div><dt>Liderar uma Equipe sob Prazo e Pressão</dt><dd>Você conduz um grupo em tarefas com prazo, pontuação e uma decisão de risco, e depois ouve o que os liderados viram.</dd></div>
         <div><dt>O Que Conduz as Suas Decisões</dt><dd>Um questionário com pontuação mostra o que comanda as suas escolhas quando a pressão sobe e quando a razão precisa assumir.</dd></div>
         <div><dt>Metas com Método e Prazo</dt><dd>Cinco etapas, dois tipos de meta e um sistema para detalhar cada uma, por escrito e com data.</dd></div>
@@ -479,11 +477,6 @@
         <div><dt>Palavras Que Movem a Decisão</dt><dd>As palavras que travam uma escolha e as que abrem caminho, na fala e na forma de pensar.</dd></div>
         <div><dt>Projeto Escrito para Cada Área</dt><dd>Você sai com um plano por escrito para cada área da vida, com o ponto de hoje, o de chegada e a data.</dd></div>
       </dl>
-  <div class="perfis-controles">
-    <button type="button" data-passo="-1" aria-label="Conteúdo anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
-    <span class="perfis-conta" aria-live="polite">1 de 6</span>
-    <button type="button" data-passo="1" aria-label="Próximo conteúdo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
-  </div>
   </div>
 </section>
 
@@ -630,18 +623,16 @@
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Pessoas e conteúdos, em tela estreita: rolagem nativa, com botões. */
-  $$('.perfis, .conteudos dl').forEach(function (trilho) {
-    var caixa = trilho.nextElementSibling, conta = $('.perfis-conta', caixa), bts = $$('button', caixa), total = trilho.children.length;
-    function passo() { return trilho.children[1].offsetLeft - trilho.children[0].offsetLeft; }
-    function indice() {
-      if (trilho.scrollLeft >= trilho.scrollWidth - trilho.clientWidth - 4) return total - 1;
-      return Math.min(total - 1, Math.round(trilho.scrollLeft / passo()));
-    }
-    function pintar() { var i = indice(); conta.textContent = (i + 1) + ' de ' + total; bts[0].disabled = i === 0; bts[1].disabled = i === total - 1; }
-    bts.forEach(function (b) { b.addEventListener('click', function () { trilho.scrollTo({ left: (indice() + Number(b.dataset.passo)) * passo(), behavior: calmo ? 'auto' : 'smooth' }); }); });
-    trilho.addEventListener('scroll', pintar, { passive: true }); addEventListener('resize', pintar); pintar();
-  });
+  /* Pessoas, em tela estreita: rolagem nativa, com botões. */
+  var trilho = $('.perfis'), conta = $('.perfis-conta'), bts = $$('.perfis-controles button'), total = trilho.children.length;
+  function passo() { return trilho.children[1].offsetLeft - trilho.children[0].offsetLeft; }
+  function indice() {
+    if (trilho.scrollLeft >= trilho.scrollWidth - trilho.clientWidth - 4) return total - 1;
+    return Math.min(total - 1, Math.round(trilho.scrollLeft / passo()));
+  }
+  function pintar() { var i = indice(); conta.textContent = (i + 1) + ' de ' + total; bts[0].disabled = i === 0; bts[1].disabled = i === total - 1; }
+  bts.forEach(function (b) { b.addEventListener('click', function () { trilho.scrollTo({ left: (indice() + Number(b.dataset.passo)) * passo(), behavior: calmo ? 'auto' : 'smooth' }); }); });
+  trilho.addEventListener('scroll', pintar, { passive: true }); addEventListener('resize', pintar); pintar();
 
   /* Depoimento curto, tocado no próprio quadro. */
   var quadro = $('.quadro'), corte = $('#video-corte');
