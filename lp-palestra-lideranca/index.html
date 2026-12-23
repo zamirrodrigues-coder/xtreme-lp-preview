@@ -145,6 +145,13 @@
     .aparelho { width: min(100%, 620px); padding: 11px; border-radius: 46px; } .tela { gap: 14px; padding: 32px 30px 24px; border-radius: 36px; } .pergunta, .volta, .tela label span { font-size: 21px; } .cena { font-size: 33px; } .tela fieldset { gap: 10px; } .tela label span { min-height: 62px; padding-inline: 20px; } .celular li { padding: 13px 0; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+  /* Harmonia no computador: topo e base das duas colunas nas mesmas linhas */
+  @media (min-width: 900px) and (min-height: 501px) {
+    .arquiteto > div:first-child, .ingresso > div:first-child { display: flex; flex-direction: column; } .arquiteto, .ingresso { align-content: center; } .arquiteto > *, .ingresso > * { align-self: stretch; }
+    .arquiteto h2, .ingresso h2 { margin-top: -0.16em; } .arquiteto .ponte, .ingresso .inclui { margin-top: auto; } .arquiteto .ponte { margin-bottom: -0.3em; }
+    .fim { grid-template-rows: 1fr auto 1fr auto; } .fim > div { grid-row: 2; } .fim > .rodape { grid-row: 4; }
+    .fim > div:first-child { display: flex; flex-direction: column; align-self: stretch; } .fim .virada { flex: 1 0 clamp(80px, 14vh, 180px); height: 0; } .fim .cartao { align-self: start; }
+  }
 </style>
 </head>
 <body>
