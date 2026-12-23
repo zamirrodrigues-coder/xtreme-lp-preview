@@ -140,16 +140,11 @@
   .sete .maior { border-color: var(--vermelho); }
   .sete b { display: block; color: #FFF; }
 
-  /* ---------- A sala, com o vídeo e os números ---------- */
+  /* ---------- A sala, com os números ---------- */
   .sala { position: relative; display: flex; align-items: flex-end; min-height: 100vh; min-height: 100svh; background: var(--noite); color: #FFF; isolation: isolate; overflow: hidden; }
   .sala > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; }
   .sala::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(4,9,24,0.12) 20%, rgba(4,9,24,0.5) 55%, rgba(4,9,24,0.94) 88%, var(--noite)); }
   .sala .miolo { padding-top: 120px; padding-bottom: clamp(44px, 7vh, 76px); }
-  .ver { display: inline-flex; align-items: center; gap: 20px; border: 0; background: none; font-size: clamp(21px, 1.8vw, 28px); font-weight: 620; letter-spacing: -0.02em; line-height: 1.25; text-align: left; cursor: pointer; }
-  .ver i, .tocar { display: grid; place-items: center; width: 84px; height: 84px; flex: none; padding-left: 5px; border: 0; border-radius: 50%; background: #FFF; color: var(--vermelho); transition: transform 0.15s; }
-  .ver svg, .tocar svg { width: 25px; }
-  @media (hover: hover) and (pointer: fine) { .ver:hover i, .tocar:hover { transform: scale(1.06); } }
-  .ver small { display: block; margin-top: 2px; font-size: 17px; font-weight: 400; letter-spacing: 0; }
   .sala dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 24px 48px; margin-top: clamp(36px, 9vh, 110px); }
   .sala dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
   .sala dd { font-size: clamp(44px, 5.4vw, 92px); font-weight: 640; line-height: 1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
@@ -193,7 +188,6 @@
   .assinatura { margin-top: clamp(6px, 1.4vh, 14px); font-size: 16px; line-height: 1.4; }
   .viveu .nota { margin-top: clamp(14px, 3vh, 30px); }
   @media (min-width: 1024px) and (max-width: 1240px) { .falas li:not(:first-child) { grid-template-columns: minmax(0, 150px) minmax(0, 1fr); } .falas li:not(:first-child) blockquote { font-size: 17px; } }
-  .falas-controles { display: none; }
   .pessoas { background: var(--nevoa); }
   .pessoas .miolo { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 40px; }
   .pessoas .perfis, .pessoas .perfis-controles { grid-column: 1 / -1; }
@@ -307,16 +301,15 @@
     .cadastro::after { background: rgba(4,9,24,0.86); }
     .perfis { display: flex; gap: 18px; margin-left: calc(var(--margem) * -1); margin-right: calc(var(--margem) * -1); padding: 0 var(--margem); scroll-padding: 0 var(--margem); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
     .perfis::-webkit-scrollbar { display: none; }
-    .falas { display: flex; gap: 18px; margin-left: calc(var(--margem) * -1); margin-right: calc(var(--margem) * -1); padding: 0 var(--margem); scroll-padding: 0 var(--margem); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-    .falas::-webkit-scrollbar { display: none; }
-    .falas li, .falas li:not(:first-child) { display: block; flex: 0 0 min(84vw, 420px); scroll-snap-align: start; }
+    .falas { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 44px 28px; }
+    .falas li, .falas li:not(:first-child) { display: block; } .falas li:first-child { grid-row: auto; }
     .falas li .filme, .falas li:not(:first-child) .filme { max-width: none; } .falas li:not(:first-child) .filme img { aspect-ratio: 16 / 9; } .falas li .filme i, .falas li:first-child .filme i { width: 52px; height: 52px; right: 12px; top: 12px; bottom: auto; } .falas li .filme svg, .falas li:first-child .filme svg { width: 18px; }
-    .falas li blockquote, .falas li:first-child blockquote { margin-top: 16px; font-size: 21px; line-height: 1.28; } .falas .apoio { font-size: 17px; line-height: 1.42; } .viveu .nota { margin-top: 12px; line-height: 1.42; } .falas-controles { padding-top: 18px !important; }
+    .falas li blockquote, .falas li:first-child blockquote { margin-top: 16px; font-size: 21px; line-height: 1.28; } .falas .apoio { font-size: 17px; line-height: 1.42; } .viveu .nota { margin-top: 36px; line-height: 1.42; }
     .perfis li { flex: 0 0 min(70vw, 280px); scroll-snap-align: start; }
-    .perfis-controles, .falas-controles { display: flex; align-items: center; gap: 16px; padding-top: 24px; }
-    .perfis-controles button, .falas-controles button { display: grid; place-items: center; width: 50px; height: 50px; border: 0; border-radius: 8px; background: var(--nevoa); cursor: pointer; }
-    .perfis-controles button:disabled, .falas-controles button:disabled { opacity: 0.45; cursor: default; }
-    .perfis-conta, .falas-conta { font-variant-numeric: tabular-nums; }
+    .perfis-controles { display: flex; align-items: center; gap: 16px; padding-top: 24px; }
+    .perfis-controles button { display: grid; place-items: center; width: 50px; height: 50px; border: 0; border-radius: 8px; background: var(--nevoa); cursor: pointer; }
+    .perfis-controles button:disabled { opacity: 0.45; cursor: default; }
+    .perfis-conta { font-variant-numeric: tabular-nums; }
   }
   @media (min-width: 600px) and (max-width: 1023.98px) {
     .retrato { height: 68svh; } .retrato::after { top: 62%; }
@@ -336,7 +329,6 @@
     .sala > img { height: 62%; object-position: 88% 40%; } .sala::after { background: linear-gradient(rgba(4,9,24,0.2), rgba(4,9,24,0.55) 34%, var(--noite) 60%); }
     .sala dl { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 28px; }
     .sala dt { margin-top: 6px; } .sala dd { font-size: 46px; }
-    .ver i { width: 70px; height: 70px; }
     .dobra { padding: clamp(20px, 4svh, 44px) 0; }
     .teste h2 { font-size: clamp(31px, 9.2vw, 44px); }
     .lado { display: block; border-bottom: 0; } .lado-texto { padding: 16px var(--margem) 0; } .lado-foto, .lado h3, .lado p { display: none; }
@@ -384,7 +376,7 @@
   /* Toque: resposta imediata e área de pelo menos 44px. */
   a, button, summary, label { touch-action: manipulation; }
   @media (pointer: coarse) { .opcoes button { min-height: 46px; } .passos button { min-height: 48px; } }
-  .acao, .opcoes button, .passos button, .ver, .tocar, .voltar { -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+  .acao, .opcoes button, .passos button, .voltar { -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
   /* Janela aberta: a página não rola por trás. */
   dialog, dialog * { overscroll-behavior: contain; }
   html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
@@ -451,7 +443,6 @@
 <section class="sala" id="numeros" aria-label="O Xtreme e o IBN em Números">
   <img src="assets/sala.webp" alt="" loading="lazy" width="1600" height="905">
   <div class="miolo">
-    <button type="button" class="ver" data-video="assets/xtreme-por-dentro.mp4" data-titulo="O Xtreme por Dentro"><i><svg viewBox="0 0 24 28" aria-hidden="true"><polygon points="0,0 24,14 0,28" fill="currentColor"/></svg></i><span>Veja o Xtreme por Dentro<small>1 min 07 s</small></span></button>
     <dl>
       <div><dt>pessoas formadas</dt><dd>40.000</dd></div>
       <div><dt>edições do Xtreme já realizadas</dt><dd>78</dd></div>
@@ -542,7 +533,6 @@
         </div>
       </li>
     </ul>
-    <div class="falas-controles"><button type="button" data-passo="-1" aria-label="Depoimento anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button><span class="falas-conta" aria-live="polite">1 de 4</span><button type="button" data-passo="1" aria-label="Próximo depoimento"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button></div>
     <p class="nota">Os relatos são pessoais. Experiências e resultados dependem do contexto, das decisões e da aplicação de cada participante.</p>
   </div>
 </section>
@@ -672,7 +662,7 @@
   var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Pessoas, em tela estreita: rolagem nativa, com botões. */
-  [['.perfis', '.perfis-conta', '.perfis-controles button'], ['.falas', '.falas-conta', '.falas-controles button']].forEach(function (c) {
+  [['.perfis', '.perfis-conta', '.perfis-controles button']].forEach(function (c) {
     var trilho = $(c[0]), conta = $(c[1]), bts = $$(c[2]), total = trilho.children.length;
     function passo() { return trilho.children[1].offsetLeft - trilho.children[0].offsetLeft || 1; }
     function indice() {
