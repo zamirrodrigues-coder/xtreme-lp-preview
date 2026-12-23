@@ -107,13 +107,13 @@
 
   /* Celular: uma situação para tocar */
   .celular { grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); column-gap: clamp(28px, 4vw, 84px); padding-block: 0; background: linear-gradient(180deg, #E9EAED, #F7F7F8); } .celular .texto { padding-block: 24px calc(var(--barra) + 16px); }
-  .aparelho { justify-self: center; width: min(100%, clamp(310px, 54vh, 480px)); margin-bottom: calc(var(--barra) * 0.7); padding: clamp(8px, 1.1vh, 12px); border-radius: clamp(38px, 6.4vh, 58px); background: #111318; box-shadow: inset 0 0 0 2px #4A4E57, -26px 34px 60px rgba(20, 23, 31, 0.28); transform: rotate(-5deg); }
-  .tela { position: relative; display: grid; align-content: center; gap: clamp(8px, 1.7vh, 18px); min-height: clamp(440px, 80vh, 800px); padding: clamp(40px, 6.6vh, 64px) clamp(16px, 2.4vh, 26px) clamp(16px, 2.6vh, 28px); border-radius: clamp(30px, 5.4vh, 48px); background: #FFF; } .tela::before { content: ""; position: absolute; top: clamp(12px, 1.9vh, 18px); left: 50%; width: 30%; height: clamp(16px, 2.5vh, 24px); transform: translateX(-50%); border-radius: 99px; background: #111318; }
-  .pergunta { font-size: clamp(16px, 2.3vh, 19px); line-height: 1.35; color: #6A6F79; } .pergunta b { font-weight: 700; color: var(--tinta); } .cena { font-size: clamp(19px, 3.1vh, 27px); font-weight: 700; line-height: 1.22; letter-spacing: -0.024em; text-wrap: pretty; }
-  .tela fieldset { display: grid; gap: clamp(6px, 1.1vh, 11px); } .tela label { position: relative; display: block; } .tela input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; } .tela label span { display: flex; align-items: center; min-height: clamp(44px, 7vh, 64px); padding: 6px 16px; border: 1px solid #B9BDC6; border-radius: 14px; font-size: clamp(16px, 2.35vh, 19px); line-height: 1.25; transition: background-color 0.14s, border-color 0.14s; }
-  @media (hover: hover) and (pointer: fine) { .tela label:hover span { border-color: var(--tinta); } } .tela input:checked + span { border-color: var(--ouro); background: var(--ouro); font-weight: 640; } .tela input:focus-visible + span { outline: 3px solid var(--tinta); outline-offset: 2px; }
-  .volta { min-height: 2.7em; font-size: clamp(16px, 2.35vh, 19px); line-height: 1.35; color: #5C616B; text-wrap: pretty; } .volta.viva { font-weight: 660; color: var(--tinta); }
-  .celular .apoio { margin-top: clamp(10px, 2.2vh, 24px); } .celular ul { margin-top: clamp(14px, 3vh, 34px); } .celular li { padding: clamp(8px, 1.7vh, 20px) 0; border-top: 1px solid var(--fio); font-size: clamp(18px, min(1.5vw, 3vh), 27px); line-height: 1.32; letter-spacing: -0.012em; color: var(--apoio); text-wrap: balance; } .celular li b { font-weight: 680; color: var(--tinta); } .celular .acao { margin-top: clamp(12px, 2.6vh, 30px); }
+  .aparelho { justify-self: center; padding-bottom: calc(var(--barra) * 0.8); } .aparelho img { display: block; width: auto; height: var(--alt); transform: rotate(-6deg); filter: drop-shadow(12px 20px 20px rgba(0, 0, 0, 0.19)); }
+  .incluso { display: flex; align-items: center; gap: 12px; margin-bottom: clamp(8px, 1.8vh, 18px); font-size: clamp(13px, 1.7vh, 15px); font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #5E4D1C; } .incluso::before { content: ""; width: 26px; height: 2px; background: #B7922E; }
+  .celular h2 { font-size: clamp(34px, min(3.7vw, 7.2vh), 70px); text-wrap: balance; } .ganhos li { text-wrap: pretty; }
+  .celular { --alt: min(calc(100vh - var(--barra) - 11vh), 860px); }
+  @media (min-width: 900px) { .celular { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(36px, 5vw, 100px); } .celular .texto { display: flex; flex-direction: column; align-items: flex-start; min-height: var(--alt); margin-bottom: calc(var(--barra) * 0.8); padding-block: 0; } .celular .ganhos { width: 100%; margin-top: auto; } .celular .texto .acao { margin-top: auto; } .celular .apoio + .ganhos { padding-top: 0; } }
+  @media (min-width: 900px) and (max-height: 780px) { .celular { --alt: calc(100vh - var(--barra) - 6.4vh); } .celular h2 { font-size: clamp(32px, min(3.4vw, 5.9vh), 48px); } .celular .apoio { margin-top: 1.6vh; } .ganhos li { padding: 1.05vh 0; } .celular .acao { min-height: 52px; } }
+  .celular .apoio { margin-top: clamp(10px, 2.2vh, 24px); } .ganhos { margin-top: clamp(14px, 3vh, 34px); } .ganhos li { padding: clamp(8px, 1.7vh, 20px) 0; border-top: 1px solid var(--fio); font-size: clamp(18px, min(1.5vw, 3vh), 27px); line-height: 1.32; letter-spacing: -0.012em; color: var(--apoio); } .ganhos li b { font-weight: 680; color: var(--tinta); } .celular .acao { margin-top: clamp(12px, 2.6vh, 30px); }
 
   /* Régua: deslize e veja o que você leva */
   .regua .painel { display: grid; grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); align-items: center; column-gap: clamp(28px, 4vw, 80px); min-height: clamp(400px, 74vh, 860px); padding: clamp(22px, 4.4vh, 64px) clamp(26px, 3.8vw, 78px); border-radius: var(--raio); background: linear-gradient(160deg, #FFF, #E6E8EC); } .regua h2 { font-size: clamp(30px, min(3.1vw, 6.6vh), 60px); } .regua .apoio { margin-top: clamp(12px, 2.6vh, 28px); text-wrap: balance; }
@@ -132,19 +132,20 @@
     .convite > img { height: 38px; } .abertura h1 { margin-top: 12px; font-size: clamp(30px, min(10.6vw, 6.4svh), 64px); line-height: 1.02; } .abertura .apoio { margin-top: 10px; font-size: clamp(15px, 3.9vw, 19px); line-height: 1.38; } .quando { margin-top: 12px; font-size: clamp(14px, 3.6vw, 19px); line-height: 1.35; } .quando b { font-size: 1.06em; letter-spacing: -0.03em; }
     .abertura .acao { align-self: stretch; width: auto; margin: auto 1px 0 calc(11px - var(--lado)); min-height: 60px; font-size: clamp(18px, 4.9vw, 22px); } .preco { align-self: stretch; margin: 8px 1px 0 calc(11px - var(--lado)); text-align: center; font-size: clamp(15px, 3.9vw, 18px); color: #FFF; }
     .escada { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(90px, 1fr) auto; row-gap: 10px; padding-top: 20px; padding-bottom: calc(var(--barra) + 12px); height: 100vh; height: 100svh; } .escada h2 { font-size: clamp(25px, 6.9vw, 52px); } .escada .apoio { margin-top: 6px; } .escada ul { margin-top: 6px; } .escada li { grid-template-columns: minmax(0, 1fr); gap: 0; padding: clamp(5px, 0.9svh, 13px) 0; font-size: clamp(16px, 2.6vw, 22px); line-height: 1.28; } .escada > img { min-height: 0; height: 100%; } .faixa { padding: 11px 14px; font-size: clamp(19px, 5.2vw, 38px); }
-    .celular { grid-template-columns: minmax(0, 1fr); align-content: space-evenly; row-gap: 14px; padding-block: 20px calc(var(--barra) + 14px); } .celular .texto { display: contents; } .celular h2 { order: 1; } .celular .apoio { display: none; } .aparelho { order: 3; width: min(100% + 20px, 480px); margin: 0 -10px; padding: 7px; border-radius: 30px; transform: none; box-shadow: inset 0 0 0 2px #4A4E57, 0 16px 34px rgba(20, 23, 31, 0.2); } .tela { min-height: 0; gap: 9px; padding: 14px 14px 10px; border-radius: 24px; } .tela::before { display: none; } .cena { font-size: clamp(18px, 4.9vw, 25px); } .tela fieldset { gap: 6px; } .tela label span { min-height: 44px; padding: 4px 11px; font-size: clamp(16px, 2.6vw, 21px); } .volta { min-height: 2.6em; line-height: 1.3; }
-    .celular ul { order: 4; margin: 0; } .celular li { padding: 6px 0; font-size: clamp(16px, 2.6vw, 22px); line-height: 1.3; } .celular .acao { display: none; }
+    .celular { grid-template-columns: minmax(0, 1fr); align-content: space-evenly; row-gap: 14px; padding-block: 20px calc(var(--barra) + 14px); } .celular .texto { display: contents; } .celular h2 { order: 1; } .celular .apoio { display: none; } .aparelho { order: 3; padding: 0; } .aparelho img { height: max(570px, min(calc(100svh - 150px - 24vw), 900px)); transform: rotate(-3deg); } .incluso { order: 0; margin: 0 0 -6px; font-size: 13px; } .celular h2 { font-size: clamp(27px, 7.5vw, 54px); }
+    .ganhos { display: none; } .ganhos li { padding: 6px 0; font-size: clamp(16px, 2.6vw, 22px); line-height: 1.3; } .celular .acao { display: none; }
     .regua { align-items: stretch; padding-inline: 12px; padding-top: 12px; padding-bottom: calc(var(--barra) + 12px); } .regua .painel { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; row-gap: 18px; min-height: 0; padding: 20px 16px 16px; } .regua .apoio { margin-top: 8px; } .escolha { align-self: stretch; grid-template-rows: auto 1fr; } .trilho { padding: 14px 8px 6px; } .paradas button { padding: 0; font-size: clamp(16px, 4.3vw, 22px); } .leva { min-height: 0; padding: 20px 18px; } .regua h2 { font-size: clamp(27px, 7.6vw, 54px); } .duvida { font-size: clamp(27px, 8.4vw, 58px); } #leva { font-size: clamp(18px, 5vw, 30px); min-height: 4.2em; text-wrap: pretty; }
   }
   @media (max-width: 899.98px) and (max-height: 700px) {
     .convite { padding-top: 16px; padding-bottom: 16px; } .convite > img { height: 28px; } .abertura h1 { margin-top: 8px; } .abertura .apoio { margin-top: 8px; } .quando { margin-top: 8px; } .abertura .acao { min-height: 52px; } .escada h2 { font-size: 23.5px; } .escada { row-gap: 6px; padding-top: 12px; } .escada ul { margin-top: 6px; } .escada li { line-height: 1.22; } .faixa { padding: 9px 12px; }
-    .celular h2 { font-size: 25px; } .celular { row-gap: 8px; padding-block: 12px calc(var(--barra) + 8px); } .tela { gap: 7px; padding: 10px 12px 6px; } .celular li { padding: 4px 0; line-height: 1.22; } .regua { padding-top: 8px; padding-bottom: calc(var(--barra) + 8px); } .regua .painel { row-gap: 12px; padding-top: 16px; } .leva { padding: 16px; } .duvida { font-size: 25px; }
+    .celular h2 { font-size: 25px; } .celular { row-gap: 8px; padding-block: 12px calc(var(--barra) + 8px); } .ganhos li { padding: 4px 0; line-height: 1.22; } .regua { padding-top: 8px; padding-bottom: calc(var(--barra) + 8px); } .regua .painel { row-gap: 12px; padding-top: 16px; } .leva { padding: 16px; } .duvida { font-size: 25px; }
   }
   @media (max-width: 899.98px) and (min-height: 900px) {
     .regua .painel { grid-template-rows: auto auto; align-content: center; row-gap: 40px; padding-inline: 36px; } .escolha { grid-template-rows: auto auto; } .leva { min-height: 34svh; padding: 34px; }
-    .aparelho { width: min(100%, 620px); padding: 11px; border-radius: 46px; } .tela { gap: 14px; padding: 32px 30px 24px; border-radius: 36px; } .pergunta, .volta, .tela label span { font-size: 21px; } .cena { font-size: 33px; } .tela fieldset { gap: 10px; } .tela label span { min-height: 62px; padding-inline: 20px; } .celular li { padding: 13px 0; }
+    .ganhos li { padding: 13px 0; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+  @media (max-width: 899px) and (orientation: landscape) { .aparelho img { height: 520px; } }
   /* Harmonia no computador: topo e base das duas colunas nas mesmas linhas */
   @media (min-width: 900px) and (min-height: 501px) {
     .arquiteto > div:first-child, .ingresso > div:first-child { display: flex; flex-direction: column; } .arquiteto, .ingresso { align-content: center; } .arquiteto > *, .ingresso > * { align-self: stretch; }
@@ -164,7 +165,7 @@
     <p class="apoio">Uma noite para compreender como sua liderança influencia a capacidade de decisão da sua equipe.</p>
     <p class="quando"><b>28 de janeiro, das 19h às 21h</b> Palestra de liderança presencial e online</p>
     <a class="acao" href="#inscricao">Quero Meu Ingresso</a>
-    <p class="preco">R$&nbsp;49 com os testes de liderança incluídos</p>
+    <p class="preco">R$&nbsp;49 com 4 testes incluídos</p>
   </div>
 </section>
 
@@ -200,26 +201,17 @@
 </section>
 
 <section class="dobra papel celular" aria-labelledby="t-cel">
-  <div class="aparelho"><div class="tela">
-    <p class="pergunta"><b>O que importa para você?</b></p>
-    <p class="cena">Alguém do time vai assumir o seu maior cliente.</p>
-    <fieldset aria-label="O que importa para você?">
-      <label><input type="radio" name="reacao"><span>Essa pessoa se sentir pronta.</span></label>
-      <label><input type="radio" name="reacao"><span>Esse cliente continuar comprando.</span></label>
-      <label><input type="radio" name="reacao"><span>Ficar definido quem decide o quê.</span></label>
-      <label><input type="radio" name="reacao"><span>Essa pessoa conduzir do jeito dela.</span></label>
-    </fieldset>
-    <p class="volta" id="volta" aria-live="polite">Toque na sua primeira reação.</p>
-  </div></div>
+  <div class="aparelho"><img src="assets/celular-4-testes.webp" alt="App IBN Life, tela Meus Testes: Sete Perfis de Liderança, Perfil Comportamental, Sistema Representacional e Talentos Humanos." width="842" height="1737" loading="lazy"></div>
   <div class="texto">
-    <h2 id="t-cel">Você sai da palestra <span>com os testes no celular<i>.</i></span></h2>
-    <p class="apoio">Você responde o seu e leva para a sua equipe responder também.</p>
-    <ul>
-      <li><b>Você</b> entende como reage ao decidir.</li>
-      <li><b>Uma pessoa da equipe</b> mostra como prefere ser orientada.</li>
-      <li><b>Na próxima decisão,</b> você sabe com quem fala.</li>
+    <p class="incluso">Incluso no seu ingresso</p>
+    <h2 id="t-cel">4 testes para conhecer, <span>conduzir e desenvolver sua equipe<i>.</i></span></h2>
+    <p class="apoio">Ao participar da palestra, você terá acesso a quatro ferramentas digitais de autoconhecimento e desenvolvimento humano da metodologia IBN Life, para aplicar na rotina da sua empresa.</p>
+    <ul class="ganhos">
+      <li><b>Conheça</b> seu estilo de liderança e as tendências comportamentais da equipe.</li>
+      <li><b>Aprimore</b> sua comunicação, seus feedbacks e sua forma de delegar.</li>
+      <li><b>Identifique</b> talentos e oportunidades de desenvolvimento nas pessoas que você lidera.</li>
     </ul>
-    <a class="acao" href="#inscricao">Quero Meu Ingresso com os Testes</a>
+    <a class="acao" href="#inscricao">Quero Meu Ingresso com os 4 Testes</a>
   </div>
 </section>
 
@@ -276,7 +268,7 @@
   <div><h2 id="t-ing">Uma noite para a sua equipe <span>começar a decidir</span></h2>
     <ul class="inclui">
       <li><h3>Duas horas com Marcio Martins</h3><p>Ao vivo, das 19h às 21h.</p></li>
-      <li><h3>Os testes para você e para a sua equipe</h3><p>Você responde o seu e leva para a equipe responder também.</p></li>
+      <li><h3>4 testes para você e para a sua equipe</h3><p>Você responde e leva para a equipe responder também.</p></li>
       <li><h3>Presencial ou online</h3><p>Você escolhe na inscrição, e o valor é o mesmo.</p></li>
     </ul>
   </div>
@@ -331,10 +323,9 @@
   var barra = $('#barra'), perto = { primeiro: true, ingresso: false, final: false };
   var olho = new IntersectionObserver(function (l) { l.forEach(function (i) { perto[i.target.id] = i.isIntersecting; }); barra.classList.toggle('fora', perto.primeiro || perto.ingresso || perto.final); }, { threshold: 0.15 });
   ['#primeiro', '#ingresso', '#final'].forEach(function (s) { olho.observe($(s)); });
-  $$('input[name=reacao]').forEach(function (i) { i.addEventListener('change', function () { var v = $('#volta'); v.textContent = 'E quem mais traz dúvida para você, marcaria a mesma?'; v.classList.add('viva'); }); });
   var regua = $('#regua'), paradas = $$('.paradas button'), LEVA = [
     ['Por que a decisão volta para a sua mesa?', 'O seu teste respondido e a leitura de como você reage quando precisa decidir.'],
-    ['Com quem você está falando?', 'O teste para a sua equipe responder e mostrar como cada pessoa prefere ser orientada.'],
+    ['Com quem você está falando?', 'Os testes para a sua equipe responder e mostrar como cada pessoa prefere ser orientada.'],
     ['Por que a mesma orientação pode dar dois resultados?', 'Como ajustar a sua orientação a cada pessoa.'],
     ['O que já pode sair da sua mesa?', 'Como entregar uma decisão sem pegar de volta.']];
   function parar() { var n = +regua.value; regua.parentNode.style.setProperty('--p', n); regua.setAttribute('aria-valuetext', paradas[n].textContent); paradas.forEach(function (b, i) { b.classList.toggle('ativa', i === n); }); $('#duvida').textContent = LEVA[n][0]; $('#leva').textContent = LEVA[n][1]; }
