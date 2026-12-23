@@ -108,7 +108,7 @@
   /* Celular: uma situação para tocar */
   .celular { grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); column-gap: clamp(28px, 4vw, 84px); padding-block: 0; background: linear-gradient(180deg, #E9EAED, #F7F7F8); } .celular .texto { padding-block: 24px calc(var(--barra) + 16px); }
   .aparelho { justify-self: center; padding-bottom: calc(var(--barra) * 0.8); } .aparelho img { display: block; width: auto; height: var(--alt); transform: rotate(-6deg); filter: drop-shadow(12px 20px 20px rgba(0, 0, 0, 0.19)); }
-  .incluso { display: flex; align-items: center; gap: 12px; margin-bottom: clamp(8px, 1.8vh, 18px); font-size: clamp(13px, 1.7vh, 15px); font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #5E4D1C; } .incluso::before { content: ""; width: 26px; height: 2px; background: #B7922E; }
+  .incluso { margin-bottom: clamp(8px, 1.8vh, 18px); font-size: clamp(13px, 1.7vh, 15px); font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #5E4D1C; }
   .celular h2 { font-size: clamp(34px, min(3.7vw, 7.2vh), 70px); text-wrap: balance; } .ganhos li { text-wrap: pretty; }
   .celular { --alt: min(calc(100vh - var(--barra) - 11vh), 860px); }
   @media (min-width: 900px) { .celular { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(36px, 5vw, 100px); } .celular .texto { display: flex; flex-direction: column; align-items: flex-start; min-height: var(--alt); margin-bottom: calc(var(--barra) * 0.8); padding-block: 0; } .celular .ganhos { width: 100%; margin-top: auto; } .celular .texto .acao { margin-top: auto; } .celular .apoio + .ganhos { padding-top: 0; } }
