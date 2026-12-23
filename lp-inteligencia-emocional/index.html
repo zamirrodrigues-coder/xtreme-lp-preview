@@ -223,7 +223,6 @@
   .perfis h3 { margin-top: clamp(8px, 1.6vh, 14px); font-size: 20px; font-weight: 700; line-height: 1.2; }
   .perfis .cargo { margin-top: 4px; font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--brasa-clara); }
   .perfis .sobre { margin-top: clamp(3px, 1vh, 10px); font-size: 16px; line-height: 1.4; color: var(--claro-2); }
-  .perfis-controles { display: none; }
 
   /* ---------- Para Quem É ---------- */
   .publico ol { margin-top: clamp(18px, 5vh, 60px); border-top: 1px solid var(--fio-tinta); }
@@ -332,19 +331,14 @@
   @media (max-width: 1080px) {
     .emocoes { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
     .emocoes li:nth-child(3)::before { display: none; }
-    .perfis {
-      grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 272px; column-gap: 18px; overflow-x: auto;
-      scroll-snap-type: x mandatory; scroll-padding-left: var(--margem); margin-left: calc(var(--margem) * -1); margin-right: calc(var(--margem) * -1);
-      padding: 4px var(--margem); scrollbar-width: none;
-    }
-    .perfis::-webkit-scrollbar { display: none; }
-    .perfis li { scroll-snap-align: start; }
+    .perfis { grid-template-columns: minmax(0, 1fr); row-gap: 28px; margin-top: 32px; }
+    .perfis li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 28px; }
     .perfis li + li::before { display: none; }
-    .perfis img { height: auto; aspect-ratio: 296 / 337; }
-    .perfis-controles { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 22px; }
-    .perfis-controles button { width: 48px; height: 48px; border: 1px solid rgba(245,241,234,0.45); background: none; color: var(--creme); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
-    .perfis-controles button[disabled] { opacity: 0.35; cursor: default; }
-    .perfis-conta { min-width: 56px; text-align: center; font-size: 16px; color: var(--claro-1); font-variant-numeric: tabular-nums; }
+    .perfis img { grid-row: 1 / 5; height: auto; aspect-ratio: 4 / 3; } .perfis li:nth-child(3) img, .perfis li:nth-child(5) img { object-position: 50% 12% !important; } .perfis li:nth-child(4) img { object-position: 50% 34%; }
+    .perfis h3 { grid-row: 1; align-self: end; margin-top: 0; font-size: 22px; } .perfis .cargo, .perfis .sobre { font-size: 17px; } .perfis .sobre { margin-top: 8px; }
+  }
+  @media (max-width: 679.98px) {
+    .perfis { row-gap: 44px; } .perfis li { display: block; } .perfis h3 { margin-top: 16px; }
   }
 
   @media (max-width: 899.98px) {
@@ -544,18 +538,13 @@
 <section class="bloco noite liderancas" id="liderancas" aria-labelledby="t-liderancas">
   <div class="grade">
     <h2 class="titulo" id="t-liderancas">Cinco lideranças que viveram o Xtreme</h2>
-    <ul class="perfis" tabindex="0" aria-label="Pessoas que viveram o Xtreme Leader">
+    <ul class="perfis" aria-label="Pessoas que viveram o Xtreme Leader">
       <li><img src="assets/liderancas/janoel-lopes.webp" alt="Janoel Lopes" loading="lazy" style="object-position: 50% 38%"><h3>Janoel Lopes</h3><p class="cargo">CFO e Sócio da Mercosul Motores</p><p class="sobre">Lidera a área financeira de uma indústria com parque fabril de 32 mil m², mais de 400 colaboradores e uma rede autorizada com mais de 300 parceiros no Brasil.</p></li>
       <li><img src="assets/liderancas/marcio-dalmoro.webp" alt="Márcio Dalmoro" loading="lazy" style="object-position: 50% 8%"><h3>Márcio Dalmoro</h3><p class="cargo">CEO e Sócio-Proprietário da Alea Vivo</p><p class="sobre">Comanda uma rede com mais de 140 lojas físicas e 700 colaboradores, presente em quatro estados.</p></li>
       <li><img src="assets/liderancas/sergio-bertoluci.webp" alt="Sérgio Bertoluci" loading="lazy" style="object-position: 50% 20%"><h3>Sérgio Bertoluci</h3><p class="cargo">Treinador Físico Comportamental</p><p class="sobre">Com 26 anos de carreira, desenvolveu uma metodologia de treinamento que reúne mais de 2,5 milhões de seguidores nas redes sociais.</p></li>
       <li><img src="assets/liderancas/lauro-kunzler.webp" alt="Lauro Kunzler" loading="lazy"><h3>Lauro Kunzler</h3><p class="cargo">Diretor da Kunzler Alimentos</p><p class="sobre">Representa a terceira geração da família em uma indústria que produz mais de 300 toneladas de queijo por mês e distribui seus produtos em 12.500 pontos de venda.</p></li>
-      <li><img src="assets/liderancas/edno-pilati.webp" alt="Edno Pilati" loading="lazy"><h3>Edno Pilati</h3><p class="cargo">CEO da Pilati Móveis</p><p class="sobre">Lidera uma indústria com quatro décadas de mercado, fábrica de 7.200 m², cerca de 100 colaboradores e faturamento anual de R$ 100 milhões.</p></li>
+      <li><img src="assets/liderancas/edno-pilati.webp" alt="Edno Pilati" loading="lazy"><h3>Edno Pilati</h3><p class="cargo">CEO da Pilati Móveis</p><p class="sobre">Lidera uma indústria com quatro décadas de mercado, fábrica de 7.200 m², cerca de 100 colaboradores e faturamento anual de R$&nbsp;100&nbsp;milhões.</p></li>
     </ul>
-    <div class="perfis-controles">
-      <button type="button" data-passo="-1" aria-label="Pessoa anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
-      <span class="perfis-conta" aria-live="polite">1 de 5</span>
-      <button type="button" data-passo="1" aria-label="Próxima pessoa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
-    </div>
   </div>
 </section>
 
@@ -702,17 +691,6 @@
   girar.addEventListener('click', function () { ligar(!relogio); });
   mostrar(0); ligar(false);
   addEventListener('load', function () { if (calmo) return; slides.forEach(carregar); ligar(true); });
-
-  /* Pessoas, em tela estreita: rolagem nativa, com botões. */
-  var trilho = $('.perfis'), conta = $('.perfis-conta'), bts = $$('.perfis-controles button'), total = trilho.children.length;
-  function passo() { return trilho.children[1].offsetLeft - trilho.children[0].offsetLeft; }
-  function indice() {
-    if (trilho.scrollLeft >= trilho.scrollWidth - trilho.clientWidth - 4) return total - 1;
-    return Math.min(total - 1, Math.round(trilho.scrollLeft / passo()));
-  }
-  function pintar() { var i = indice(); conta.textContent = (i + 1) + ' de ' + total; bts[0].disabled = i === 0; bts[1].disabled = i === total - 1; }
-  bts.forEach(function (b) { b.addEventListener('click', function () { trilho.scrollTo({ left: (indice() + Number(b.dataset.passo)) * passo(), behavior: calmo ? 'auto' : 'smooth' }); }); });
-  trilho.addEventListener('scroll', pintar, { passive: true }); addEventListener('resize', pintar); pintar();
 
   /* Depoimento curto, tocado no próprio quadro. */
   var quadro = $('.quadro'), corte = $('#video-corte');
