@@ -154,22 +154,22 @@
   .frentes dd { font-size: 17px; line-height: 1.5; color: var(--claro-2); }
 
   /* ---------- Depoimento ---------- */
-  .depoimento-x { position: absolute; top: -8%; right: -14%; bottom: -8%; width: 46%; z-index: 0; pointer-events: none; }
+  .depoimento-x { position: absolute; top: -8%; left: -16%; bottom: -8%; width: 46%; z-index: 0; pointer-events: none; }
   .depoimento-x svg { display: block; width: 100%; height: 100%; }
-  .depoimento-grade { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; column-gap: clamp(40px, 6vw, 110px); grid-template-areas: "cab video" "corpo video"; }
+  .depoimento-grade { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: clamp(40px, 5.5vw, 100px); grid-template-areas: "video cab" "video corpo"; }
   .dep-cab { grid-area: cab; align-self: end; }
   .dep-corpo { grid-area: corpo; align-self: start; }
-  .dep-video { grid-area: video; justify-self: center; width: min(100%, calc((100vh - 2 * var(--respiro) - 58px) * 9 / 16), 420px); }
-  .frase { margin-top: clamp(12px, 3vh, 28px); max-width: 34ch; font-size: clamp(20px, min(1.9vw, 3.5vh), 29px); font-weight: 600; line-height: 1.35; }
+  .dep-video { grid-area: video; width: min(calc((100vh - 2 * var(--respiro) - 90px) * 9 / 16), 34vw, 420px); }
+  .dep-video .assinatura { margin-top: 12px; font-size: 17px; line-height: 1.4; } .dep-video .assinatura b { display: inline; }
   .assinatura { margin-top: clamp(8px, 1.9vh, 18px); font-size: 17px; line-height: 1.5; color: var(--tinta-1); }
   .assinatura b { display: block; color: var(--noite); font-weight: 700; }
   .depoimento .apoio { max-width: 62ch; line-height: 1.5; }
   .depoimento .acao { margin-top: clamp(12px, 3vh, 28px); }
-  .outras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px clamp(18px, 2vw, 32px); margin-top: clamp(14px, 3vh, 30px); padding-top: clamp(12px, 2.6vh, 26px); border-top: 1px solid var(--fio-tinta); }
-  .outra { display: grid; grid-template-columns: clamp(104px, 9vw, 150px) minmax(0, 1fr); align-items: center; column-gap: 14px; width: 100%; padding: 0; border: 0; background: none; color: var(--noite); font: 500 17px/1.32 'Jost', system-ui, sans-serif; text-align: left; cursor: pointer; }
+  .outras { display: grid; gap: clamp(10px, 2vh, 22px); margin-top: clamp(16px, 3.2vh, 36px); }
+  .outra { display: grid; grid-template-columns: clamp(124px, calc(14.5vh * 4 / 3), 210px) minmax(0, 1fr); align-items: center; column-gap: clamp(16px, 1.8vw, 30px); width: 100%; padding: 0; border: 0; background: none; color: var(--noite); font: 600 clamp(18px, min(1.45vw, 2.7vh), 24px)/1.3 'Jost', system-ui, sans-serif; text-align: left; text-wrap: balance; cursor: pointer; }
   .outra i { position: relative; display: block; background: var(--noite); } .outra img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
   .outra svg { position: absolute; right: 6px; bottom: 6px; width: 32px; height: 32px; padding: 9px 8px 9px 11px; border-radius: 50%; background: var(--brasa); color: var(--creme); }
-  .outra small { display: block; margin-top: 4px; font-size: 16px; line-height: 1.35; color: var(--tinta-1); } .outra b { font-weight: 700; }
+  .outra small { display: block; margin-top: 6px; font-size: 16px; font-weight: 400; line-height: 1.35; color: var(--tinta-1); } .outra b { font-weight: 700; }
   @media (hover: hover) and (pointer: fine) { .outra:hover svg { background: #A9170E; } }
   .nota { margin-top: clamp(10px, 2.4vh, 24px); max-width: 72ch; font-size: 15px; line-height: 1.55; color: var(--tinta-2); }
   .quadro { position: relative; background: var(--noite); }
@@ -190,8 +190,24 @@
     border: 0; background: none; color: inherit; font: 500 16px/1.4 'Jost', system-ui, sans-serif;
     text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; cursor: pointer;
   }
-  .dep-video figcaption { display: flex; justify-content: center; } .link-video { flex: none; width: auto; white-space: nowrap; }
+  .link-video { width: auto; white-space: nowrap; } .dep-video .link-video { justify-content: flex-start; min-height: 44px; margin-top: 0; padding: 4px 0; }
   @media (hover: hover) and (pointer: fine) { .link-video:hover { text-decoration-thickness: 2px; } }
+
+  /* No computador: conjunto centralizado, com topo, base e legenda dividindo as mesmas linhas. */
+  @media (min-width: 900px) {
+    .depoimento-grade { --t: clamp(32px, min(3.9vw, 7.6vh), 60px); --alto: calc(100vh - 2 * var(--respiro) - 66px); max-width: 1640px; justify-content: center; align-items: start; grid-template-columns: min(calc(var(--alto) * 9 / 16), 34vw, 480px) minmax(0, calc(var(--t) * 12.7)); grid-template-rows: auto auto auto auto; grid-template-areas: "banner titulo" "banner lista" "banner acao" "legenda nota"; }
+    .dep-video, .dep-corpo { display: contents; }
+    .quadro { grid-area: banner; }
+    .dep-cab { grid-area: titulo; align-self: start; margin-top: calc(var(--t) * -0.17); }
+    .outras { grid-area: lista; align-self: center; gap: clamp(10px, 2.2vh, 24px); margin: clamp(12px, 2vh, 24px) 0; }
+    .outra { grid-template-columns: clamp(124px, calc(15vh * 4 / 3), 216px) minmax(0, 1fr); font-size: clamp(18px, calc(var(--t) * 0.44), 27px); }
+    .outra svg { right: 8px; bottom: 8px; width: 38px; height: 38px; padding: 11px 10px 11px 13px; }
+    .depoimento .acao { grid-area: acao; align-self: end; justify-self: start; margin-top: 0; }
+    .dep-video figcaption { grid-area: legenda; padding-top: 16px; } .dep-video .assinatura { margin: 0; font-size: 16px; line-height: 24px; } .dep-video .link-video { min-height: 26px; padding: 0; line-height: 24px; }
+    .depoimento .nota { grid-area: nota; margin: 0; padding-top: 16px; font-size: 15px; line-height: 24px; text-wrap: balance; }
+    .depoimento-x { display: none; }
+  }
+  @media (min-width: 900px) and (max-width: 1300px), (min-width: 900px) and (max-height: 700px) { .depoimento-grade { --alto: calc(100vh - 2 * var(--respiro) - 90px); } }
 
   /* ---------- Lideranças ---------- */
   .liderancas::before {
@@ -291,9 +307,9 @@
   @media (hover: hover) and (pointer: fine) { .rodape a:hover { color: var(--creme); } }
 
   /* ---------- Vídeo em tela ---------- */
-  dialog { width: min(92vw, calc((94svh - 56px) * 9 / 16)); max-height: 94svh; padding: 0; border: 0; background: var(--noite); color: var(--creme); overflow: hidden; }
+  dialog { width: min(92vw, 1120px, calc((94svh - 56px) * 16 / 9)); max-height: 94svh; padding: 0; border: 0; background: var(--noite); color: var(--creme); overflow: hidden; }
   dialog::backdrop { background: rgba(0, 0, 0, 0.86); }
-  dialog video { width: 100%; aspect-ratio: 9 / 16; background: #000; }
+  dialog video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
   dialog.texto { width: min(92vw, 640px); background: var(--creme); color: var(--noite); }
   .texto .dialogo-topo { padding-left: 28px; border-bottom: 1px solid rgba(10,10,10,0.14); }
   .texto .dialogo-topo h2 { font-size: 20px; font-weight: 700; line-height: 1.2; }
@@ -352,7 +368,7 @@
     .depoimento-x { display: none; }
     .dep-video { width: 100%; margin-top: 28px; max-width: 320px; } .dep-corpo { margin-top: 8px; }
     .depoimento .acao { width: 100%; }
-    .outras { grid-template-columns: minmax(0, 1fr); }
+    .outras { gap: 20px; } .outra { grid-template-columns: 124px minmax(0, 1fr); font-size: 19px; }
     .publico-fecho { flex-direction: column; align-items: stretch; }
     .publico li { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
     .conduz-foto { height: min(92vw, 40vh); margin-bottom: 26px; }
@@ -388,6 +404,33 @@
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition: none !important; animation: none !important; }
   }
+  /* ---------- Harmonia no computador: colunas, topo e base nas mesmas linhas ---------- */
+  @media (min-width: 900px) and (min-height: 501px) {
+    .espelho-objeto { opacity: 0.4; }
+    .espelho-grade { grid-template-columns: minmax(0, 11em) auto; align-items: stretch; font-size: clamp(32px, min(4.5vw, 8.4vh), 70px); }
+    .espelho .titulo { margin-top: -0.17em; font-size: 1em; } .espelho .apoio { max-width: 44ch; }
+    .espelho-texto { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; }
+    .passos { display: grid; align-content: space-between; }
+    .passos li { grid-template-columns: auto 1px auto; column-gap: clamp(18px, 1.9vw, 30px); } .passos li + li { margin-top: 0; }
+    .passo-num { width: 1.22em; font-size: clamp(56px, min(5.6vw, 10.4vh), 88px); } .passo-fio { height: clamp(76px, 12.4vh, 116px); }
+    .passo-texto { max-width: 12.3em; font-size: clamp(19px, min(1.95vw, 3.5vh), 30px); line-height: 1.32; text-wrap: balance; }
+    .publico li, .conduz-grade, .perguntas-grade { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(36px, 6vw, 96px); }
+    .publico li p { max-width: 46ch; font-size: clamp(18px, min(1.55vw, 2.9vh), 23px); text-wrap: balance; }
+    .conduz-grade { align-items: stretch; } .conduz-grade > div { display: flex; flex-direction: column; align-items: flex-start; }
+    .conduz .titulo, .perguntas .titulo { margin-top: -0.17em; }
+    .conduz .apoio { text-wrap: balance; max-width: 34em; font-size: clamp(18px, min(1.5vw, 2.7vh), 23px); } .conduz .numeros dd { font-size: clamp(26px, min(3.2vw, 6vh), 50px); white-space: nowrap; } .conduz .numeros dt { font-size: clamp(16px, 1.25vw, 19px); }
+    .por-dentro .capa { width: clamp(76px, min(15vh, 8.8vw), 144px); height: clamp(95px, min(18.8vh, 11vw), 180px); } .por-dentro b { font-size: clamp(20px, 1.6vw, 25px); }
+    .conduz .numeros { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 24px; width: 100%; margin-top: auto; padding-top: 16px; } .por-dentro { margin-top: clamp(16px, 4vh, 40px); }
+    .perguntas summary { min-height: clamp(44px, 7.6vh, 72px); }
+  }
+  @media (min-width: 1000px) and (min-height: 501px) {
+    .emocoes { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 0; } .emocoes li:nth-child(3)::before { display: block; }
+    .frentes { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--vao); } .frentes dl { grid-column: 2 / -1; }
+    .frentes dl > div { grid-template-columns: calc((100% - 2 * var(--vao)) / 3) minmax(0, 1fr); column-gap: var(--vao); }
+    @supports (grid-template-rows: subgrid) { .emocoes { grid-template-rows: auto auto auto; } .emocoes li { display: grid; grid-row: span 3; grid-template-rows: subgrid; } }
+  }
+  @media (min-width: 1081px) and (min-height: 501px) { @supports (grid-template-rows: subgrid) { .perfis { grid-template-rows: auto auto auto auto; } .perfis li { display: grid; grid-row: span 4; grid-template-rows: subgrid; } } }
+  @media (min-width: 900px) and (max-width: 1080px) { .perguntas details p { padding-right: 0; } }
 </style>
 </head>
 <body ontouchstart="">
@@ -476,21 +519,19 @@
   <div class="grade depoimento-grade">
     <div class="dep-cab">
       <h2 class="titulo" id="t-depoimento">O resgate começou por dentro e chegou ao negócio</h2>
-      <p class="apoio">Estêvão Nury chegou ao Xtreme Leader por indicação, endividado e sem perspectiva. A transformação começou na forma de pensar e alcançou as pessoas, as decisões e a empresa que ele fundou aos 19 anos.</p>
     </div>
     <figure class="dep-video">
       <div class="quadro">
         <video id="video-corte" width="720" height="1280" preload="none" playsinline poster="assets/estevam-nuri-capa.webp" aria-label="Capa do depoimento: antes do Xtreme Leader eu não tinha um real no bolso. Após o Xtreme, eu fechei o contrato de 700 mil reais, que mudou toda a história do meu negócio." src="assets/depoimento-estevam-corte.mp4"></video>
         <button class="tocar" type="button" aria-label="Assistir ao depoimento de Estêvão Nury, 52 segundos"><svg viewBox="0 0 24 28" aria-hidden="true"><polygon points="0,0 24,14 0,28" fill="currentColor"/></svg></button>
       </div>
-      <figcaption><button type="button" class="link-video" data-video="assets/xtreme-depoimento.mp4" data-titulo="Depoimento Completo">Ver o Depoimento Completo (2 min 19 s)</button></figcaption>
+      <figcaption><p class="assinatura"><b>Estêvão Nury</b>, fundador da Nury Energia</p><button type="button" class="link-video" data-video="assets/depoimento-estevao-completo.mp4" data-titulo="Depoimento Completo">Ver o Depoimento Completo (2 min 19 s)</button></figcaption>
     </figure>
     <div class="dep-corpo">
-      <blockquote class="frase">“Nessa busca de resgate de mim mesmo, nessa busca de resgatar o amor pela minha empresa.”</blockquote>
-      <p class="assinatura"><b>Estêvão Nury</b>Fundador da Nury Energia</p>
       <ul class="outras">
-        <li><button type="button" class="outra" data-video="assets/depoimento-rosangela.mp4" data-titulo="Rosangela Bortoluzzi" aria-label="Assistir ao depoimento de Rosangela Bortoluzzi, 1 minuto e 23 segundos"><i><img src="assets/depoimento-rosangela-rosto.webp" alt="" width="576" height="432" loading="lazy"><svg viewBox="0 0 24 28" aria-hidden="true"><polygon points="0,0 24,14 0,28" fill="currentColor"/></svg></i><span>“Não tem como eu pensar em liderança sem pensar na minha autoliderança.”<small><b>Rosangela Bortoluzzi</b>, advogada</small></span></button></li>
-        <li><button type="button" class="outra" data-video="assets/depoimento-rafael.mp4" data-titulo="Rafael Xavier" aria-label="Assistir ao depoimento de Rafael Xavier, 1 minuto e 2 segundos"><i><img src="assets/depoimento-rafael-rosto.webp" alt="" width="576" height="432" loading="lazy"><svg viewBox="0 0 24 28" aria-hidden="true"><polygon points="0,0 24,14 0,28" fill="currentColor"/></svg></i><span>“Ali eu consegui recuperar minha essência.”<small><b>Rafael Xavier</b>, empresário do setor alimentício</small></span></button></li>
+        <li><button type="button" class="outra" data-video="assets/depoimento-edno.mp4" data-titulo="Edno Pilati" aria-label="Assistir ao depoimento de Edno Pilati, 2 minutos e 16 segundos"><i><img src="assets/depoimento-edno-rosto.webp" alt="" width="576" height="432" loading="lazy"><svg viewBox="0 0 24 28" aria-hidden="true"><polygon points="0,0 24,14 0,28" fill="currentColor"/></svg></i><span>“Eu consegui controlar minhas emoções.”<small><b>Edno Pilati</b>, CEO da Pilati Móveis</small></span></button></li>
+        <li><button type="button" class="outra" data-video="assets/depoimento-rosangela.mp4" data-titulo="Rosangela Bortoluzzi" aria-label="Assistir ao depoimento de Rosangela Bortoluzzi, 1 minuto e 23 segundos"><i><img src="assets/depoimento-rosangela-rosto.webp?v=3" alt="" width="576" height="432" loading="lazy"><svg viewBox="0 0 24 28" aria-hidden="true"><polygon points="0,0 24,14 0,28" fill="currentColor"/></svg></i><span>“Não tem como eu pensar em liderança sem pensar na minha autoliderança.”<small><b>Rosangela Bortoluzzi</b>, advogada</small></span></button></li>
+        <li><button type="button" class="outra" data-video="assets/depoimento-rafael.mp4" data-titulo="Rafael Xavier" aria-label="Assistir ao depoimento de Rafael Xavier, 1 minuto e 2 segundos"><i><img src="assets/depoimento-rafael-rosto.webp?v=3" alt="" width="576" height="432" loading="lazy"><svg viewBox="0 0 24 28" aria-hidden="true"><polygon points="0,0 24,14 0,28" fill="currentColor"/></svg></i><span>“Ali eu consegui recuperar minha essência.”<small><b>Rafael Xavier</b>, empresário do setor alimentício</small></span></button></li>
       </ul>
       <a class="acao" href="#cadastro">Quero Viver o Xtreme</a>
       <p class="nota">Os relatos são pessoais. Estêvão também participou do treinamento Vendedor Sucesso, do IBN Life. Experiências e resultados dependem do contexto, das decisões e da aplicação de cada participante.</p>
