@@ -145,6 +145,12 @@
     .ganhos li { padding: 13px 0; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+  .etapas { margin: clamp(14px, 2.8vh, 28px) 0 0; padding: 0; list-style: none; counter-reset: etapa; } .etapas li { counter-increment: etapa; position: relative; padding: 0 0 clamp(14px, 2.8vh, 28px) 52px; } .etapas li::before { content: counter(etapa); position: absolute; left: 0; top: -3px; width: 34px; height: 34px; border-radius: 50%; background: var(--ouro); color: var(--tinta); font-weight: 700; line-height: 34px; text-align: center; }
+  .etapas li:last-child { padding-bottom: 0; } .recebida > p { margin-top: clamp(14px, 2.6vh, 24px); padding-top: clamp(12px, 2.2vh, 20px); border-top: 1px solid rgba(255,255,255,0.2); font-size: clamp(16px, 1.2vw, 19px); }
+  .etapas li:first-child::after { content: ""; position: absolute; left: 16px; top: 40px; bottom: 12px; border-left: 2px solid rgba(255,255,255,0.24); } .etapas h3 { font-size: clamp(20px, 1.5vw, 24px); line-height: 1.25; color: #FFF; } .recebida .etapas p { margin-top: 6px; font-size: 16px; line-height: 1.42; color: #C9D3E4; }
+  .etapas .acao { min-height: 54px; margin-top: 12px; padding-inline: 12px; } .etapas li:first-child .acao { width: 100%; } .pix { background: transparent; border: 1px solid #7B8BA8; color: #FFF; } @media (hover: hover) and (pointer: fine) { .pix:hover { background: rgba(255,255,255,0.1); } } .pix:active { background: rgba(255,255,255,0.18); }
+  .pagar { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 12px 16px; margin-top: 12px; } .pagar .acao { margin-top: 0; min-height: 60px; } .pagar img { grid-column: 2; grid-row: 1 / 3; width: 132px; height: 132px; border-radius: 8px; background: #FFF; } .codigo { width: 100%; height: 48px; margin-top: 12px; padding: 0 12px; border: 1px solid #7B8BA8; border-radius: 8px; background: transparent; color: #FFF; font-size: 16px; } .codigo[hidden] { display: none; }
+  @media (max-width: 899px) { .etapas li { padding-left: 46px; } .pagar { grid-template-columns: minmax(0, 1fr); } .pagar .acao { min-height: 54px; } .pagar img { display: none; } }
   @media (max-width: 899px) and (orientation: landscape) { .aparelho img { height: 520px; } }
   @media (max-width: 899px) and (max-height: 700px) and (orientation: portrait) { .quem .fundo { height: 45svh; } }
   @media (max-width: 899px) and (orientation: landscape) { .quem { align-items: center; } .quem .fundo { inset: 0; height: 100%; } .quem .fundo img { object-position: 100% 18%; } .quem .fundo::after { display: none; } .quem > div:last-child { width: 54%; } .quem h2 { font-size: 30px; } .quem dl { gap: 26px; margin-top: 14px; } .quem dd { font-size: 38px; } .quem dt { font-size: 16px; } .quem .empresas { margin-top: 10px; font-size: 16px; } }
@@ -284,7 +290,7 @@
       <details name="p"><summary>Minha equipe também pode responder os testes?</summary><p>Sim. Você recebe os testes na palestra e leva para a sua equipe responder.</p></details>
       <details name="p"><summary>Preciso ter cargo de liderança?</summary><p>Não. A palestra serve para quem conduz pessoas, com ou sem o cargo. Vale para quem tem empresa, gerencia, coordena ou acabou de assumir uma equipe.</p></details>
       <details name="p"><summary>O online é ao vivo?</summary><p>Sim. Você assiste no mesmo horário, e o link chega pelo WhatsApp informado na inscrição.</p></details>
-      <details name="p"><summary>Como faço o pagamento?</summary><p>Preencha a inscrição desta página. A equipe do IBN Life envia pelo WhatsApp como pagar os R$&nbsp;49.</p></details>
+      <details name="p"><summary>Como faço o pagamento?</summary><p>Preencha a inscrição desta página, envie pelo WhatsApp e escolha entre cartão e Pix. As duas opções aparecem em seguida.</p></details>
       <details name="p"><summary>Quando o meu lugar fica confirmado?</summary><p>Assim que o pagamento é confirmado. Você recebe o aviso pelo WhatsApp, com o endereço ou o link.</p></details>
     </div>
   </div>
@@ -300,7 +306,20 @@
         <p class="aceite">Você autoriza o contato do IBN Life pelo WhatsApp. <button type="button" data-privacidade>Política de Privacidade</button></p>
       </form>
     </div>
-    <div class="recebida" id="recebida" tabindex="-1" hidden><h2 id="r-titulo"></h2><p id="r-texto"></p></div>
+    <div class="recebida" id="recebida" tabindex="-1" hidden><h2 id="r-titulo"></h2>
+      <ol class="etapas">
+        <li><h3>Envie a sua inscrição</h3><p>A mensagem abre pronta. É só tocar em enviar.</p>
+          <a class="acao" id="enviar" target="_blank" rel="noopener">Enviar pelo WhatsApp</a></li>
+        <li><h3>Pague os R$&nbsp;49</h3>
+          <div class="pagar">
+            <a class="acao pix" id="cartao" href="https://www.globalgetnet.com/get-link-and-pay/eyJjb3VudHJ5IjoiQlIiLCJ0ZW5hbnQiOiJzYW50YW5kZXIiLCJzaG9ydF9pZCI6ImZtZmpWWWZzTVlxZ1Q1U1RSTW5XM2YifQ" target="_blank" rel="noopener">Pagar com Cartão</a>
+            <button class="acao pix" type="button" id="pix">Copiar Código Pix</button>
+            <img src="assets/pix-palestra.png" width="132" height="132" alt="QR Code do Pix de R$ 49">
+          </div>
+          <input class="codigo" id="pix-codigo" value="00020126360014br.gov.bcb.pix011469085198000150520400005303986540549.005802BR5921G ROBERTO SOARES LTDA6008BRASILIA62240520SAN2026122221302451363041289" readonly aria-label="Código Pix" hidden>
+          <p id="pix-texto" role="status">O cartão abre na página da Getnet. Quem recebe é G&nbsp;Roberto&nbsp;Soares&nbsp;Ltda.</p></li>
+      </ol>
+      <p id="r-texto"></p></div>
   </div>
   <footer class="rodape"><span>IBN Life</span><button type="button" data-privacidade>Política de Privacidade</button></footer>
 </section>
@@ -311,7 +330,7 @@
   <div class="topo-d"><h2 id="t-priv">Política de Privacidade</h2><button type="button" id="fechar">Fechar</button></div>
   <p>O IBN Life é responsável pelos dados que você envia nesta página.</p>
   <h3>Dados que você envia</h3><p>Seu nome, seu WhatsApp, como você vai participar e se já lidera uma equipe.</p>
-  <h3>Como eles são usados</h3><p>Para confirmar a sua inscrição e o pagamento, enviar os lembretes e o link da palestra e falar com você sobre os treinamentos do IBN Life.</p>
+  <h3>Como eles são usados</h3><p>Para confirmar a sua inscrição e o pagamento, enviar os lembretes e o link da palestra e falar com você sobre os treinamentos do IBN Life. O pagamento com cartão é feito na página da Getnet.</p>
   <h3>Seus direitos</h3><p>Você pode consultar, corrigir ou apagar os seus dados e encerrar os contatos quando quiser. Escreva para contato@ibnlife.com.br.</p>
   <h3>Responsável</h3><p>IBN Life. Rua das Camélias, 75, Porto Alegre, RS, CEP 91420-370.</p>
 </dialog>
@@ -342,15 +361,23 @@
   function grupo(n, ok) { return marcar($('[data-grupo=' + n + ']'), ok || $('input[name=' + n + ']:checked') ? '' : 'Escolha uma opção.'); }
   nome.addEventListener('change', checaNome); whats.addEventListener('change', function () { mascara(); checaWhats(); });
   ['formato', 'lidera'].forEach(function (n) { $$('input[name=' + n + ']').forEach(function (i) { i.addEventListener('change', function () { grupo(n); }); }); });
+  $('#pix').addEventListener('click', function () {
+    var codigo = $('#pix-codigo'), aviso = $('#pix-texto');
+    function pronto() { aviso.textContent = 'Código copiado. Agora cole no aplicativo do seu banco, em Pix Copia e Cola.'; }
+    function mostra() { codigo.hidden = false; codigo.focus(); codigo.select(); aviso.textContent = 'Copie o código acima e cole no aplicativo do seu banco, em Pix Copia e Cola.'; }
+    if (navigator.clipboard) navigator.clipboard.writeText(codigo.value).then(pronto, mostra); else mostra();
+  });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var certo = [checaNome(), checaWhats(), grupo('formato'), grupo('lidera')];
     if (certo.indexOf(false) >= 0) { var p = $('.invalido input'); if (p) p.focus(); return; }
-    /* VALIDAÇÃO: nada é enviado nem gravado. O registro da inscrição precisa ser ligado aqui antes de divulgar. */
-    var online = $('input[name=formato]:checked').value === 'Online';
-    $('#r-titulo').textContent = 'Inscrição recebida, ' + nome.value.trim().split(/\s+/)[0];
-    $('#r-texto').textContent = 'Falta só o pagamento de R$\u00A049. A equipe do IBN Life envia pelo seu WhatsApp como pagar e, com ele confirmado, ' + (online ? 'o link para você assistir em 28 de janeiro, das 19h às 21h.' : 'o endereço da palestra de 28 de janeiro, das 19h às 21h.');
+    /* A inscrição chega ao IBN pela mensagem do WhatsApp. A página não grava nada. */
+    var online = $('input[name=formato]:checked').value === 'Online', lidera = $('input[name=lidera]:checked').value === 'Sim', pessoa = nome.value.trim();
+    $('#enviar').href = 'https://wa.me/5551994074227?text=' + encodeURIComponent('Olá, sou ' + pessoa + '. Quero me inscrever na palestra de liderança de 28 de janeiro, das 19h às 21h. Vou participar no formato ' + (online ? 'online' : 'presencial') + '. ' + (lidera ? 'Já lidero uma equipe.' : 'Ainda não lidero uma equipe.'));
+    $('#r-titulo').textContent = pessoa.split(/\s+/)[0] + ', faltam dois passos';
+    $('#r-texto').textContent = 'Mande o comprovante na mesma conversa. Com o pagamento confirmado, ' + (online ? 'o link da palestra' : 'o endereço da palestra') + ' chega por lá.';
     $('#pedido').hidden = true; $('#recebida').hidden = false; $('#recebida').focus({ preventScroll: true });
+    var cartao = $('.cartao'); cartao.scrollIntoView({ block: cartao.offsetHeight < innerHeight ? 'center' : 'start' });
   });
 })();
 </script>
